@@ -1,6 +1,6 @@
 // Tiene l'app sul telefono: si apre anche senza internet.
 // A ogni modifica aumentare il numero qui e in VER dentro index.html: devono essere uguali.
-const VERSIONE='reste-5',FILE=['./','dati.js','jspdf.js','icona.png','icona-512.png','manifest.webmanifest'];
+const VERSIONE='reste-6',FILE=['./','dati.js','jspdf.js','icona.png','icona-512.png','manifest.webmanifest'];
 async function installa(){
  const nuovi=await Promise.all(FILE.map(async f=>{const r=await fetch(f+'?v='+VERSIONE,{cache:'reload'});if(!r.ok)throw new Error(f);return[f,r]}));
  // se la pagina pubblicata e' ancora quella vecchia non installa: riprova alla prossima apertura

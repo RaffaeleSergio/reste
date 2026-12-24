@@ -72,7 +72,7 @@ dialog::backdrop{background:#000a}dialog h2{font-size:20px;margin-bottom:14px}di
 .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px}.act .bad{margin-inline-end:auto;padding-inline:0}
 #cfb{width:100%;margin-bottom:8px;border:2px solid var(--link);color:var(--link)}#cfb.no{border-color:var(--bad);color:var(--bad)}.list small.no{color:var(--bad)}.list small.si{color:var(--link)}
 #dc{width:min(560px,calc(100vw - 24px));padding:16px}#dc h3{font-size:16px;margin:16px 0 0}#ce{margin:0;font-weight:600}#ce.no{color:var(--bad)}#ce.si{color:var(--link)}
-#dc table{width:100%;border-collapse:collapse}#dc th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:4px 6px}#dc th:first-child,#dc td:first-child{text-align:start;padding-inline-start:0;overflow-wrap:anywhere}#dc td{border-top:1px solid var(--line);text-align:right;padding:6px;font-size:16px}#dc td.v{font-weight:600;color:var(--bad)}#dc td:last-child{width:92px;padding-inline-end:0}#dc td button{padding:0 8px;font-size:14px;background:var(--field);border:1px solid var(--line)}
+#dc table{width:100%;border-collapse:collapse}#dc th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:4px 6px}#dc th:first-child,#dc td:first-child{text-align:start;padding-inline-start:0;overflow-wrap:anywhere}#dc td{border-top:1px solid var(--line);text-align:right;padding:6px;font-size:16px}#dc td.v{font-weight:600;color:var(--bad)}#dc td+td,#dc th+th{width:84px}#dc td:last-child{padding-inline-end:0}#dc td button{width:100%;padding:0 4px;background:var(--field);border:1px solid var(--line)}#dc .cz td:last-child{width:92px}#dc .cz button{font-size:14px}
 summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer}#dc details td{padding:8px 6px}
 #nv{width:100%;border-radius:0;min-height:48px;background:var(--acc);color:#231700}#sc #ver{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0;font-size:14px}#sc #ver button{background:none;border:0;padding:0}
 #sc p{margin:0 0 12px;color:var(--mute);font-size:15px}#sc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sc button{background:var(--field);border:1px solid var(--line)}
@@ -82,7 +82,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 </style>
 <dialog id="df" aria-labelledby="dft"><form id="ff"><h2 id="dft"></h2><label for="fn">Nome<input id="fn" autocapitalize="characters" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="bad" id="fd">Elimina</button><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
 <dialog id="dr" aria-labelledby="drt"><form id="fr"><h2 id="drt">Rinomina articolo</h2><label for="ra">Nome<input id="ra" autocapitalize="characters" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
-<dialog id="di" aria-labelledby="dit"><h2 id="dit"></h2><label id="dl2" for="dx">Incolla qui il messaggio ricevuto<textarea id="dx" rows="4"></textarea></label><p id="dp" role="status"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="con" hidden>Confronta</button><button type="button" class="go" id="sos" hidden>Ripristina</button></div><details id="alt" hidden><summary>Invece di confrontare</summary><div class="act"><button type="button" class="txt" id="som">Somma alle mie</button><button type="button" class="txt" id="sost">Sostituisci le mie</button></div></details></dialog><dialog id="dc" aria-labelledby="cet"><h2 id="cet"></h2><p id="ce" role="status"></p><div id="cl"></div><div class="act"><button type="button" class="bad" id="ced">Elimina ricevuto</button><button type="button" class="go" data-x>Chiudi</button></div></dialog><input type="file" id="fi" accept=".txt,.json,text/plain" hidden>
+<dialog id="di" aria-labelledby="dit"><h2 id="dit"></h2><label id="dl2" for="dx">Incolla qui il messaggio ricevuto<textarea id="dx" rows="4"></textarea></label><p id="dp" role="status"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="txt" id="solo" hidden>Solo confronta</button><button type="button" class="go" id="con" hidden>Confronta</button><button type="button" class="go" id="sos" hidden>Ripristina</button></div><details id="alt" hidden><summary>Invece di confrontare</summary><div class="act"><button type="button" class="txt" id="som">Somma alle mie</button><button type="button" class="txt" id="sost">Sostituisci le mie</button></div></details></dialog><dialog id="dc" aria-labelledby="cet"><h2 id="cet"></h2><p id="ce" role="status"></p><div id="cl"></div><div class="act"><button type="button" class="bad" id="ced">Elimina ricevuto</button><button type="button" class="go" id="cinv" hidden>Invia correzioni</button><button type="button" class="txt" data-x>Chiudi</button></div></dialog><input type="file" id="fi" accept=".txt,.json,text/plain" hidden>
 <div id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
 <script src="dati.js"></script>
 <script async src="jspdf.js"></script>
@@ -125,16 +125,18 @@ function drawL(id){const l=lista(id),s=JSON.stringify([id,day,!!mese,l.map(x=>[x
 function confronto(){const o=conf.get(day);if(!o?.f?.length||!forn||!mese)return null;const m=new Map(),L=(n,id)=>{const s=slug(n);if(!m.has(s))m.set(s,{nome:n,id:null,r:new Map()});const x=m.get(s);if(id)x.id=id;return x};
  for(const[k,f]of[...forn].sort(byO)){const rr=righe(k);if(!rr.length)continue;const x=L(f.nome,k);for(const y of rr){const z=x.r.get(y.k);if(z)z.m+=y.c;else x.r.set(y.k,{k:y.k,a:y.a,m:y.c,t:0,p:[]})}}
  for(const[n,a]of o.f){const x=L(n);for(const[art,q]of a){const k=slug(art),z=x.r.get(k)||{k,a:art,m:0,t:0,p:[]};z.p=[...z.p,...q];z.t=z.p.reduce((u,v)=>u+v,0);x.r.set(k,z)}}
- return[...m].map(([k,x])=>{const l=[...x.r.values()].sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'}));return{k,nome:x.nome,id:x.id||active().find(([,f])=>slug(f.nome)===k)?.[0]||null,no:l.filter(z=>z.m!==z.t),si:l.filter(z=>z.m===z.t)}})}
+ return[...m].map(([k,x])=>{const l=[...x.r.values()].sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'}));return{k,nome:x.nome,id:x.id||active().find(([,f])=>slug(f.nome)===k)?.[0]||null,no:l.filter(z=>z.m!==z.t&&!o.corr?.[k+'|'+z.k]),co:l.filter(z=>z.m!==z.t&&o.corr?.[k+'|'+z.k]),si:l.filter(z=>z.m===z.t)}})}
+const nc=n=>n+(n===1?' correzione':' correzioni');
 const nd=n=>n+(n===1?' differenza':' differenze');
-function drawC(){const c=confronto(),n=c?c.reduce((s,x)=>s+x.no.length,0):0,b=$('cfb');b.hidden=!c||!!ordM;b.className=n?'no':'';b.textContent=n?'Confronto: '+nd(n):'Confronto: vi trovate su tutto';
+function drawC(){const c=confronto(),n=c?c.reduce((s,x)=>s+x.no.length,0):0,k=c?c.reduce((s,x)=>s+x.co.length,0):0,ok=!!conf.get(day)?.inv,b=$('cfb');b.hidden=!c||!!ordM;b.className=n?'no':'';b.textContent='Confronto: '+(n?nd(n):k?nc(k)+(ok?(k===1?' inviata':' inviate'):' da inviare'):'vi trovate su tutto');
  if(!$('dc').open)return c;if(!c){$('dc').close();return c}
- $('cet').textContent='Confronto di '+fmt(day,{weekday:'long',day:'numeric',month:'long'}).toLowerCase();$('ce').className=n?'no':'si';$('ce').textContent=n?nd(n)+' da controllare.':'Vi trovate su tutto.';
+ $('cet').textContent='Confronto di '+fmt(day,{weekday:'long',day:'numeric',month:'long'}).toLowerCase();$('ce').className=n?'no':'si';$('ce').textContent=n?nd(n)+': tocca il numero giusto.':k?(ok?'Correzioni inviate. Quando il collega le applica, vi trovate.':'Invia le correzioni al collega, così vi trovate.'):'Vi trovate su tutto.';$('cinv').hidden=!k;$('cinv').textContent=ok?'Invia di nuovo':'Invia '+nc(k);
  const su=c.reduce((s,x)=>s+x.si.length,0);
- const riga=(x,z,no)=>`<tr><td>${esc(z.a)}</td><td class="${no?'v':''}">${num(z.m)}</td><td class="${no?'v':''}">${num(z.t)}</td>${no?`<td><button type="button" data-f="${esc(x.k)}" data-a="${esc(z.k)}" aria-label="Usa ${num(z.t)} per ${esc(z.a)}">Usa suo</button></td>`:''}</tr>`;
- const tab=(l,no)=>l.map(x=>`<h3>${esc(x.nome)}</h3><table><thead><tr><th>Articolo</th><th>Io</th><th>Collega</th>${no?'<th></th>':''}</tr></thead><tbody>${(no?x.no:x.si).map(z=>riga(x,z,no)).join('')}</tbody></table>`).join('');
+ const num2=(x,z,v,q)=>`<td><button type="button" data-q="${q}" data-f="${esc(x.k)}" data-a="${esc(z.k)}" aria-label="${esc(z.a)}: è giusto ${num(v)}, ${q==='m'?'il mio':'del collega'}">${num(v)}</button></td>`;
+ const tab=(l,no)=>l.map(x=>`<h3>${esc(x.nome)}</h3><table><thead><tr><th>Articolo</th><th>Io</th><th>Collega</th></tr></thead><tbody>${(no?x.no:x.si).map(z=>`<tr><td>${esc(z.a)}</td>${no?num2(x,z,z.m,'m')+num2(x,z,z.t,'t'):`<td>${num(z.m)}</td><td>${num(z.t)}</td>`}</tr>`).join('')}</tbody></table>`).join('');
+ const tcor=k?`<h3>Da correggere al collega</h3><table class="cz"><tbody>${c.flatMap(x=>x.co.map(z=>`<tr><td>${esc(x.nome)}: ${esc(z.a)}, da ${num(z.t)} a <b>${num(z.m)}</b></td><td><button type="button" data-q="x" data-f="${esc(x.k)}" data-a="${esc(z.k)}">Annulla</button></td></tr>`)).join('')}</tbody></table>`:'';
  const ap=$('cl').querySelector('details')?.open;
- $('cl').innerHTML=tab(c.filter(x=>x.no.length),true)+(su?`<details ${ap?'open':''}><summary>${su===1?'1 articolo uguale':su+' articoli uguali'}</summary>${tab(c.filter(x=>x.si.length),false)}</details>`:'');return c}
+ $('cl').innerHTML=tab(c.filter(x=>x.no.length),true)+tcor+(su?`<details ${ap?'open':''}><summary>${su===1?'1 articolo uguale':su+' articoli uguali'}</summary>${tab(c.filter(x=>x.si.length),false)}</details>`:'');return c}
 function draw(){
  if(drag)return;
  const id=cur(),f=id&&F(id),t=iso(new Date()),ld=!forn||!mese;
@@ -147,7 +149,7 @@ function draw(){
   const q=$('cerca').value.trim().toLowerCase();$('cerca').hidden=!!ordM||(l.length<8&&!q);
   $('tn').textContent=ld?'…':num(l.reduce((s,x)=>s+x.s,0));$('tl').textContent='colli in totale';
   const v=l.filter(x=>String(x.v.nome).toLowerCase().includes(q));
-  $('fl').innerHTML=v.map(x=>`<li><button data-f="${esc(x.k)}"><b>${esc(x.v.nome)}<small>${mese?(x.n?x.n+(x.n===1?' articolo':' articoli'):'Nessun articolo'):''}</small>${(y=>y?`<small class="${y.no.length?'no':'si'}">${y.no.length?nd(y.no.length):'Vi trovate'}</small>`:'')(cf?.find(y=>y.k===slug(x.v.nome)))}</b><span class="n ${x.s?'':'zero'}">${mese?num(x.s):'…'}</span></button></li>`).join('');
+  $('fl').innerHTML=v.map(x=>`<li><button data-f="${esc(x.k)}"><b>${esc(x.v.nome)}<small>${mese?(x.n?x.n+(x.n===1?' articolo':' articoli'):'Nessun articolo'):''}</small>${(y=>y?`<small class="${y.no.length?'no':'si'}">${y.no.length?nd(y.no.length):y.co.length?nc(y.co.length)+' al collega':'Vi trovate'}</small>`:'')(cf?.find(y=>y.k===slug(x.v.nome)))}</b><span class="n ${x.s?'':'zero'}">${mese?num(x.s):'…'}</span></button></li>`).join('');
   if(ordM){ordM=ordM.filter(k=>F(k)&&!F(k).via);$('fl').innerHTML=ordM.map((k,i)=>{const n=esc(F(k).nome);return`<li class="o" data-o="${esc(k)}"><button class="h" tabindex="-1" aria-hidden="true">≡</button><b>${n}</b><button data-m="-1" aria-label="Sposta su ${n}" ${i?'':'disabled'}>↑</button><button data-m="1" aria-label="Sposta giù ${n}" ${i<ordM.length-1?'':'disabled'}>↓</button></li>`}).join('')}
   $('he').hidden=!forn||!!ordM||v.length>0;
   $('he').innerHTML=q?'Nessun fornitore con questo nome.':'<h2>Inizia dal primo fornitore</h2>Aggiungilo qui sotto, poi aprilo per inserire articoli e colli.';
@@ -273,17 +275,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();con
 // scambio della giornata tra i due telefoni, con un messaggio di testo
 const b64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const d64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
-$('inv').onclick=async()=>{flush();const f=[...(forn||[])].filter(([k])=>righe(k).length).sort(byO).map(([k,x])=>[x.nome,righe(k).map(y=>[y.a,y.p.filter(n=>n>0)])]);
- if(!f.length)return toast('Nessun articolo da inviare in questo giorno.');
- const text='Reste '+fmt(day,{weekday:'long',day:'numeric',month:'long'})+': '+f.map(([n,a])=>n+' '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))).join(', ')+'\nCopia tutto il messaggio e incollalo in Reste, Ricevi e confronta.\nRESTE1:'+b64(JSON.stringify({g:day,f}));
- try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Messaggio copiato: incollalo in una chat.')}}catch(e){if(e?.name!=='AbortError')toast('Invio non riuscito. Riprova.')}};
+async function invia(){flush();const f=[...(forn||[])].filter(([k])=>righe(k).length).sort(byO).map(([k,x])=>[x.nome,righe(k).map(y=>[y.a,y.p.filter(n=>n>0)])]);
+ const g=day,co=(confronto()||[]).flatMap(x=>x.co.map(z=>{const y=x.id&&righe(x.id).find(y=>y.k===z.k);return{n:x.nome,a:z.a,p:y?y.p.filter(n=>n>0):[],m:z.m,t:z.t}}));
+ if(!f.length&&!co.length)return toast('Nessun articolo da inviare in questo giorno.');
+ const text='Reste '+fmt(g,{weekday:'long',day:'numeric',month:'long'})+': '+f.map(([n,a])=>n+' '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))).join(', ')+(co.length?'\nDa correggere: '+co.map(c=>c.n+' '+c.a+' da '+num(c.t)+' a '+num(c.m)).join(', '):'')+'\nCopia tutto il messaggio e incollalo in Reste, Ricevi e confronta.\nRESTE1:'+b64(JSON.stringify({g,f,...(co.length&&{k:co.map(c=>[c.n,c.a,c.p])})}));
+ try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Messaggio copiato: incollalo in una chat.')}if(co.length)await save('confronti/'+g,{inv:true})}catch(e){if(e?.name!=='AbortError')toast('Invio non riuscito. Riprova.')}}
+$('inv').onclick=$('cinv').onclick=invia;
 let ric=null,copia=null;
 function leggiMsg(t){const m=t.match(/RESTE1:([\w-]+)/);if(!m)return null;try{const o=JSON.parse(d64(m[1]));if(!/^\d{4}-\d\d-\d\d$/.test(o.g)||!Array.isArray(o.f))return null;
- const f=o.f.map(([n,a])=>[SU(n).trim().slice(0,80),a.map(([x,p])=>[SU(x).trim().slice(0,80),p.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(x=>x[0]&&x[1].length)]).filter(x=>x[0]&&x[1].length);return f.length?{g:o.g,f}:null}catch{return null}}
-function apriI(t){ric=copia=null;$('dit').textContent=t;$('dx').value='';$('dp').textContent='';$('con').hidden=$('alt').hidden=$('sos').hidden=true;$('alt').open=false;$('dl2').hidden=t!=='Ricevi e confronta';$('di').showModal()}
+ const f=o.f.map(([n,a])=>[SU(n).trim().slice(0,80),a.map(([x,p])=>[SU(x).trim().slice(0,80),p.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(x=>x[0]&&x[1].length)]).filter(x=>x[0]&&x[1].length),k=(Array.isArray(o.k)?o.k:[]).map(([n,a,p])=>[SU(n).trim().slice(0,80),SU(a).trim().slice(0,80),p.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(x=>x[0]&&x[1]);return f.length||k.length?{g:o.g,f,k}:null}catch{return null}}
+function apriI(t){ric=copia=null;$('dit').textContent=t;$('dx').value='';$('dp').textContent='';$('solo').hidden=$('con').hidden=$('alt').hidden=$('sos').hidden=true;$('alt').open=false;$('dl2').hidden=t!=='Ricevi e confronta';$('di').showModal()}
 $('ric').onclick=()=>{flush();apriI('Ricevi e confronta');$('dx').focus()};
-$('dx').oninput=()=>{ric=leggiMsg($('dx').value);$('con').hidden=$('alt').hidden=!ric;
- $('dp').textContent=ric?fmt(ric.g,{weekday:'long',day:'numeric',month:'long'})+'\n'+ric.f.map(([n,a])=>n+': '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))+' colli').join('\n'):$('dx').value.trim()?'Messaggio non valido: copialo tutto, fino in fondo.':''};
+$('dx').oninput=()=>{ric=leggiMsg($('dx').value);$('con').hidden=!ric;$('alt').hidden=!ric||!!ric.k.length;$('solo').hidden=!ric?.k.length;$('con').textContent=ric?.k.length?'Applica '+nc(ric.k.length):'Confronta';
+ $('dp').textContent=ric?fmt(ric.g,{weekday:'long',day:'numeric',month:'long'})+'\n'+ric.f.map(([n,a])=>n+': '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))+' colli').join('\n')+(ric.k.length?'\n\nIl collega chiede di correggere i tuoi colli:\n'+ric.k.map(([n,a,p])=>n+', '+a+': '+num(p.reduce((u,v)=>u+v,0))).join('\n'):''):$('dx').value.trim()?'Messaggio non valido: copialo tutto, fino in fondo.':''};
 async function applica(somma){const o=ric;ric=null;$('di').close();let n=0;
  for(const[nome,a]of o.f){let id=active().find(([,f])=>slug(f.nome)===slug(nome))?.[0];
   if(!id){id=uid();if(!await save('fornitori/'+id,{nome,creato:Date.now()+n++}))return}
@@ -295,10 +299,25 @@ async function applica(somma){const o=ric;ric=null;$('di').close();let n=0;
  setDay(o.g);scrollTo(0,0);toast('Giornata ricevuta.')}
 $('som').onclick=()=>applica(true);
 $('sost').onclick=()=>applica(false);
-$('con').onclick=async()=>{const o=ric;$('con').disabled=true;const ok=await save('confronti/'+o.g,{f:o.f,t:Date.now()});$('con').disabled=false;if(!ok)return;$('di').close();setDay(o.g);if(cur())location.hash='fornitori';$('dc').showModal();draw()};
+async function ricevi(applica){const o=ric;if(!o)return;ric=null;$('con').disabled=$('solo').disabled=true;const ok=await ricevi2(o,applica);$('con').disabled=$('solo').disabled=false;if(!ok)return;
+ $('di').close();setDay(o.g);if(cur())location.hash='fornitori';$('dc').showModal();draw()}
+async function ricevi2(o,applica){const vec=(await db.doc('confronti/'+o.g).get()).data()?.corr||{};
+ if(!await save('confronti/'+o.g,{f:o.f,t:Date.now(),inv:false,corr:Object.fromEntries(Object.keys(vec).map(k=>[k,null]))}))return false;
+ if(!applica||!o.k.length)return true;
+ const indietro=[];let n=0;
+ for(const[nome,a,p]of o.k){let id=active().find(([,f])=>slug(f.nome)===slug(nome))?.[0];const s=slug(a),c=p.reduce((u,v)=>u+v,0);
+  if(!id){if(!c)continue;id=uid();if(!await save('fornitori/'+id,{nome,creato:Date.now()+n}))return true}
+  if(c&&!F(id)?.articoli?.[s]&&!await save('fornitori/'+id,{articoli:{[s]:a}}))return true;
+  const g=(await db.doc('mesi/'+o.g.slice(0,7)+'/carichi/'+id).get()).data()?.g?.[o.g]||{},giu={},su={};
+  for(const[k,x]of Object.entries(g))if(x&&x.a&&slug(x.a)===s){giu[k]=null;su[k]=x}
+  if(c){giu[s]={a,p,c,t:Date.now()+n};su[s]??=null}
+  if(Object.keys(giu).length){if(!await saveG(id,o.g,giu))return true;indietro.unshift([id,su])}n++}
+ toast(n===1?'1 correzione applicata.':n+' correzioni applicate.',async()=>{for(const[id,su]of indietro)await saveG(id,o.g,su)});return true}
+$('con').onclick=()=>ricevi(true);$('solo').onclick=()=>ricevi(false);
 $('ced').onclick=async()=>{const g=day,f=conf.get(g)?.f;$('dc').close();if(f&&await save('confronti/'+g,{f:[]}))toast('Giornata ricevuta eliminata. I tuoi colli non cambiano.',()=>save('confronti/'+g,{f}))};
 $('cfb').onclick=()=>{$('dc').showModal();draw()};
-$('cl').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=day,x=confronto().find(x=>x.k===b.dataset.f),z=x?.no.find(z=>z.k===b.dataset.a);if(!z)return;let id=x.id;
+$('cl').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=day;if(b.dataset.q!=='t')return save('confronti/'+g,{corr:{[b.dataset.f+'|'+b.dataset.a]:b.dataset.q==='m'?true:null},inv:false});
+ const x=confronto().find(x=>x.k===b.dataset.f),z=x?.no.find(z=>z.k===b.dataset.a);if(!z)return;let id=x.id;
  if(!id){id=uid();if(!await save('fornitori/'+id,{nome:x.nome,creato:Date.now()}))return}
  if(z.t&&!F(id)?.articoli?.[z.k])await save('fornitori/'+id,{articoli:{[z.k]:z.a}});
  const y=righe(id,g).find(y=>y.k===z.k);await put({f:id,g,k:z.k,a:y?.a||z.a,c:z.t,p:z.p,keys:y?.keys||[]})};
@@ -310,7 +329,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-5';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-6';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
