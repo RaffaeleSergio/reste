@@ -273,16 +273,21 @@ $('pdf').onclick=async()=>{flush();const id=cur(),l=[...(forn||[])].filter(([k])
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();const t=iso(new Date());if(!document.hidden&&t!==seen){if(day===seen&&!$('nl').value&&!pend&&!dlg)setDay(t);seen=t;draw()}});
 
 // scambio della giornata tra i due telefoni, con un messaggio di testo
-const b64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const d64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
-async function invia(){flush();const f=[...(forn||[])].filter(([k])=>righe(k).length).sort(byO).map(([k,x])=>[x.nome,righe(k).map(y=>[y.a,y.p.filter(n=>n>0)])]);
- const g=day;
+async function invia(){flush();const pul=t=>t.replace(/[,:\s]+/g,' ').trim();
+ const f=[...(forn||[])].filter(([k])=>righe(k).length).sort(byO).map(([k,x])=>[x.nome,righe(k).sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'}))]);
  if(!f.length)return toast('Nessun articolo da inviare in questo giorno.');
- const text='Reste '+fmt(g,{weekday:'long',day:'numeric',month:'long'})+': '+f.map(([n,a])=>n+' '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))).join(', ')+'\nCopia tutto il messaggio e incollalo in Reste, Ricevi e confronta.\nRESTE1:'+b64(JSON.stringify({g,f}));
+ // la riga TOTALE serve anche a capire se il messaggio e' stato copiato per intero
+ const text='RESTE '+day.split('-').reverse().join('/')+'\n'+f.map(([n,a])=>pul(n)+': '+a.map(y=>pul(y.a)+' '+y.c).join(', ')).join('\n')+'\nTOTALE '+f.reduce((s,[,a])=>s+a.reduce((u,y)=>u+y.c,0),0)+' COLLI, '+f.reduce((s,[,a])=>s+a.length,0)+' ARTICOLI';
  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Messaggio copiato: incollalo in una chat.')}}catch(e){if(e?.name!=='AbortError')toast('Invio non riuscito. Riprova.')}}
 $('inv').onclick=invia;
 let ric=null,copia=null;
-function leggiMsg(t){const m=t.match(/RESTE1:([\w-]+)/);if(!m)return null;try{const o=JSON.parse(d64(m[1]));if(!/^\d{4}-\d\d-\d\d$/.test(o.g)||!Array.isArray(o.f))return null;
+function leggiTesto(t){const m=t.match(/RESTE (\d\d)\/(\d\d)\/(\d{4})\s*\n([\s\S]*?)\n\s*TOTALE (\d+) COLLI, (\d+) ARTICOLI/);if(!m)return null;let c=0,n=0;const f=[];
+ for(const l of m[4].split('\n')){if(!l.trim())continue;const i=l.indexOf(':');if(i<1)return null;const a=[];
+  for(const v of l.slice(i+1).split(',')){const x=v.trim().match(/^(.+) (\d{1,7})$/);if(!x||!+x[2])return null;c+=+x[2];n++;a.push([SU(x[1]).trim().slice(0,80),[+x[2]]])}
+  f.push([SU(l.slice(0,i)).trim().slice(0,80),a])}
+ return f.length&&c===+m[5]&&n===+m[6]?{g:m[3]+'-'+m[2]+'-'+m[1],f}:null}
+function leggiMsg(t){const m=t.match(/RESTE1:([\w-]+)/);if(!m)return leggiTesto(t);try{const o=JSON.parse(d64(m[1]));if(!/^\d{4}-\d\d-\d\d$/.test(o.g)||!Array.isArray(o.f))return null;
  const f=o.f.map(([n,a])=>[SU(n).trim().slice(0,80),a.map(([x,p])=>[SU(x).trim().slice(0,80),p.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(x=>x[0]&&x[1].length)]).filter(x=>x[0]&&x[1].length);return f.length?{g:o.g,f}:null}catch{return null}}
 function apriI(t){ric=copia=null;$('dit').textContent=t;$('dx').value='';$('dp').textContent='';$('con').hidden=$('alt').hidden=$('sos').hidden=true;$('alt').open=false;$('dl2').hidden=t!=='Ricevi e confronta';$('di').showModal()}
 $('ric').onclick=()=>{flush();apriI('Ricevi e confronta');$('dx').focus()};
@@ -317,7 +322,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-7';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-8';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
