@@ -48,7 +48,7 @@ main{padding-block:16px 96px}
 .list .o{display:flex;align-items:center;gap:4px;min-height:52px}.list .o button{width:44px;flex:none;justify-content:center;font-size:20px;padding:0;min-height:44px;color:var(--link)}.list .o button:disabled{opacity:.25}.list .o .h{touch-action:none;cursor:grab;color:var(--mute);user-select:none;-webkit-user-select:none}.o.drag{background:var(--field)}
 #nuovo{width:100%;margin-top:16px}
 .empty{padding:28px 0 8px;color:var(--mute)}.empty h2{color:var(--ink);font-size:20px;margin-bottom:6px}
-#fn,#ra,#nl{text-transform:uppercase}#rl li{display:flex;align-items:center;gap:8px;min-height:52px}#rl .nm{flex:1;width:auto;min-height:44px;padding:4px 0;overflow-wrap:anywhere}
+#fn,#ra,#nl{text-transform:uppercase}#rl li{display:flex;align-items:center;gap:8px;min-height:52px}#rl .nm{display:block;flex:1;width:auto;min-height:44px;padding:4px 0;overflow-wrap:anywhere}
 #rl .nm small:empty{display:none}#rl .piu{width:44px;flex:none;padding:0;justify-content:center;font-size:22px;color:var(--link);background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:44px}
 #rl input{width:64px;padding:0 4px;flex:none;text-align:center;font-weight:600}#rl input:focus{width:136px}#rl .del{width:36px;flex:none;padding:0;justify-content:center;color:var(--mute);font-size:20px;min-height:44px}
 #fa label{font-size:14px;font-weight:600}#fa textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px;resize:vertical;margin:4px 0 8px}#fa .go{width:100%}
@@ -78,7 +78,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 </style>
 <dialog id="df" aria-labelledby="dft"><form id="ff"><h2 id="dft"></h2><label for="fn">Nome<input id="fn" autocapitalize="characters" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="bad" id="fd">Elimina</button><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
 <dialog id="dr" aria-labelledby="drt"><form id="fr"><h2 id="drt">Rinomina articolo</h2><label for="ra">Nome<input id="ra" autocapitalize="characters" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
-<dialog id="di" aria-labelledby="dit"><h2 id="dit"></h2><label id="dl2" for="dx">Incolla qui il messaggio ricevuto<textarea id="dx" rows="4"></textarea></label><p id="dp" role="status"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="con" hidden>Confronta</button><button type="button" class="go" id="sos" hidden>Ripristina</button></div><details id="alt" hidden><summary>Invece di confrontare</summary><div class="act"><button type="button" class="txt" id="som">Somma alle mie</button><button type="button" class="txt" id="sost">Sostituisci le mie</button></div></details></dialog><dialog id="dc" aria-labelledby="cet"><h2 id="cet"></h2><p id="ce" role="status"></p><div id="cl"></div><div class="act"><button type="button" class="go" data-x>Chiudi</button></div></dialog><input type="file" id="fi" accept=".txt,.json,text/plain" hidden>
+<dialog id="di" aria-labelledby="dit"><h2 id="dit"></h2><label id="dl2" for="dx">Incolla qui il messaggio ricevuto<textarea id="dx" rows="4"></textarea></label><p id="dp" role="status"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="con" hidden>Confronta</button><button type="button" class="go" id="sos" hidden>Ripristina</button></div><details id="alt" hidden><summary>Invece di confrontare</summary><div class="act"><button type="button" class="txt" id="som">Somma alle mie</button><button type="button" class="txt" id="sost">Sostituisci le mie</button></div></details></dialog><dialog id="dc" aria-labelledby="cet"><h2 id="cet"></h2><p id="ce" role="status"></p><div id="cl"></div><div class="act"><button type="button" class="bad" id="ced">Elimina ricevuto</button><button type="button" class="go" data-x>Chiudi</button></div></dialog><input type="file" id="fi" accept=".txt,.json,text/plain" hidden>
 <div id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
 <script src="dati.js"></script>
 <script async src="jspdf.js"></script>
@@ -118,7 +118,7 @@ function drawL(id){const l=lista(id),s=JSON.stringify([id,day,!!mese,l.map(x=>[x
   if(i&&i!==document.activeElement&&i.value!==v&&pend?.k!==x.k)i.value=v}
  $('re').hidden=!forn||!mese||l.length>0}
 // confronto tra i miei colli e quelli ricevuti, per il giorno aperto
-function confronto(){const o=conf.get(day);if(!o||!forn||!mese)return null;const m=new Map(),L=(n,id)=>{const s=slug(n);if(!m.has(s))m.set(s,{nome:n,id:null,r:new Map()});const x=m.get(s);if(id)x.id=id;return x};
+function confronto(){const o=conf.get(day);if(!o?.f?.length||!forn||!mese)return null;const m=new Map(),L=(n,id)=>{const s=slug(n);if(!m.has(s))m.set(s,{nome:n,id:null,r:new Map()});const x=m.get(s);if(id)x.id=id;return x};
  for(const[k,f]of[...forn].sort(byO)){const rr=righe(k);if(!rr.length)continue;const x=L(f.nome,k);for(const y of rr){const z=x.r.get(y.k);if(z)z.m+=y.c;else x.r.set(y.k,{k:y.k,a:y.a,m:y.c,t:0,p:[]})}}
  for(const[n,a]of o.f){const x=L(n);for(const[art,q]of a){const k=slug(art),z=x.r.get(k)||{k,a:art,m:0,t:0,p:[]};z.p=[...z.p,...q];z.t=z.p.reduce((u,v)=>u+v,0);x.r.set(k,z)}}
  return[...m].map(([k,x])=>{const l=[...x.r.values()].sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'}));return{k,nome:x.nome,id:x.id||active().find(([,f])=>slug(f.nome)===k)?.[0]||null,no:l.filter(z=>z.m!==z.t),si:l.filter(z=>z.m===z.t)}})}
@@ -237,17 +237,27 @@ $('copia').onclick=async()=>{const l=[...(forn||[])].filter(([k])=>righe(k).leng
  const t=[fmt(day,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),...l.map(([k,f])=>'\n'+f.nome+': '+num(sum(k))+' colli\n'+righe(k).map(r=>'- '+r.a+': '+num(r.c)).join('\n')),'\nTotale: '+num(l.reduce((s,[k])=>s+sum(k),0))+' colli'].join('\n');
  try{await navigator.clipboard.writeText(t);toast('Riepilogo del giorno copiato.')}catch{toast('Copia non riuscita.')}};
 // PDF: tutti i fornitori del giorno, oppure solo quello aperto
-function creaPdf(l){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),X=18,B=276;let y=22,R=0;
+function creaPdf(l){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),B=276,SX=18,DX=110;let X=SX,y=22,R=0,su=22;
  const T=(t,x,o)=>d.text(String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\x20-\xff€]/g,''),x,y,o),st=(z,w='normal',c=20)=>{d.setFontSize(z);d.setFont('helvetica',w);d.setTextColor(c)};
- const head=(n,t,seg)=>{d.setFillColor(228,238,231);d.rect(X,y-5.5,R-X,8,'F');st(12,'bold');const q=d.splitTextToSize(n+(seg?' (segue)':''),R-X-45);T(q[0],X+2);if(!seg)T(num(t)+' colli',R-2,{align:'right'});y+=8.5};
- // tabella larga quanto serve, così i colli restano vicini ai nomi
- let w=70;for(const[k,f]of l){st(12,'bold');w=Math.max(w,d.getTextWidth(f.nome)+47);st(11);for(const x of righe(k))w=Math.max(w,d.getTextWidth(x.a)+24)}R=X+Math.min(w,174);
- st(18,'bold');T('Reste',X);y+=7;st(12);T(fmt(day,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),X);y+=12;
- for(const[k,f]of l){const rs=righe(k).sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'}));if(y+16>B){d.addPage();y=22}head(f.nome,sum(k));
-  for(const x of rs){st(11);const q=d.splitTextToSize(x.a,R-X-22);if(y+(q.length-1)*5>B){d.addPage();y=22;head(f.nome,0,true);st(11)}
+ // due colonne larghe uguali, strette quanto basta perché i colli restino vicini ai nomi
+ let w=70;for(const[k,f]of l){st(12,'bold');w=Math.max(w,d.getTextWidth(f.nome)+34);st(11);for(const x of righe(k))w=Math.max(w,d.getTextWidth(x.a)+24)}w=Math.min(w,82);R=X+w;
+ const avanti=()=>{if(X===SX)X=DX;else{d.addPage();X=SX;su=22}R=X+w;y=su};
+ const head=(n,t,seg)=>{d.setFillColor(228,238,231);d.rect(X,y-5.5,w,8,'F');st(12,'bold');let sp=w-6;if(!seg){const c=num(t)+' colli';T(c,R-2,{align:'right'});sp-=d.getTextWidth(c)}
+  const m=n+(seg?' (segue)':'');let z=12;while(z>8&&d.getTextWidth(m)>sp)st(--z,'bold');T(d.splitTextToSize(m,sp)[0],X+2);y+=8.5};
+ st(18,'bold');T('Reste',SX);if(l.length>1){st(14,'bold');T('Totale '+num(l.reduce((s,[k])=>s+sum(k),0))+' colli',DX+w,{align:'right'})}
+ y+=7;st(12);T(fmt(day,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),SX);y+=12;su=y;
+ // se basta una pagina, divide i fornitori tra le colonne nel modo più equilibrato, senza cambiare l'ordine
+ st(11);const alt=l.map(([k])=>13.5+righe(k).reduce((s,x)=>s+6.8+(d.splitTextToSize(x.a,w-22).length-1)*5,0)),som=a=>a.reduce((s,n)=>s+n,0);let taglio=-1,mig=B-su+9.8;
+ for(let i=1;i<l.length;i++){const m=Math.max(som(alt.slice(0,i)),som(alt.slice(i)));if(m<=mig){mig=m;taglio=i}}
+ let nf=0;
+ for(const[k,f]of l){const rs=righe(k).sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'}));st(11);
+  const r=rs.map(x=>[x,d.splitTextToSize(x.a,w-22)]),h=8.5+r.reduce((s,[,q])=>s+6.8+(q.length-1)*5,0)-4.8;
+  // un fornitore resta intero nella colonna, se ci sta
+  if(nf++===taglio||(y>su&&y+h>B&&(h<=B-22||y+22>B)))avanti();
+  head(f.nome,sum(k));
+  for(const[x,q]of r){if(y+(q.length-1)*5>B){avanti();head(f.nome,0,true)}st(11);
    T(num(x.c),R-2,{align:'right'});q.forEach((t,i)=>{if(i)y+=5;T(t,X+2)});d.setDrawColor(215);d.line(X,y+2,R,y+2);y+=6.8}y+=5}
- if(l.length>1){if(y+8>B){d.addPage();y=22}st(14,'bold');T('Totale',X+2);T(num(l.reduce((s,[k])=>s+sum(k),0))+' colli',R-2,{align:'right'})}
- const n=d.getNumberOfPages();if(n>1)for(let i=1;i<=n;i++){d.setPage(i);y=288;st(9,'normal',110);T(i+' di '+n,R,{align:'right'})}
+ const n=d.getNumberOfPages();if(n>1)for(let i=1;i<=n;i++){d.setPage(i);y=288;st(9,'normal',110);T(i+' di '+n,DX+w,{align:'right'})}
  return d.output('blob')}
 $('pdf').onclick=async()=>{flush();const id=cur(),l=[...(forn||[])].filter(([k])=>(!id||k===id)&&righe(k).length).sort(byO);
  if(!l.length)return toast('Nessun articolo con colli in questo giorno.');
@@ -282,6 +292,7 @@ async function applica(somma){const o=ric;ric=null;$('di').close();let n=0;
 $('som').onclick=()=>applica(true);
 $('sost').onclick=()=>applica(false);
 $('con').onclick=async()=>{const o=ric;$('con').disabled=true;const ok=await save('confronti/'+o.g,{f:o.f,t:Date.now()});$('con').disabled=false;if(!ok)return;$('di').close();setDay(o.g);if(cur())location.hash='fornitori';$('dc').showModal();draw()};
+$('ced').onclick=async()=>{const g=day,f=conf.get(g)?.f;$('dc').close();if(f&&await save('confronti/'+g,{f:[]}))toast('Giornata ricevuta eliminata. I tuoi colli non cambiano.',()=>save('confronti/'+g,{f}))};
 $('cfb').onclick=()=>{$('dc').showModal();draw()};
 $('cl').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=day,x=confronto().find(x=>x.k===b.dataset.f),z=x?.no.find(z=>z.k===b.dataset.a);if(!z)return;let id=x.id;
  if(!id){id=uid();if(!await save('fornitori/'+id,{nome:x.nome,creato:Date.now()}))return}
