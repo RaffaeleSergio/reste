@@ -40,6 +40,7 @@ header{background:var(--top);color:#fff;padding-block:8px 12px}
 <div class="day"><button id="prev" aria-label="Giorno precedente">‹</button><label class="pick"><span id="dl"></span><input type="date" id="data" aria-label="Scegli il giorno"></label><button id="next" aria-label="Giorno successivo">›</button><button id="oggi">Oggi</button></div>
 <div class="tot"><span class="n" id="tn">…</span><small id="tl">colli</small><span class="az"><button id="copia">Copia</button><button id="pdf" hidden>PDF</button></span></div>
 </div></header>
+<button id="nv" hidden>Nuova versione pronta: tocca per aggiornare</button>
 <div id="note" role="status" hidden><div class="w" id="nt"></div></div>
 <style>
 main{padding-block:16px 96px}
@@ -58,7 +59,7 @@ section h2{font-size:18px;margin:28px 0 4px}
 </style>
 <main class="w">
 <div id="home"><button id="cfb" hidden></button><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button class="go" id="nuovo">Aggiungi fornitore</button>
-<section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Invia al collega la giornata scelta: la incolla in Ricevi e vede subito se vi trovate.</p><div><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button></div></section></div>
+<section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Invia al collega la giornata scelta: la incolla in Ricevi e vede subito se vi trovate.</p><div><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
 <div id="forn" hidden>
 <p class="empty" id="re" hidden>La lista è vuota. Scrivi qui sotto gli articoli di questo fornitore: li ritroverai ogni giorno.</p><ul class="list" id="rl"></ul>
 <section><h2>Aggiungi articoli alla lista</h2><form id="fa"><label for="nl">Uno per riga, puoi anche incollarli tutti insieme<textarea id="nl" autocapitalize="characters" rows="3"></textarea></label><button class="go">Aggiungi alla lista</button></form></section>
@@ -73,6 +74,7 @@ dialog::backdrop{background:#000a}dialog h2{font-size:20px;margin-bottom:14px}di
 #dc{width:min(560px,calc(100vw - 24px));padding:16px}#dc h3{font-size:16px;margin:16px 0 0}#ce{margin:0;font-weight:600}#ce.no{color:var(--bad)}#ce.si{color:var(--link)}
 #dc table{width:100%;border-collapse:collapse}#dc th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:4px 6px}#dc th:first-child,#dc td:first-child{text-align:start;padding-inline-start:0;overflow-wrap:anywhere}#dc td{border-top:1px solid var(--line);text-align:right;padding:6px;font-size:16px}#dc td.v{font-weight:600;color:var(--bad)}#dc td:last-child{width:92px;padding-inline-end:0}#dc td button{padding:0 8px;font-size:14px;background:var(--field);border:1px solid var(--line)}
 summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer}#dc details td{padding:8px 6px}
+#nv{width:100%;border-radius:0;min-height:48px;background:var(--acc);color:#231700}#sc #ver{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0;font-size:14px}#sc #ver button{background:none;border:0;padding:0}
 #sc p{margin:0 0 12px;color:var(--mute);font-size:15px}#sc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sc button{background:var(--field);border:1px solid var(--line)}
 #di textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px}#dp{white-space:pre-line;margin:0 0 12px}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:8px;min-height:52px}
@@ -307,6 +309,19 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  if(!d)return toast('Questo file non è una copia di Reste.');apriI('Ripristina copia');copia=d;const n=Object.entries(d).filter(([k,v])=>k.startsWith('fornitori/')&&!v.via).map(x=>x[1].nome);
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
+// aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
+const VER='reste-5';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+{const sw=navigator.serviceWorker;$('ver').hidden=!sw;
+ if(sw){let prima=!!sw.controller,pronta=false;
+  const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
+  const libera=()=>!pend&&!ordM&&!document.querySelector('dialog[open]')&&!$('nl').value&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&day===iso(new Date());
+  sw.addEventListener('controllerchange',()=>{if(!prima){prima=true;return}pronta=true;if(libera())ricarica();else $('nv').hidden=false});
+  $('nv').onclick=ricarica;
+  const cerca=async()=>{const r=await sw.ready;await r.update();return r};
+  cerca().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)cerca().catch(()=>{})});
+  $('agg').onclick=async()=>{if(pronta)return ricarica();$('agg').disabled=true;try{const r=await cerca();toast(r.installing||r.waiting||pronta?'Aggiornamento in corso…':'Hai già l\'ultima versione.')}catch{toast('Controllo non riuscito: serve internet, oppure riprova tra qualche minuto.')}$('agg').disabled=false};
+ }}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({day,seen,h:location.hash,a:$('nl').value,p:pend,d:dlg,v:[$('fn').value,$('ra').value]}));
 async function start(s){
