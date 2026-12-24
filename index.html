@@ -48,7 +48,7 @@ main{padding-block:16px 96px}
 .list .o{display:flex;align-items:center;gap:4px;min-height:52px}.list .o button{width:44px;flex:none;justify-content:center;font-size:20px;padding:0;min-height:44px;color:var(--link)}.list .o button:disabled{opacity:.25}.list .o .h{touch-action:none;cursor:grab;color:var(--mute);user-select:none;-webkit-user-select:none}.o.drag{background:var(--field)}
 #nuovo{width:100%;margin-top:16px}
 .empty{padding:28px 0 8px;color:var(--mute)}.empty h2{color:var(--ink);font-size:20px;margin-bottom:6px}
-#rl li{display:flex;align-items:center;gap:8px;min-height:52px}#rl .nm{flex:1;width:auto;min-height:44px;padding:4px 0;overflow-wrap:anywhere}
+#fn,#ra,#nl{text-transform:uppercase}#rl li{display:flex;align-items:center;gap:8px;min-height:52px}#rl .nm{flex:1;width:auto;min-height:44px;padding:4px 0;overflow-wrap:anywhere}
 #rl .nm small:empty{display:none}#rl .piu{width:44px;flex:none;padding:0;justify-content:center;font-size:22px;color:var(--link);background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:44px}
 #rl input{width:64px;padding:0 4px;flex:none;text-align:center;font-weight:600}#rl input:focus{width:136px}#rl .del{width:36px;flex:none;padding:0;justify-content:center;color:var(--mute);font-size:20px;min-height:44px}
 #fa label{font-size:14px;font-weight:600}#fa textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px;resize:vertical;margin:4px 0 8px}#fa .go{width:100%}
@@ -59,7 +59,7 @@ section h2{font-size:18px;margin:28px 0 4px}
 <section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Invia al collega la giornata scelta: la incolla in Ricevi e vede subito se vi trovate.</p><div><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button></div></section></div>
 <div id="forn" hidden>
 <p class="empty" id="re" hidden>La lista è vuota. Scrivi qui sotto gli articoli di questo fornitore: li ritroverai ogni giorno.</p><ul class="list" id="rl"></ul>
-<section><h2>Aggiungi articoli alla lista</h2><form id="fa"><label for="nl">Uno per riga, puoi anche incollarli tutti insieme<textarea id="nl" rows="3"></textarea></label><button class="go">Aggiungi alla lista</button></form></section>
+<section><h2>Aggiungi articoli alla lista</h2><form id="fa"><label for="nl">Uno per riga, puoi anche incollarli tutti insieme<textarea id="nl" autocapitalize="characters" rows="3"></textarea></label><button class="go">Aggiungi alla lista</button></form></section>
 <section id="ms"><h2 id="mt"></h2><ul class="list" id="ml"></ul></section>
 </div>
 </main>
@@ -76,8 +76,8 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:8px;min-height:52px}
 #toast span{flex:1}#toast button{color:inherit;text-decoration:underline}
 </style>
-<dialog id="df" aria-labelledby="dft"><form id="ff"><h2 id="dft"></h2><label for="fn">Nome<input id="fn" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="bad" id="fd">Elimina</button><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
-<dialog id="dr" aria-labelledby="drt"><form id="fr"><h2 id="drt">Rinomina articolo</h2><label for="ra">Nome<input id="ra" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
+<dialog id="df" aria-labelledby="dft"><form id="ff"><h2 id="dft"></h2><label for="fn">Nome<input id="fn" autocapitalize="characters" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="bad" id="fd">Elimina</button><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
+<dialog id="dr" aria-labelledby="drt"><form id="fr"><h2 id="drt">Rinomina articolo</h2><label for="ra">Nome<input id="ra" autocapitalize="characters" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
 <dialog id="di" aria-labelledby="dit"><h2 id="dit"></h2><label id="dl2" for="dx">Incolla qui il messaggio ricevuto<textarea id="dx" rows="4"></textarea></label><p id="dp" role="status"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="con" hidden>Confronta</button><button type="button" class="go" id="sos" hidden>Ripristina</button></div><details id="alt" hidden><summary>Invece di confrontare</summary><div class="act"><button type="button" class="txt" id="som">Somma alle mie</button><button type="button" class="txt" id="sost">Sostituisci le mie</button></div></details></dialog><dialog id="dc" aria-labelledby="cet"><h2 id="cet"></h2><p id="ce" role="status"></p><div id="cl"></div><div class="act"><button type="button" class="go" data-x>Chiudi</button></div></dialog><input type="file" id="fi" accept=".txt,.json,text/plain" hidden>
 <div id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
 <script src="dati.js"></script>
@@ -94,6 +94,11 @@ let ordine=[],ordM=null,drag=null;
 let db=null,day=iso(new Date()),seen=day,forn=null,mese=null,offM=null,ready=false,dlg=null;
 const curM=()=>day.slice(0,7),cur=()=>/^#f-/.test(location.hash)?location.hash.slice(3):null;
 const byO=(a,b)=>{const i=ordine.indexOf(a[0]),j=ordine.indexOf(b[0]);return(i<0?1e9:i)-(j<0?1e9:j)||(a[1].creato||0)-(b[1].creato||0)};
+// nomi e articoli sempre in stampatello, anche quelli salvati prima
+const SU=t=>String(t??'').toLocaleUpperCase('it');
+const suF=m=>new Map([...m].map(([k,f])=>[k,{...f,nome:SU(f.nome),articoli:Object.fromEntries(Object.entries(f.articoli||{}).map(([s,n])=>[s,n&&SU(n)]))}]));
+const suM=m=>new Map([...m].map(([k,d])=>[k,{...d,g:Object.fromEntries(Object.entries(d.g||{}).map(([g,o])=>[g,Object.fromEntries(Object.entries(o||{}).map(([i,x])=>[i,x&&x.a?{...x,a:SU(x.a)}:x]))]))}]));
+const suC=m=>new Map([...m].map(([k,d])=>[k,{...d,f:(d.f||[]).map(([n,a])=>[SU(n),a.map(([x,q])=>[SU(x),q])])}]));
 const F=id=>forn?.get(id),active=()=>[...(forn||[])].filter(([,f])=>!f.via);
 const ov={};
 // colli del giorno, uno per articolo (righe doppie sommate)
@@ -174,7 +179,7 @@ function watch(ref,cb){let got=false;const to=setTimeout(()=>{if(!got)note('Dati
  return[ref.onSnapshot(s=>{if(!s.metadata.fromCache){got=true;clearTimeout(to)}
    if(s.metadata.fromCache&&s.empty)return;cb(new Map(s.docs.map(d=>[d.id,d.data()])));draw()},
   ()=>{got=true;clearTimeout(to);note('Collegamento ai dati interrotto. Riapri la pagina.')}),to]}
-let subM=null;function month(){if(!db||subM===curM())return;subM=curM();mese=null;if(offM){offM[0]();clearTimeout(offM[1])}offM=watch(db.collection('mesi/'+subM+'/carichi'),m=>mese=m)}
+let subM=null;function month(){if(!db||subM===curM())return;subM=curM();mese=null;if(offM){offM[0]();clearTimeout(offM[1])}offM=watch(db.collection('mesi/'+subM+'/carichi'),m=>mese=suM(m))}
 function setDay(d){if(!/^\d{4}-\d\d-\d\d$/.test(d))return;flush();day=d;month();draw()}
 const move=n=>{const d=dt(day);d.setDate(d.getDate()+n);setDay(iso(d))};
 
@@ -201,7 +206,7 @@ $('rl').addEventListener('focusin',e=>{const i=e.target,k=i.dataset.c;if(!k)retu
 for(const t of['pointerdown','mousedown'])$('rl').addEventListener(t,e=>{if(e.target.closest('.piu'))e.preventDefault()});
 $('rl').addEventListener('focusout',()=>{flush();draw()});
 $('rl').onkeydown=e=>{if(e.key!=='Enter'||!e.target.dataset.c)return;e.preventDefault();const l=[...$('rl').querySelectorAll('input')],n=l[l.indexOf(e.target)+1];n?n.focus():e.target.blur()};
-$('fa').onsubmit=async e=>{e.preventDefault();const f=cur(),t=$('nl').value,have=new Set(arts(f).map(x=>x[0])),articoli={};let n=0;
+$('fa').onsubmit=async e=>{e.preventDefault();const f=cur(),t=SU($('nl').value),have=new Set(arts(f).map(x=>x[0])),articoli={};let n=0;
  for(const r of t.split('\n')){const a=r.replace(/^\s*[-•*]\s+/,'').trim().slice(0,80),k=slug(a);if(!a||have.has(k))continue;have.add(k);articoli[k]=a;n++}
  if(!n){if(t.trim())toast('Già nella lista.');return $('nl').focus()}
  if(!can())return;$('nl').value='';
@@ -209,7 +214,7 @@ $('fa').onsubmit=async e=>{e.preventDefault();const f=cur(),t=$('nl').value,have
 
 function openF(id){dlg={k:'f',id};const f=id&&F(id);$('dft').textContent=f?'Modifica fornitore':'Nuovo fornitore';$('fn').value=f?f.nome:'';$('fd').hidden=!f;$('df').showModal();if(!f)$('fn').focus()}
 $('nuovo').onclick=()=>{if(can())openF(null)};$('mod').onclick=()=>openF(cur());
-$('ff').onsubmit=async e=>{e.preventDefault();const n=$('fn').value.trim(),id=dlg.id;if(!n)return $('fn').focus();
+$('ff').onsubmit=async e=>{e.preventDefault();const n=SU($('fn').value.trim()),id=dlg.id;if(!n)return $('fn').focus();
  if(active().some(([k,f])=>k!==id&&slug(f.nome)===slug(n)&&f.nome.toLowerCase()===n.toLowerCase()))return toast('Questo fornitore esiste già.'),$('df').close();
  if(await save('fornitori/'+(id||uid()),id?{nome:n}:{nome:n,creato:Date.now()}))$('df').close()};
 $('fd').onclick=async()=>{const id=dlg.id,n=F(id).nome;$('df').close();if(await save('fornitori/'+id,{via:true})){location.hash='fornitori';toast(n+' eliminato. I giorni già registrati restano.',()=>save('fornitori/'+id,{via:false}))}};
@@ -221,7 +226,7 @@ $('rl').onclick=async e=>{const b=e.target.closest('button');if(!b||!can()||!mes
  if(inl&&!await save('fornitori/'+f,{articoli:{[x.k]:null}}))return;
  if(x.c&&!await put({f,g,...x,c:0}))return;
  toast(x.a+' tolto dalla lista.',()=>{if(inl)save('fornitori/'+f,{articoli:{[x.k]:x.a}});if(x.c)put({f,g,...x})})};
-$('fr').onsubmit=async e=>{e.preventDefault();const a=$('ra').value.trim(),{f,g,x}=dlg,k=slug(a);if(!a)return $('ra').focus();
+$('fr').onsubmit=async e=>{e.preventDefault();const a=SU($('ra').value.trim()),{f,g,x}=dlg,k=slug(a);if(!a)return $('ra').focus();
  if(k!==x.k&&lista(f).some(y=>y.k===k))return toast('Questo articolo è già nella lista.'),$('dr').close();
  const inl=!!F(f).articoli?.[x.k];
  if(inl&&!await save('fornitori/'+f,{articoli:{...(k!==x.k&&{[x.k]:null}),[k]:a}}))return;
@@ -260,7 +265,7 @@ $('inv').onclick=async()=>{flush();const f=[...(forn||[])].filter(([k])=>righe(k
  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Messaggio copiato: incollalo in una chat.')}}catch(e){if(e?.name!=='AbortError')toast('Invio non riuscito. Riprova.')}};
 let ric=null,copia=null;
 function leggiMsg(t){const m=t.match(/RESTE1:([\w-]+)/);if(!m)return null;try{const o=JSON.parse(d64(m[1]));if(!/^\d{4}-\d\d-\d\d$/.test(o.g)||!Array.isArray(o.f))return null;
- const f=o.f.map(([n,a])=>[String(n).trim().slice(0,80),a.map(([x,p])=>[String(x).trim().slice(0,80),p.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(x=>x[0]&&x[1].length)]).filter(x=>x[0]&&x[1].length);return f.length?{g:o.g,f}:null}catch{return null}}
+ const f=o.f.map(([n,a])=>[SU(n).trim().slice(0,80),a.map(([x,p])=>[SU(x).trim().slice(0,80),p.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(x=>x[0]&&x[1].length)]).filter(x=>x[0]&&x[1].length);return f.length?{g:o.g,f}:null}catch{return null}}
 function apriI(t){ric=copia=null;$('dit').textContent=t;$('dx').value='';$('dp').textContent='';$('con').hidden=$('alt').hidden=$('sos').hidden=true;$('alt').open=false;$('dl2').hidden=t!=='Ricevi e confronta';$('di').showModal()}
 $('ric').onclick=()=>{flush();apriI('Ricevi e confronta');$('dx').focus()};
 $('dx').oninput=()=>{ric=leggiMsg($('dx').value);$('con').hidden=$('alt').hidden=!ric;
@@ -298,8 +303,8 @@ async function start(s){
   window.claude?.use?.('downloads')?.then(x=>{dl=x;draw()},()=>{});
  db=await window.claude?.use?.('db')??null;
  if(!db){note('Accedi a Claude per vedere e salvare i dati.');$('tn').textContent='–';return}
- watch(db.collection('fornitori'),m=>{forn=m;ready=true;if(late){const p=late;late=null;put(p)}if(again){const d=again;again=null;if(d.k==='f'){openF(d.id)}else{$('dr').showModal();dlg=d}[$('fn').value,$('ra').value]=s.v}});
- watch(db.collection('confronti'),m=>conf=m);
+ watch(db.collection('fornitori'),m=>{forn=suF(m);ready=true;if(late){const p=late;late=null;put(p)}if(again){const d=again;again=null;if(d.k==='f'){openF(d.id)}else{$('dr').showModal();dlg=d}[$('fn').value,$('ra').value]=s.v}});
+ watch(db.collection('confronti'),m=>conf=suC(m));
  watch(db.collection('impostazioni'),m=>{if(!ordM){const o=m.get('fornitori')?.ids;ordine=Array.isArray(o)?o:[]}});
  month();
 }
