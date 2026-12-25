@@ -58,7 +58,7 @@ main{padding-block:16px 96px}
 section h2{font-size:18px;margin:28px 0 4px}
 </style>
 <main class="w">
-<div id="home"><button id="cfb" hidden></button><input id="cerca" type="search" placeholder="Cerca articolo o fornitore" aria-label="Cerca articolo o fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><p id="as" role="status" hidden></p><ul class="list" id="al"></ul><button class="go" id="nuovo">Aggiungi fornitore</button>
+<div id="home"><button id="cfb" hidden></button><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button class="go" id="nuovo">Aggiungi fornitore</button>
 <section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Invia al collega la giornata scelta: la incolla in Ricevi e vede subito se vi trovate.</p><div><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
 <div id="forn" hidden><input id="cart" type="search" placeholder="Cerca articolo" aria-label="Cerca articolo" autocomplete="off" enterkeyhint="search" hidden><p id="cn" class="empty" role="status" hidden>Nessun articolo con questo nome.</p>
 <p class="empty" id="re" hidden>La lista è vuota. Scrivi qui sotto gli articoli di questo fornitore: li ritroverai ogni giorno.</p><ul class="list" id="rl"></ul>
@@ -75,7 +75,7 @@ dialog::backdrop{background:#000a}dialog h2{font-size:20px;margin-bottom:14px}di
 #dc table{width:100%;border-collapse:collapse}#dc th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:4px 6px}#dc th:first-child,#dc td:first-child{text-align:start;padding-inline-start:0;overflow-wrap:anywhere}#dc td{border-top:1px solid var(--line);text-align:right;padding:6px;font-size:16px}#dc td.v{font-weight:600;color:var(--bad)}#dc td+td,#dc th+th{width:84px}#dc td:last-child{padding-inline-end:0}#dc td button{width:100%;padding:0 4px;background:var(--field);border:1px solid var(--line)}#dc .cz td:last-child{width:92px}#dc .cz button{font-size:14px}
 summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer}#dc details td{padding:8px 6px}
 #nv{width:100%;border-radius:0;min-height:48px;background:var(--acc);color:#231700}#sc #ver{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0;font-size:14px}#sc #ver button{background:none;border:0;padding:0}
-#cerca,#cart{margin-bottom:8px}#cerca:not(:placeholder-shown),#cart:not(:placeholder-shown){text-transform:uppercase}#as{margin:14px 0 2px;font-weight:600}#rl li.ev{background:light-dark(#fff1d3,#3a2f14)}
+#cerca,#cart{margin-bottom:8px}#cerca:not(:placeholder-shown),#cart:not(:placeholder-shown){text-transform:uppercase}
 #sc #azz{grid-column:1/-1}#dz .sc{display:grid;gap:8px;margin:14px 0 4px}#dz .sc button{min-height:48px;background:var(--field);border:1px solid var(--line)}#dz p{margin:0}
 #sc p{margin:0 0 12px;color:var(--mute);font-size:15px}#sc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sc button{background:var(--field);border:1px solid var(--line)}
 #di textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px}#dp{white-space:pre-line;margin:0 0 12px}
@@ -154,13 +154,10 @@ function draw(){
   const q=ordM?'':$('cerca').value.trim();$('cerca').hidden=!!ordM||(!l.length&&!q);
   $('tn').textContent=ld?'…':num(l.reduce((s,x)=>s+x.s,0));$('tl').textContent='colli in totale';
   const v=l.filter(x=>!q||trova(q,x.v.nome));
-  const ar=q?l.flatMap(x=>lista(x.k).filter(y=>trova(q,y.a)).map(y=>({...y,f:x}))).sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'})):[];
-  $('as').hidden=!ar.length;$('as').textContent=(ar.length===1?'1 articolo trovato: ':ar.length+' articoli trovati: ')+num(ar.reduce((s,y)=>s+y.c,0))+' colli';
-  $('al').innerHTML=ar.map(y=>`<li><button data-f="${esc(y.f.k)}" data-h="${esc(y.k)}"><b>${esc(y.a)}<small>${esc(y.f.v.nome)}</small></b><span class="n ${y.c?'':'zero'}">${mese?num(y.c):'…'}</span></button></li>`).join('');
   $('fl').innerHTML=v.map(x=>`<li><button data-f="${esc(x.k)}"><b>${esc(x.v.nome)}<small>${mese?(x.n?x.n+(x.n===1?' articolo':' articoli'):'Nessun articolo'):''}</small>${(y=>y?`<small class="${y.no.length?'no':'si'}">${y.no.length?nd(y.no.length):y.co.length?nc(y.co.length)+' al collega':'Vi trovate'}</small>`:'')(cf?.find(y=>y.k===slug(x.v.nome)))}</b><span class="n ${x.s?'':'zero'}">${mese?num(x.s):'…'}</span></button></li>`).join('');
   if(ordM){ordM=ordM.filter(k=>F(k)&&!F(k).via);$('fl').innerHTML=ordM.map((k,i)=>{const n=esc(F(k).nome);return`<li class="o" data-o="${esc(k)}"><button class="h" tabindex="-1" aria-hidden="true">≡</button><b>${n}</b><button data-m="-1" aria-label="Sposta su ${n}" ${i?'':'disabled'}>↑</button><button data-m="1" aria-label="Sposta giù ${n}" ${i<ordM.length-1?'':'disabled'}>↓</button></li>`}).join('')}
-  $('he').hidden=!forn||!!ordM||v.length>0||ar.length>0;
-  $('he').innerHTML=q?'Nessun articolo o fornitore con questo nome.':'<h2>Inizia dal primo fornitore</h2>Aggiungilo qui sotto, poi aprilo per inserire articoli e colli.';
+  $('he').hidden=!forn||!!ordM||v.length>0;
+  $('he').innerHTML=q?'Nessun fornitore con questo nome.':'<h2>Inizia dal primo fornitore</h2>Aggiungilo qui sotto, poi aprilo per inserire articoli e colli.';
   $('copia').disabled=ld;
  }else{
   $('tn').textContent=ld?'…':num(sum(id));$('tl').textContent='colli in questo giorno';
@@ -200,10 +197,8 @@ const move=n=>{const d=dt(day);d.setDate(d.getDate()+n);setDay(iso(d))};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('oggi').onclick=()=>setDay(iso(new Date()));$('data').onchange=e=>setDay(e.target.value);
 $('data').onclick=e=>{try{e.target.showPicker()}catch{}};
 $('back').onclick=()=>{location.hash='fornitori'};
-let evid=null;
-addEventListener('hashchange',()=>{flush();$('nl').value=$('cart').value='';draw();scrollTo(0,0);const e=evid&&cur()&&$('c-'+evid)?.closest('li');evid=null;if(e){e.classList.add('ev');e.scrollIntoView({block:'center'})}});
+addEventListener('hashchange',()=>{flush();$('nl').value=$('cart').value='';draw();scrollTo(0,0);});
 $('cart').oninput=filtra;
-$('al').onclick=e=>{const b=e.target.closest('[data-h]');if(b){evid=b.dataset.h;location.hash='f-'+b.dataset.f}};
 for(const i of['cerca','cart'])$(i).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('cerca').oninput=draw;
 $('ord').onclick=()=>{if(!ordM&&!can())return;$('cerca').value='';ordM=ordM?null:active().sort(byO).map(x=>x[0]);draw()};
@@ -345,7 +340,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-9';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-11';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
