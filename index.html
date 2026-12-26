@@ -59,7 +59,7 @@ section h2{font-size:18px;margin:28px 0 4px}
 </style>
 <main class="w">
 <div id="home"><button id="cfb" hidden></button><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button class="go" id="nuovo">Aggiungi fornitore</button>
-<section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Se siete vicini, uno mostra il QR e l'altro lo inquadra. A distanza, Invia giornata: il collega la incolla in Ricevi. Restano le ultime due settimane, i giorni più vecchi si cancellano da soli.</p><div><button id="mqr">Mostra QR</button><button id="iqr">Inquadra QR</button><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
+<section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Se siete vicini, uno mostra il QR e l'altro lo inquadra. A distanza, Invia giornata: il collega la incolla in Ricevi. Resta l'ultimo mese, i giorni più vecchi si cancellano da soli.</p><div><button id="mqr">Mostra QR</button><button id="iqr">Inquadra QR</button><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
 <div id="forn" hidden><input id="cart" type="search" placeholder="Cerca articolo" aria-label="Cerca articolo" autocomplete="off" enterkeyhint="search" hidden><p id="cn" class="empty" role="status" hidden>Nessun articolo con questo nome.</p>
 <p class="empty" id="re" hidden>La lista è vuota. Scrivi qui sotto gli articoli di questo fornitore: li ritroverai ogni giorno.</p><ul class="list" id="rl"></ul>
 <section><h2>Aggiungi articoli alla lista</h2><form id="fa"><label for="nl">Uno per riga, puoi anche incollarli tutti insieme<textarea id="nl" autocapitalize="characters" rows="3"></textarea></label><button class="go">Aggiungi alla lista</button></form></section>
@@ -234,11 +234,11 @@ $('nuovo').onclick=()=>{if(can())openF(null)};$('mod').onclick=()=>openF(cur());
 $('ff').onsubmit=async e=>{e.preventDefault();const n=SU($('fn').value.trim()),id=dlg.id;if(!n)return $('fn').focus();
  if(active().some(([k,f])=>k!==id&&slug(f.nome)===slug(n)&&f.nome.toLowerCase()===n.toLowerCase()))return toast('Questo fornitore esiste già.'),$('df').close();
  if(await save('fornitori/'+(id||uid()),id?{nome:n}:{nome:n,creato:Date.now()}))$('df').close()};
-// pulizia automatica: tiene 14 giorni contando dall'ultimo giorno con dei colli, mai oltre oggi.
+// pulizia automatica: tiene 31 giorni contando dall'ultimo giorno con dei colli, mai oltre oggi.
 // Cosi' dopo le ferie, o se la data del telefono e' sbagliata, gli ultimi dati restano.
 function pulisci(){try{const d=telefono.tutto();let ult='';
  for(const[k,v]of Object.entries(d))if(k.startsWith('mesi/'))for(const[g,o]of Object.entries(v.g||{}))if(g>ult&&g<=iso(new Date())&&Object.values(o||{}).some(x=>x&&x.c>0))ult=g;
- if(!ult)return;const l=dt(ult);l.setDate(l.getDate()-14);const lim=iso(l);let n=0;
+ if(!ult)return;const l=dt(ult);l.setDate(l.getDate()-31);const lim=iso(l);let n=0;
  for(const[k,v]of Object.entries(d)){
   if(k.startsWith('confronti/')&&k.slice(10)<lim){localStorage.removeItem('reste:'+k);n++}
   else if(k.startsWith('mesi/')){const e=Object.entries(v.g||{}),t=e.filter(([g])=>g>=lim);if(t.length===e.length)continue;n++;
@@ -397,7 +397,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-14';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-15';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
