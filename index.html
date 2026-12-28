@@ -58,6 +58,7 @@ main{padding-block:16px 96px}
 section h2{font-size:18px;margin:28px 0 4px}
 </style>
 <main class="w">
+<button id="det" hidden>Detta i colli</button>
 <div id="home"><button id="cfb" hidden></button><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button class="go" id="nuovo">Aggiungi fornitore</button>
 <section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Se siete vicini, uno mostra il QR e l'altro lo inquadra. A distanza, Invia giornata: il collega la incolla in Ricevi. Resta l'ultimo mese, i giorni più vecchi si cancellano da soli.</p><div><button id="mqr">Mostra QR</button><button id="iqr">Inquadra QR</button><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
 <div id="forn" hidden><input id="cart" type="search" placeholder="Cerca articolo" aria-label="Cerca articolo" autocomplete="off" enterkeyhint="search" hidden><p id="cn" class="empty" role="status" hidden>Nessun articolo con questo nome.</p>
@@ -79,6 +80,9 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 #sc #azz{grid-column:1/-1}#dz .sc{display:grid;gap:8px;margin:14px 0 4px}#dz .sc button{min-height:48px;background:var(--field);border:1px solid var(--line)}#dz p,#dq p{margin:0 0 14px}#dm h2{margin-bottom:4px}#dm p{margin:0 0 12px;font-size:15px}#dm #mn{margin:8px 0 0;text-align:center}#mc{display:block;width:100%;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
 #dk{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:#000;color:#fff;overflow:hidden}#dk[open]{display:flex;flex-direction:column}#dk p{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;text-align:center;font-weight:600}#kv{flex:1;min-height:0;position:relative;display:grid;place-items:center}#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#kv i{position:relative;width:min(78vw,340px);aspect-ratio:1;border:4px solid var(--acc);border-radius:22px}#dk button{margin:16px 16px calc(16px + env(safe-area-inset-bottom));background:#ffffff2b}
 #dp.al,#dk p.al{background:#b3261e;color:#fff;font-weight:600}#dp.al{padding:12px 14px;border-radius:8px}
+#det{width:100%;margin-bottom:8px;background:var(--field);border:1px solid var(--line);color:var(--link)}
+#dd{margin-top:max(12px,env(safe-area-inset-top));padding:16px;max-height:88dvh}#dd h2{margin-bottom:8px}#dd label{margin-bottom:8px}#dd textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:8px 12px;margin-top:4px;resize:vertical}#de{margin:0 0 4px;font-size:14px;color:var(--mute)}#dd h3{font-size:15px;margin:12px 0 0}#dd .vr{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}#dd .vr span{flex:1;overflow-wrap:anywhere}#dd .vr small{color:var(--mute);font-size:13px;display:block}#dd .er{color:var(--bad)}#dd .er small{color:var(--bad)}
+#dd .act{position:sticky;bottom:-16px;background:var(--bg);padding:8px 0;margin-bottom:-8px}
 #dqt{overflow-wrap:anywhere}#dqs{background:#b3261e;color:#fff}
 #sc p{margin:0 0 12px;color:var(--mute);font-size:15px}#sc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sc button{background:var(--field);border:1px solid var(--line)}
 #di textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px}#dp{white-space:pre-line;margin:0 0 12px}
@@ -89,6 +93,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 <dialog id="dr" aria-labelledby="drt"><form id="fr"><h2 id="drt">Rinomina articolo</h2><label for="ra">Nome<input id="ra" autocapitalize="characters" maxlength="80" autocomplete="off"></label><div class="act"><button type="button" class="txt" data-x>Annulla</button><button class="go">Salva</button></div></form></dialog>
 <dialog id="di" aria-labelledby="dit"><h2 id="dit"></h2><label id="dl2" for="dx">Incolla qui il messaggio ricevuto<textarea id="dx" rows="4"></textarea></label><p id="dp" role="status"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="con" hidden>Confronta</button><button type="button" class="go" id="sos" hidden>Ripristina</button></div><details id="alt" hidden><summary>Invece di confrontare</summary><div class="act"><button type="button" class="txt" id="som">Somma alle mie</button><button type="button" class="txt" id="sost">Sostituisci le mie</button></div></details></dialog><dialog id="dc" aria-labelledby="cet"><h2 id="cet"></h2><p id="ce" role="status"></p><div id="cl"></div><div class="act"><button type="button" class="bad" id="ced">Elimina ricevuto</button><button type="button" class="go" data-x>Chiudi</button></div></dialog><dialog id="dm" aria-labelledby="dmt"><h2 id="dmt"></h2><p>Fai inquadrare questo codice al collega.</p><canvas id="mc" role="img" aria-label="Codice QR della giornata"></canvas><p id="mn"></p><div class="act"><button type="button" class="go" data-x>Chiudi</button></div></dialog>
 <dialog id="dk" aria-label="Inquadra il codice del collega"><p id="kt" role="status"></p><div id="kv"><video id="vid" playsinline muted autoplay></video><i></i></div><button type="button" data-x>Annulla</button></dialog>
+<dialog id="dd" aria-labelledby="ddt"><h2 id="ddt"></h2><label for="dv">Tocca il microfono della tastiera e parla<textarea id="dv" rows="3" autocomplete="off"></textarea></label><p id="de"></p><div id="dl3"></div><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="ds" disabled>Salva</button></div></dialog>
 <dialog id="dq" aria-labelledby="dqt"><h2 id="dqt"></h2><p id="dqp"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" id="dqs">Elimina</button></div></dialog><dialog id="dz" aria-labelledby="dzt"><h2 id="dzt">Azzera colli</h2><p id="dzp"></p><div class="sc"><button type="button" class="bad" id="zg"></button><button type="button" class="bad" id="zt">Tutti i giorni</button><button type="button" class="bad" id="zs">Sì, azzera tutti i giorni</button></div><div class="act"><button type="button" class="txt" data-x>Annulla</button></div></dialog><input type="file" id="fi" accept=".txt,.json,text/plain" hidden>
 <div id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
 <script src="dati.js"></script>
@@ -152,7 +157,7 @@ function draw(){
  const id=cur(),f=id&&F(id),t=iso(new Date()),ld=!forn||!mese;
  $('dl').textContent=fmt(day,{weekday:'short',day:'numeric',month:'long',...(day.slice(0,4)!==t.slice(0,4)&&{year:'numeric'})});
  $('data').value=day;$('oggi').hidden=day===t;
- const cf=drawC();$('home').hidden=document.querySelector('.day').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
+ const cf=drawC();$('home').hidden=document.querySelector('.day').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;$('det').hidden=!!ordM||ld||(id?!f:!active().length);$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
  $('tit').textContent=id?(f?f.nome:forn?'Fornitore non trovato':'…'):'Reste';
  if(!id){
   const l=[...(forn||[])].map(([k,v])=>({k,v,s:sum(k),n:righe(k).length})).filter(x=>!x.v.via||x.n).sort((a,b)=>byO([a.k,a.v],[b.k,b.v]));
@@ -245,6 +250,65 @@ function pulisci(){try{const d=telefono.tutto();let ult='';
   else if(k.startsWith('mesi/')){const e=Object.entries(v.g||{}),t=e.filter(([g])=>g>=lim);if(t.length===e.length)continue;n++;
    if(t.length)localStorage.setItem('reste:'+k,JSON.stringify({...v,g:Object.fromEntries(t)}));else localStorage.removeItem('reste:'+k)}}
  if(n)dispatchEvent(new Event('storage'))}catch{}}
+{
+// dettatura: dal testo scritto dal microfono della tastiera a fornitore, articolo e colli
+const NUM=(()=>{const u=['','UNO','DUE','TRE','QUATTRO','CINQUE','SEI','SETTE','OTTO','NOVE','DIECI','UNDICI','DODICI','TREDICI','QUATTORDICI','QUINDICI','SEDICI','DICIASSETTE','DICIOTTO','DICIANNOVE'],d=['','','VENTI','TRENTA','QUARANTA','CINQUANTA','SESSANTA','SETTANTA','OTTANTA','NOVANTA'],m=new Map([['UN',1],['UNA',1]]);
+ for(let n=1;n<1000;n++){const c=Math.floor(n/100),r=n%100;let w=c?(c>1?u[c]:'')+'CENTO':'';if(r<20)w+=u[r];else{const t=d[Math.floor(r/10)],x=r%10;w+=(x===1||x===8?t.slice(0,-1):t)+u[x]}m.set(w,n)}m.set('MILLE',1000);return m})();
+const ROM={I:'1',II:'2',III:'3',IV:'4',PRIMA:'1',PRIMO:'1',SECONDA:'2',SECONDO:'2',TERZA:'3',TERZO:'3',QUARTA:'4',QUARTO:'4'};
+const parole=t=>SU(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.](?=\d{3}(?!\d))/g,'$1').match(/\d+|[A-Z]+|\+/g)||[];
+const canon=a=>a.map(w=>ROM[w]||(NUM.has(w)&&w!=='UN'&&w!=='UNA'?String(NUM.get(w)):w)).join('');
+function simile(a,b){if(a===b)return 1;if(a.replace(/\D/g,'')!==b.replace(/\D/g,''))return 0;const n=Math.max(a.length,b.length);if(Math.min(a.length,b.length)<4)return 0;
+ let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}const s=1-p[b.length]/n;return s>=(n<6?.74:.78)?s:0}
+const RIEMP=new Set(['E','I','IL','LO','LA','GLI','LE','DI','DA','DEL','DELLE','DEI','COLLI','COLLO','FORNITORE','POI','ALLORA','NUMERO']);
+// forn: [{id,nome,art:[nome]}], cor: id del fornitore gia' aperto
+function capisci(testo,forn,cor){
+ const w=parole(testo),F=forn.map(f=>({...f,c:canon(parole(f.nome)),a:f.art.map(n=>({n,c:canon(parole(n))})).filter(a=>a.c)})),ok=[],no=[];
+ const num=i=>{if(/^\d+$/.test(w[i]||''))return[+w[i],1];for(let k=3;k;k--){const s=w.slice(i,i+k);if(s.length===k&&s.every(x=>/^[A-Z]+$/.test(x))&&NUM.has(s.join('')))return[NUM.get(s.join('')),k]}return null};
+ const salta=i=>{while(RIEMP.has(w[i]))i++;return i};
+ const quanti=i=>{i=salta(i);let n=num(i);if(!n)return null;const p=[n[0]];i+=n[1];let dubbio=false;
+  for(;;){const j=salta(i);if((w[j]==='+'||w[j]==='PIU')&&(n=num(salta(j+1)))){p.push(n[0]);i=salta(j+1)+n[1]}else if(/^\d+$/.test(w[j]||'')){p.push(+w[j]);i=j+1;dubbio=true}else break}return{p,i,dubbio}};
+ let f=F.find(x=>x.id===cor)||null,i=0,ign=[];
+ const nome=()=>f?f.nome+' ':'';
+ const scarta=(t,m)=>no.push({t:nome()+t,m});
+ const chiudi=n=>{if(!ign.length&&n===undefined)return;scarta([...ign,n].filter(x=>x!==undefined).join(' '),ign.length?'non capito':'manca l\'articolo');ign=[]};
+ while(i<w.length){
+  if(RIEMP.has(w[i])&&!F.some(x=>x.c.startsWith(w[i])&&x.c===canon(w.slice(i,i+2)))){i++;continue}
+  let best=null;const prova=(cl,s,k,o)=>{const v=[cl,-s,-k];if(!best||v[0]<best.v[0]||(v[0]===best.v[0]&&(v[1]<best.v[1]||(v[1]===best.v[1]&&v[2]<best.v[2]))))best={v,k,...o}};
+  for(let k=1;k<=6&&i+k<=w.length;k++){if(w[i+k-1]==='+')break;const c=canon(w.slice(i,i+k)),q=quanti(i+k);
+   for(const x of F){const s=simile(c,x.c);if(s&&!q)prova(s===1?2:5,s,k,{f:x})}
+   if(f)for(const a of f.a){const s=simile(c,a.c);if(s)prova(q?(s===1?1:4):(s===1?7:9),s,k,{in:f,a,q,s})}
+   const alt=F.filter(x=>x!==f).map(x=>[x,x.a.map(a=>[a,simile(c,a.c)]).filter(y=>y[1]).sort((p,q)=>q[1]-p[1])[0]]).filter(x=>x[1]);
+   if(alt.length&&q){const m=Math.max(...alt.map(x=>x[1][1])),u=alt.filter(x=>x[1][1]===m);prova(m===1?3:6,m,k,u.length===1?{in:u[0][0],a:u[0][1][0],q,s:m}:{piu:u.map(x=>x[0].nome),a:u[0][1][0],q})}}
+  if(best&&!(num(i)&&best.v[0]>2)){
+   if(ign.length)chiudi();
+   if(best.f){f=best.f;i+=best.k;continue}
+   if(!best.q){scarta(best.a.n,'manca il numero');i+=best.k;continue}
+   const t=best.a.n+' '+best.q.p.join(' + ');i=best.q.i;
+   if(best.piu)no.push({t,m:'in quale fornitore? '+best.piu.join(' o ')});
+   else if(best.q.dubbio)no.push({t:best.in.nome+' '+best.a.n+' '+best.q.p.join(' '),m:'numero non chiaro'});
+   else if(best.q.p.some(n=>!n))no.push({t:best.in.nome+' '+t,m:'numero zero'});
+   else{const g=ok.find(x=>x.id===best.in.id&&x.a===best.a.n);if(g)g.p.push(...best.q.p);else ok.push({id:best.in.id,f:best.in.nome,a:best.a.n,p:best.q.p,s:best.s})}
+   continue}
+  const n=num(i);if(n){const q=quanti(i);chiudi(q.p.join(q.dubbio?' ':' + '));i=q.i}else ign.push(w[i++])}
+ chiudi();return{ok,no}}
+let vd=null,vt;
+const legge=()=>vd&&capisci($('dv').value,active().sort(byO).map(([id,f])=>({id,nome:f.nome,art:lista(id).map(x=>x.a)})),vd.f);
+function mostra(){const r=legge();if(!r)return;const m=new Map();for(const x of r.ok)m.has(x.id)?m.get(x.id).push(x):m.set(x.id,[x]);
+ $('de').hidden=!!$('dv').value.trim();
+ $('dl3').innerHTML=(r.no.length?'<h3 class="er">Da controllare</h3>'+r.no.map(x=>`<div class="vr er"><span>${esc(x.t)}<small>${esc(x.m)}</small></span></div>`).join(''):'')+[...m].map(([id,l])=>`<h3>${esc(l[0].f)}</h3>`+l.map(x=>{const y=righe(id,vd.g).find(y=>y.a===x.a),t=x.p.reduce((a,b)=>a+b,0);return`<div class="vr"><span>${esc(x.a)}${y||x.p.length>1?`<small>${[...(y?[num(y.c)]:[]),...x.p.map(num)].join(' + ')}</small>`:''}</span><b class="n">${num(t+(y?.c||0))}</b></div>`}).join('')).join('');
+ const n=r.ok.length;$('ds').disabled=!n;$('ds').textContent=n?'Salva '+n+(n===1?' articolo':' articoli'):'Salva'}
+$('det').onclick=()=>{if(!can()||!mese)return;flush();const f=cur();vd={g:day,f};$('ddt').textContent=(f?F(f).nome+', ':'Detta i colli di ')+fmt(day,{weekday:'short',day:'numeric',month:'long'}).toLowerCase();
+ $('de').textContent=f?'Esempio: golden 30, stark 2, royal 10 più 5.':'Prima il fornitore, poi gli articoli. Esempio: casse, golden 30, stark 2. Pere, spadoni 5.';$('dv').value='';mostra();$('dd').showModal();$('dv').focus()};
+$('dv').oninput=()=>{clearTimeout(vt);vt=setTimeout(mostra,200)};
+$('dd').addEventListener('close',()=>{clearTimeout(vt);vd=null});
+$('ds').onclick=async()=>{const r=legge(),g=vd?.g;if(!r?.ok.length)return;$('ds').disabled=true;const prima=[];
+ const esiti=await Promise.all(r.ok.map(x=>{const y=righe(x.id,g).find(y=>y.a===x.a),k=slug(x.a),p=[...(y?.p||[]).filter(n=>n>0),...x.p];prima.push({f:x.id,g,k,a:x.a,c:y?.c||0,p:y?.p||[0]});return put({f:x.id,g,k,a:x.a,c:p.reduce((a,b)=>a+b,0),p,keys:y?.keys||[]})}));
+ if(esiti.some(x=>!x)){mostra();return}
+ const n=r.ok.length;
+ // restano nella casella solo le voci da sistemare
+ if(r.no.length){$('dv').value=r.no.map(x=>x.t.toLowerCase()).join(', ');vd.f=null;mostra()}else $('dd').close();
+ toast(n===1?'1 articolo salvato.':n+' articoli salvati.',()=>Promise.all(prima.map(x=>put({...x,keys:righe(x.f,g).find(y=>y.k===x.k)?.keys||[]}))))};
+}
 // scambio con il QR: solo maiuscole, cifre e pochi segni, cosi' il codice resta piccolo
 let carica;const libQR=()=>carica??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='qr.js';e.onload=ok;e.onerror=()=>{carica=null;e.remove();no(new Error('qr'))};document.head.append(e)});
 const alfa=t=>SU(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^0-9A-Z+\-./:]+/g,' ').trim();
@@ -401,7 +465,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-19';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-20';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
