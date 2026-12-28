@@ -151,7 +151,7 @@ function draw(){
  const id=cur(),f=id&&F(id),t=iso(new Date()),ld=!forn||!mese;
  $('dl').textContent=fmt(day,{weekday:'short',day:'numeric',month:'long',...(day.slice(0,4)!==t.slice(0,4)&&{year:'numeric'})});
  $('data').value=day;$('oggi').hidden=day===t;
- const cf=drawC();$('home').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
+ const cf=drawC();$('home').hidden=document.querySelector('.day').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
  $('tit').textContent=id?(f?f.nome:forn?'Fornitore non trovato':'…'):'Reste';
  if(!id){
   const l=[...(forn||[])].map(([k,v])=>({k,v,s:sum(k),n:righe(k).length})).filter(x=>!x.v.via||x.n).sort((a,b)=>byO([a.k,a.v],[b.k,b.v]));
@@ -164,7 +164,7 @@ function draw(){
   $('he').innerHTML=q?'Nessun fornitore con questo nome.':'<h2>Inizia dal primo fornitore</h2>Aggiungilo qui sotto, poi aprilo per inserire articoli e colli.';
   $('copia').disabled=ld;
  }else{
-  $('tn').textContent=ld?'…':num(sum(id));$('tl').textContent='colli in questo giorno';
+  $('tn').textContent=ld?'…':num(sum(id));$('tl').textContent='colli di '+$('dl').textContent.toLowerCase();
   drawL(id);$('fa').hidden=!f;
   const g=Object.keys(mese?.get(id)?.g||{}).filter(d=>righe(id,d).length).sort().reverse();
   $('ms').hidden=!g.length;$('mt').textContent=fmt(day,{month:'long',year:'numeric'})+': '+num(g.reduce((s,d)=>s+sum(id,d),0))+' colli';
@@ -314,7 +314,7 @@ function creaPdf(l){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),B=27
  const avanti=()=>{if(X===SX)X=DX;else{d.addPage();X=SX;su=22}R=X+w;y=su};
  const head=(n,t,seg)=>{d.setFillColor(228,238,231);d.rect(X,y-5.5,w,8,'F');st(12,'bold');let sp=w-6;if(!seg){const c=num(t)+' colli';T(c,R-2,{align:'right'});sp-=d.getTextWidth(c)}
   const m=n+(seg?' (segue)':'');let z=12;while(z>8&&d.getTextWidth(m)>sp)st(--z,'bold');T(d.splitTextToSize(m,sp)[0],X+2);y+=8.5};
- st(18,'bold');T('Reste',SX);if(l.length>1){st(14,'bold');T('Totale '+num(l.reduce((s,[k])=>s+sum(k),0))+' colli',DX+w,{align:'right'})}
+ st(18,'bold');T('Reste',SX);
  y+=7;st(12);T(fmt(day,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),SX);y+=12;su=y;
  // se basta una pagina, divide i fornitori tra le colonne nel modo più equilibrato, senza cambiare l'ordine
  st(11);const alt=l.map(([k])=>13.5+righe(k).reduce((s,x)=>s+6.8+(d.splitTextToSize(x.a,w-22).length-1)*5,0)),som=a=>a.reduce((s,n)=>s+n,0);let taglio=-1,mig=B-su+9.8;
@@ -397,7 +397,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-17';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-18';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};

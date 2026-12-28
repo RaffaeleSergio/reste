@@ -1,6 +1,6 @@
 // Tiene l'app sul telefono: si apre anche senza internet.
 // A ogni modifica aumentare il numero qui e in VER dentro index.html: devono essere uguali.
-const VERSIONE='reste-17',FILE=['./','dati.js','manifest.webmanifest'];
+const VERSIONE='reste-18',FILE=['./','dati.js','manifest.webmanifest'];
 // File pesanti che non cambiano: si scaricano una volta sola. Se uno cambia, aumentare il numero di FISSI.
 const FISSI='fissi-1',PESANTI=['jspdf.js','qr.js','icona.png','icona-512.png'],VECCHIE=['reste-15','reste-14','reste-13'];
 async function scarica(f,v){const r=await fetch(f+'?v='+v,{cache:'reload'});if(!r.ok)throw new Error(f);return r}
