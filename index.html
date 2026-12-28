@@ -78,6 +78,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 #cerca,#cart{margin-bottom:8px}#cerca:not(:placeholder-shown),#cart:not(:placeholder-shown){text-transform:uppercase}
 #sc #azz{grid-column:1/-1}#dz .sc{display:grid;gap:8px;margin:14px 0 4px}#dz .sc button{min-height:48px;background:var(--field);border:1px solid var(--line)}#dz p,#dq p{margin:0 0 14px}#dm h2{margin-bottom:4px}#dm p{margin:0 0 12px;font-size:15px}#dm #mn{margin:8px 0 0;text-align:center}#mc{display:block;width:100%;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
 #dk{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:#000;color:#fff;overflow:hidden}#dk[open]{display:flex;flex-direction:column}#dk p{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;text-align:center;font-weight:600}#kv{flex:1;min-height:0;position:relative;display:grid;place-items:center}#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#kv i{position:relative;width:min(78vw,340px);aspect-ratio:1;border:4px solid var(--acc);border-radius:22px}#dk button{margin:16px 16px calc(16px + env(safe-area-inset-bottom));background:#ffffff2b}
+#dp.al,#dk p.al{background:#b3261e;color:#fff;font-weight:600}#dp.al{padding:12px 14px;border-radius:8px}
 #dqt{overflow-wrap:anywhere}#dqs{background:#b3261e;color:#fff}
 #sc p{margin:0 0 12px;color:var(--mute);font-size:15px}#sc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sc button{background:var(--field);border:1px solid var(--line)}
 #di textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px}#dp{white-space:pre-line;margin:0 0 12px}
@@ -268,7 +269,7 @@ const spegni=()=>{turno++;flusso?.getTracks().forEach(t=>t.stop());flusso=null;$
 $('dk').addEventListener('close',spegni);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('dk').open)$('dk').close()});
 $('iqr').onclick=async()=>{flush();if(!navigator.mediaDevices?.getUserMedia)return toast('Fotocamera non disponibile: usa Invia giornata.');
- const io=++turno;$('kt').textContent='Apro la fotocamera…';$('dk').showModal();let s;
+ const io=++turno;$('kt').textContent='Apro la fotocamera…';$('kt').classList.remove('al');$('dk').showModal();let s;
  try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}})}
  catch(e){if(io===turno){$('dk').close();toast(e?.name==='NotAllowedError'?'Permesso negato: riprova e tocca Consenti per la fotocamera.':'Fotocamera non disponibile. Riprova.')}return}
  if(io!==turno)return s.getTracks().forEach(t=>t.stop());
@@ -283,6 +284,7 @@ $('iqr').onclick=async()=>{flush();if(!navigator.mediaDevices?.getUserMedia)retu
   if(m[3]!==h||+m[2]!==tot){h=m[3];tot=+m[2];avuti=new Map()}avuti.set(+m[1],m[4]);
   if(avuti.size<tot){$('kt').textContent='Letti '+avuti.size+' codici di '+tot+': resta fermo';continue}
   const tt=Array.from({length:tot},(_,i)=>avuti.get(i+1)||'').join(''),o=somma4(tt)===h?daQR(tt):null;if(!o){avuti=new Map();$('kt').textContent='Codice non valido: aggiornate Reste su tutti e due i telefoni';continue}
+  const no=altroGiorno(o);if(no){avuti=new Map();$('kt').textContent=no;$('kt').classList.add('al');continue}
   $('dk').close();ric=o;return $('con').onclick()}};
 // conferma prima di eliminare
 const chiedi=(t,p)=>new Promise(ok=>{const d=$('dq');let si=false;$('dqt').textContent=t;$('dqp').textContent=p;$('dqs').onclick=()=>{si=true;d.close()};d.addEventListener('close',()=>ok(si),{once:true});d.showModal()});
@@ -353,10 +355,12 @@ function leggiTesto(t){const m=t.match(/RESTE (\d\d)\/(\d\d)\/(\d{4})\s*\n([\s\S
  return f.length&&c===+m[5]&&n===+m[6]?{g:m[3]+'-'+m[2]+'-'+m[1],f}:null}
 function leggiMsg(t){const m=t.match(/RESTE1:([\w-]+)/);if(!m)return leggiTesto(t);try{const o=JSON.parse(d64(m[1]));if(!/^\d{4}-\d\d-\d\d$/.test(o.g)||!Array.isArray(o.f))return null;
  const f=o.f.map(([n,a])=>[SU(n).trim().slice(0,80),a.map(([x,p])=>[SU(x).trim().slice(0,80),p.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(x=>x[0]&&x[1].length)]).filter(x=>x[0]&&x[1].length);return f.length?{g:o.g,f}:null}catch{return null}}
-function apriI(t){ric=copia=null;$('dit').textContent=t;$('dx').value='';$('dp').textContent='';$('con').hidden=$('alt').hidden=$('sos').hidden=true;$('alt').open=false;$('dl2').hidden=t!=='Ricevi e confronta';$('di').showModal()}
+function apriI(t){ric=copia=null;$('dit').textContent=t;$('dx').value='';$('dp').textContent='';$('dp').classList.remove('al');$('con').hidden=$('alt').hidden=$('sos').hidden=true;$('alt').open=false;$('dl2').hidden=t!=='Ricevi e confronta';$('di').showModal()}
 $('ric').onclick=()=>{flush();apriI('Ricevi e confronta');$('dx').focus()};
-$('dx').oninput=()=>{ric=leggiMsg($('dx').value);$('con').hidden=$('alt').hidden=!ric;
- $('dp').textContent=ric?fmt(ric.g,{weekday:'long',day:'numeric',month:'long'})+'\n'+ric.f.map(([n,a])=>n+': '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))+' colli').join('\n'):$('dx').value.trim()?'Messaggio non valido: copialo tutto, fino in fondo.':''};
+// si confronta solo la giornata di oggi
+const altroGiorno=o=>o&&o.g!==iso(new Date())?'Attenzione: il collega ha lavorato con la data '+(o.g<iso(new Date())?'vecchia':'sbagliata')+', '+fmt(o.g,{weekday:'long',day:'numeric',month:'long'}).toLowerCase()+'. Deve mettere i colli nella giornata di oggi e rimandarli.':'';
+$('dx').oninput=()=>{ric=leggiMsg($('dx').value);const no=altroGiorno(ric);if(no)ric=null;$('dp').classList.toggle('al',!!no);$('con').hidden=$('alt').hidden=!ric;
+ $('dp').textContent=ric?fmt(ric.g,{weekday:'long',day:'numeric',month:'long'})+'\n'+ric.f.map(([n,a])=>n+': '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))+' colli').join('\n'):no?no:$('dx').value.trim()?'Messaggio non valido: copialo tutto, fino in fondo.':''};
 async function applica(somma){const o=ric;ric=null;$('di').close();let n=0;
  for(const[nome,a]of o.f){let id=active().find(([,f])=>slug(f.nome)===slug(nome))?.[0];
   if(!id){id=uid();if(!await save('fornitori/'+id,{nome,creato:Date.now()+n++}))return}
@@ -397,7 +401,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-18';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-19';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
