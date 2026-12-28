@@ -81,7 +81,8 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 #dk{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:#000;color:#fff;overflow:hidden}#dk[open]{display:flex;flex-direction:column}#dk p{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;text-align:center;font-weight:600}#kv{flex:1;min-height:0;position:relative;display:grid;place-items:center}#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#kv i{position:relative;width:min(78vw,340px);aspect-ratio:1;border:4px solid var(--acc);border-radius:22px}#dk button{margin:16px 16px calc(16px + env(safe-area-inset-bottom));background:#ffffff2b}
 #dp.al,#dk p.al{background:#b3261e;color:#fff;font-weight:600}#dp.al{padding:12px 14px;border-radius:8px}
 #det{width:100%;margin-bottom:8px;background:var(--field);border:1px solid var(--line);color:var(--link)}
-#dd{margin-top:max(12px,env(safe-area-inset-top));padding:16px;max-height:88dvh}#dd h2{margin-bottom:8px}#dd label{margin-bottom:8px}#dd textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:8px 12px;margin-top:4px;resize:vertical}#de{margin:0 0 4px;font-size:14px;color:var(--mute)}#dd h3{font-size:15px;margin:12px 0 0}#dd .vr{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}#dd .vr span{flex:1;overflow-wrap:anywhere}#dd .vr small{color:var(--mute);font-size:13px;display:block}#dd .er{color:var(--bad)}#dd .er small{color:var(--bad)}
+#dd{margin-top:max(12px,env(safe-area-inset-top));padding:16px;max-height:88dvh}#dd h2{margin-bottom:8px}#dd label{margin-bottom:8px}#dd textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:8px 12px;margin-top:4px;resize:vertical}#de{margin:0 0 4px;font-size:14px;color:var(--mute)}#dd h3{font-size:15px;margin:12px 0 0}#dd .vr{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}#dd .vr span{flex:1;overflow-wrap:anywhere}#dd .vr small{color:var(--mute);font-size:13px;display:block}#dd .vr small button{min-height:32px;padding:0 6px;color:var(--link);font-size:13px;text-decoration:underline}
+#dd .dom{border:2px solid var(--acc);border-radius:10px;padding:10px 12px;margin-top:8px}#dd .dom p{margin:0 0 8px}#dd .dom div{display:flex;flex-wrap:wrap;gap:8px}#dd .dom button:not(.txt){background:var(--field);border:1px solid var(--line)}#dd .dom small{display:block;font-weight:400;font-size:13px;color:var(--mute)}#dd select{font:inherit;font-size:16px;min-height:44px;max-width:150px;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:0 8px}
 #dd .act{position:sticky;bottom:-16px;background:var(--bg);padding:8px 0;margin-bottom:-8px}
 #dqt{overflow-wrap:anywhere}#dqs{background:#b3261e;color:#fff}
 #sc p{margin:0 0 12px;color:var(--mute);font-size:15px}#sc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sc button{background:var(--field);border:1px solid var(--line)}
@@ -105,7 +106,7 @@ const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()
 const fmt=(s,o)=>{const t=dt(s).toLocaleDateString('it-IT',o);return t[0].toUpperCase()+t.slice(1)};
 const num=n=>Number(n||0).toLocaleString('it-IT'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
-let dl=null,conf=new Map();
+let dl=null,conf=new Map(),voce={};
 let ordine=[],ordM=null,drag=null;
 let db=null,day=iso(new Date()),seen=day,forn=null,mese=null,offM=null,ready=false,dlg=null;
 const curM=()=>day.slice(0,7),cur=()=>/^#f-/.test(location.hash)?location.hash.slice(3):null;
@@ -255,58 +256,114 @@ function pulisci(){try{const d=telefono.tutto();let ult='';
 const NUM=(()=>{const u=['','UNO','DUE','TRE','QUATTRO','CINQUE','SEI','SETTE','OTTO','NOVE','DIECI','UNDICI','DODICI','TREDICI','QUATTORDICI','QUINDICI','SEDICI','DICIASSETTE','DICIOTTO','DICIANNOVE'],d=['','','VENTI','TRENTA','QUARANTA','CINQUANTA','SESSANTA','SETTANTA','OTTANTA','NOVANTA'],m=new Map([['UN',1],['UNA',1]]);
  for(let n=1;n<1000;n++){const c=Math.floor(n/100),r=n%100;let w=c?(c>1?u[c]:'')+'CENTO':'';if(r<20)w+=u[r];else{const t=d[Math.floor(r/10)],x=r%10;w+=(x===1||x===8?t.slice(0,-1):t)+u[x]}m.set(w,n)}m.set('MILLE',1000);return m})();
 const ROM={I:'1',II:'2',III:'3',IV:'4',PRIMA:'1',PRIMO:'1',SECONDA:'2',SECONDO:'2',TERZA:'3',TERZO:'3',QUARTA:'4',QUARTO:'4'};
-const parole=t=>SU(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.](?=\d{3}(?!\d))/g,'$1').match(/\d+|[A-Z]+|\+/g)||[];
-const canon=a=>a.map(w=>ROM[w]||(NUM.has(w)&&w!=='UN'&&w!=='UNA'?String(NUM.get(w)):w)).join('');
-function simile(a,b){if(a===b)return 1;if(a.replace(/\D/g,'')!==b.replace(/\D/g,''))return 0;const n=Math.max(a.length,b.length);if(Math.min(a.length,b.length)<4)return 0;
- let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}const s=1-p[b.length]/n;return s>=(n<6?.74:.78)?s:0}
-const RIEMP=new Set(['E','I','IL','LO','LA','GLI','LE','DI','DA','DEL','DELLE','DEI','COLLI','COLLO','FORNITORE','POI','ALLORA','NUMERO']);
+const parole=t=>SU(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.](?=\d{3}(?!\d))/g,'$1').replace(/\b(?:[A-Z][ .]+){2,}[A-Z]\b/g,x=>x.replace(/[ .]/g,'')).match(/\d+|[A-Z]+|\+/g)||[];
+const cm=new Map();const canon=a=>{const k=a.join(' ');let v=cm.get(k);if(v===undefined){if(cm.size>20000)cm.clear();cm.set(k,v=canon0(a))}return v};
+const canon0=a=>a.map(w=>ROM[w]||(NUM.has(w)&&w!=='UN'&&w!=='UNA'?String(NUM.get(w)):w)).join('');
+// come suona una parola in italiano: CH=K, J=G dolce, Y=I, doppie e H ignorate...
+const suono=t=>t.replace(/PH/g,'F').replace(/SH|SC(?=[EI])/g,'S').replace(/CK|CH|Q/g,'K').replace(/C(?![EI])/g,'K').replace(/GLI/g,'LI').replace(/GN/g,'N').replace(/GH/g,'1G').replace(/(^|[^1])G(?=[EIY])/g,'$1J').replace(/1G/g,'G').replace(/X/g,'KS').replace(/W/g,'V').replace(/Y/g,'I').replace(/Z/g,'S').replace(/OO/g,'U').replace(/EE/g,'I').replace(/H/g,'').replace(/(\D)\1+/g,'$1');
+const VIC=['PB','TD','KG','FV','SJ','CJ','CS','MN','LR','BV'],VOC='AEIOU';
+const costo=(a,b)=>a===b?0:VIC.some(v=>v.includes(a)&&v.includes(b))?.45:VOC.includes(a)&&VOC.includes(b)?.55:1;
+function lev(a,b,c){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+c(a[i-1],b[j-1]));p=q}return 1-p[b.length]/Math.max(a.length,b.length)}
+const memo=new Map();
+function quanto(a,b){const k=a+'|'+b;let v=memo.get(k);if(v===undefined){if(memo.size>60000)memo.clear();memo.set(k,v=quanto0(a,b))}return v}
+function quanto0(a,b){if(a===b)return 1;if(!a||!b||a.replace(/\D/g,'')!==b.replace(/\D/g,''))return 0;
+ if(Math.min(a.length,b.length)<Math.max(a.length,b.length)*.4)return 0;const x=suono(a),y=suono(b);
+ if(Math.min(a.length,b.length)<4)return x===y?.95:0;return Math.min(.98,Math.max(lev(a,b,(x,y)=>+(x!==y)),lev(x,y,costo)))}
+const simile=(a,b)=>{const s=quanto(a,b);return s>=(Math.max(a.length,b.length)<6?.74:.78)?s:0};
+const RIEMP=new Set("E ED I IL LO LA GLI LE L DI DA DEL DELLE DEI DELLA DEGLI COLLI COLLO FORNITORE FORNITORI ARTICOLO ARTICOLI POI ALLORA NUMERO ABBIAMO CI CE NE SONO SI ANCORA QUINDI EHM EH AH MH OK OKAY CON ALTRI ALTRE ALTRO INVECE NEL NELLO NELLA NELLE NEI NEGLI NELL PER AL ALLA ALLE AI AGLI DAI DALLE DAL QUI HO HA C TROVO TROVATO METTI SEGNA SCRIVI AGGIUNGI ANCHE DOPO PASSIAMO ANDIAMO VAI ORA ADESSO SOLO SOLTANTO CIOE DUNQUE BENE PEZZI CHE A IN ALTRETTANTI RIMASTI RIMASTE RESTANO TOTALE".split(' '));
+const CORR=new Set(['NO','ANZI','SCUSA','SCUSAMI','CORREGGO','SBAGLIATO','ASPETTA']);
+// una parte del nome basta, se indica un solo articolo: "pomodori" = POMODORI VERDI
+const pm=new Map();const parte=(p,a)=>{let x=pm.get(a);if(!x)pm.set(a,x=parole(a).map(w=>canon([w])));return p.some(w=>w.length>3)&&p.every(w=>x.some(y=>/\d/.test(y+w)?y===w:quanto(w,y)>=.8))};
 // forn: [{id,nome,art:[nome]}], cor: id del fornitore gia' aperto
-function capisci(testo,forn,cor){
- const w=parole(testo),F=forn.map(f=>({...f,c:canon(parole(f.nome)),a:f.art.map(n=>({n,c:canon(parole(n))})).filter(a=>a.c)})),ok=[],no=[];
+// imp: parole imparate {art:{detto:slug},forn:{detto:slug}}, nega: parole da non interpretare
+function capisci(testo,forn,cor,imp={},nega=new Set()){
+ const w=parole(testo),F=forn.map(f=>({...f,c:canon(parole(f.nome)),k:slug(f.nome),a:f.art.map(n=>({n,c:canon(parole(n)),k:slug(n)})).filter(a=>a.c)})),ok=[],no=[];
+ const sA=(c,a)=>c===a.c?1:nega.has(c)?0:imp.art?.[c]===a.k?.99:simile(c,a.c),sF=(c,x)=>c===x.c?1:nega.has(c)?0:imp.forn?.[c]===x.k?.99:simile(c,x.c),ES=.985;
  const num=i=>{if(/^\d+$/.test(w[i]||''))return[+w[i],1];for(let k=3;k;k--){const s=w.slice(i,i+k);if(s.length===k&&s.every(x=>/^[A-Z]+$/.test(x))&&NUM.has(s.join('')))return[NUM.get(s.join('')),k]}return null};
  const salta=i=>{while(RIEMP.has(w[i]))i++;return i};
+ // "30 golden e 2 stark": il numero sta prima dell'articolo se la catena finisce con un articolo
+ const artA=j=>{for(let k=5;k;k--){if(j+k>w.length||w.slice(j,j+k).some(x=>CORR.has(x)||x==='+'))continue;const c=canon(w.slice(j,j+k));if(F.some(x=>x.a.some(a=>sA(c,a)))&&(num(salta(j+k))||!F.some(x=>x.c===c)))return j+k}return 0};
+ const prima=j=>{for(;;){let n=num(j);if(!n)return false;j+=n[1];for(let m;(w[salta(j)]==='+'||w[salta(j)]==='PIU')&&(m=num(salta(salta(j)+1)));)j=salta(salta(j)+1)+m[1];const e=artA(salta(j));if(!e)return false;const z=salta(e);if(!num(z))return true;j=z}};
  const quanti=i=>{i=salta(i);let n=num(i);if(!n)return null;const p=[n[0]];i+=n[1];let dubbio=false;
-  for(;;){const j=salta(i);if((w[j]==='+'||w[j]==='PIU')&&(n=num(salta(j+1)))){p.push(n[0]);i=salta(j+1)+n[1]}else if(/^\d+$/.test(w[j]||'')){p.push(+w[j]);i=j+1;dubbio=true}else break}return{p,i,dubbio}};
- let f=F.find(x=>x.id===cor)||null,i=0,ign=[];
+  for(;;){const j=salta(i);if((w[j]==='+'||w[j]==='PIU')&&(n=num(salta(j+1)))){p.push(n[0]);i=salta(j+1)+n[1]}else if(num(j)&&!prima(j)&&/^\d+$/.test(w[j])){p.push(+w[j]);i=j+1;dubbio=true}else break}return{p,i,dubbio}};
+ let f=F.find(x=>x.id===cor)||null,i=0,ign=[],ult=null,corr=null;
+ // chi comincia dal numero ("30 golden, 2 stark") continua cosi' fino al prossimo fornitore
+ const verso=i=>num(salta(i))?'N':'A';let modo=verso(0);
  const nome=()=>f?f.nome+' ':'';
- const scarta=(t,m)=>no.push({t:nome()+t,m});
- const chiudi=n=>{if(!ign.length&&n===undefined)return;scarta([...ign,n].filter(x=>x!==undefined).join(' '),ign.length?'non capito':'manca l\'articolo');ign=[]};
+ // articoli piu' simili a quello che ho sentito, prima quelli del fornitore aperto
+ const forse=d=>{const c=canon(d),pc=d.map(x=>canon([x]));return F.flatMap(x=>x.a.map(a=>({id:x.id,f:x.nome,a:a.n,s:Math.max(quanto(c,a.c),parte(pc,a.n)?.8:0,c.length>3&&(a.c.startsWith(c.replace(/\d+$/,''))&&c.replace(/\d+$/,'').length>3)?.75:0)+(x===f?.15:0)}))).filter(y=>y.s>=.62).sort((a,b)=>b.s-a.s).slice(0,3)};
+ const chiudi=q=>{if(!ign.length&&!q)return;const d=ign;ign=[];if(!d.length)return no.push({t:nome()+q.p.join(' + '),m:"manca l'articolo"});
+  const t=nome()+d.join(' ')+(q?' '+q.p.join(q.dubbio?' ':' + '):'');
+  if(q)no.push({t,m:q.dubbio?'numero non chiaro':'non capito',...(!q.dubbio&&q.p.every(n=>n)&&{p:q.p,d:canon(d),amb:F.some(x=>x.a.filter(a=>parte(d.map(z=>canon([z])),a.n)).length>1),cand:forse(d)})});
+  else{const c=canon(d);no.push({t,m:'non capito',d:c,cf:F.map(x=>({k:x.k,f:x.nome,s:quanto(c,x.c)})).filter(x=>x.s>=.4).sort((a,b)=>b.s-a.s).slice(0,3)});if(!cor)f=null}};
  while(i<w.length){
   if(RIEMP.has(w[i])&&!F.some(x=>x.c.startsWith(w[i])&&x.c===canon(w.slice(i,i+2)))){i++;continue}
-  let best=null;const prova=(cl,s,k,o)=>{const v=[cl,-s,-k];if(!best||v[0]<best.v[0]||(v[0]===best.v[0]&&(v[1]<best.v[1]||(v[1]===best.v[1]&&v[2]<best.v[2]))))best={v,k,...o}};
-  for(let k=1;k<=6&&i+k<=w.length;k++){if(w[i+k-1]==='+')break;const c=canon(w.slice(i,i+k)),q=quanti(i+k);
-   for(const x of F){const s=simile(c,x.c);if(s&&!q)prova(s===1?2:5,s,k,{f:x})}
-   if(f)for(const a of f.a){const s=simile(c,a.c);if(s)prova(q?(s===1?1:4):(s===1?7:9),s,k,{in:f,a,q,s})}
-   const alt=F.filter(x=>x!==f).map(x=>[x,x.a.map(a=>[a,simile(c,a.c)]).filter(y=>y[1]).sort((p,q)=>q[1]-p[1])[0]]).filter(x=>x[1]);
-   if(alt.length&&q){const m=Math.max(...alt.map(x=>x[1][1])),u=alt.filter(x=>x[1][1]===m);prova(m===1?3:6,m,k,u.length===1?{in:u[0][0],a:u[0][1][0],q,s:m}:{piu:u.map(x=>x[0].nome),a:u[0][1][0],q})}}
-  if(best&&!(num(i)&&best.v[0]>2)){
-   if(ign.length)chiudi();
-   if(best.f){f=best.f;i+=best.k;continue}
-   if(!best.q){scarta(best.a.n,'manca il numero');i+=best.k;continue}
-   const t=best.a.n+' '+best.q.p.join(' + ');i=best.q.i;
-   if(best.piu)no.push({t,m:'in quale fornitore? '+best.piu.join(' o ')});
-   else if(best.q.dubbio)no.push({t:best.in.nome+' '+best.a.n+' '+best.q.p.join(' '),m:'numero non chiaro'});
-   else if(best.q.p.some(n=>!n))no.push({t:best.in.nome+' '+t,m:'numero zero'});
-   else{const g=ok.find(x=>x.id===best.in.id&&x.a===best.a.n);if(g)g.p.push(...best.q.p);else ok.push({id:best.in.id,f:best.in.nome,a:best.a.n,p:best.q.p,s:best.s})}
+  const cerca=(i,q0)=>{let best=null;const prova=(cl,s,k,o)=>{const v=[cl,-s,-k];if(!best||v[0]<best.v[0]||(v[0]===best.v[0]&&(v[1]<best.v[1]||(v[1]===best.v[1]&&v[2]<best.v[2]))))best={v,k,s,...o}};
+  for(let k=1;k<=6&&i+k<=w.length;k++){if(w[i+k-1]==='+'||CORR.has(w[i+k-1]))break;const pz=w.slice(i,i+k),c=canon(pz),pr=!q0&&prima(salta(i+k)),q=q0||(pr&&F.some(x=>x.c===c)?null:quanti(i+k));
+   // se la coda e' gia' un articolo preciso, le parole prima non ne fanno parte
+   const coda=(k>1&&RIEMP.has(pz[k-1]))||pz.some((_,z)=>z&&F.some(x=>x.c===canon(pz.slice(z))||x.a.some(a=>a.c===canon(pz.slice(z)))));
+   // "37 abate e 2 conference": quel 2 e' dell'articolo dopo, non di ABATE II
+   if(q0&&pz.some((_,z)=>num(i+z))&&(pz.some(x=>RIEMP.has(x))||!F.some(x=>x.a.some(a=>a.c===c))||(z=>{const e=artA(z);return e&&!num(salta(e))&&num(i+k-1)})(salta(i+k))))continue;
+   for(const x of F){const s=sF(c,x);if(s&&!q0&&(!q||pr||modo==='N'||(s>=ES&&!F.some(y=>y.a.some(a=>a.c===c)))))prova(s>=ES?2:5,s,k,{f:x})}
+   if(f){let v=[];for(const a of f.a){const s=sA(c,a);if(s>=ES||(s&&!coda))prova(q?(s>=ES?1:4):(s>=ES?7:9),s,k,{in:f,a,q})}
+    if(q&&!coda&&!nega.has(c)){const pc=pz.map(x=>canon([x])),pa=f.a.filter(a=>parte(pc,a.n));
+     if(pa.length===1)prova(4.4,.7,k,{in:f,a:pa[0],q});
+     else if(!pa.length&&c.length>3){v=f.a.map(a=>[/\d/.test(c)?quanto(c,a.c):quanto(c,a.c.replace(/\d+/g,'')),a]).sort((a,b)=>b[0]-a[0]);if(v[0]?.[0]>=.7&&(/\d/.test(c)||!/\d/.test(v[0][1].c))&&v[0][0]-(v[1]?.[0]||0)>=.15)prova(4.5,v[0][0],k,{in:f,a:v[0][1],q})}}}
+   if(q){const alt=F.filter(x=>x!==f).map(x=>[x,x.a.map(a=>[a,sA(c,a)]).filter(y=>y[1]&&(y[1]>=ES||!coda)).sort((p,q)=>q[1]-p[1])[0]]).filter(x=>x[1]);
+    if(alt.length){const m=Math.max(...alt.map(x=>x[1][1])),u=alt.filter(x=>x[1][1]===m);prova(m>=ES?3:6,m,k,u.length===1?{in:u[0][0],a:u[0][1][0],q}:{piu:u.map(x=>({id:x[0].id,f:x[0].nome,a:x[1][0].n})),a:u[0][1][0],q})}}}
+  return best};
+  let best=cerca(i),ini=i;
+  const n0=num(i);
+  // "30 golden doppo": se il nome continua e somiglia a uno piu' lungo, vale quello
+  const allunga=(b,j)=>{for(let k=b.k+1;b.in&&k<=b.k+2&&j+k<=w.length&&!CORR.has(w[j+k-1]);k++){const c=canon(w.slice(j,j+k)),a=b.in.a.find(a=>a.c!==b.a.c&&a.c.startsWith(b.a.c)&&sA(c,a));if(a){b.a=a;b.k=k;b.s=sA(c,a);b.v=[4]}}return b};
+  if(CORR.has(w[i])){let j=i;while(CORR.has(w[j])||RIEMP.has(w[j]))j++;const q=num(j)&&!prima(j)&&quanti(j);if(q&&ult&&!ign.length){ult.p.splice(-ult.n,ult.n,...q.p);ult.n=q.p.length;i=q.i}else{corr=ult;i=j}continue}
+  if(modo==='N'&&num(i)){if(ign.length)chiudi();const p=[];let j=i,m=num(j),dubbio=false;p.push(m[0]);j+=m[1];
+   for(;;){const x=salta(j);if((w[x]==='+'||w[x]==='PIU')&&(m=num(salta(x+1)))){p.push(m[0]);j=salta(x+1)+m[1]}else if(m=num(x)){p.push(m[0]);j=x+m[1];dubbio=true}else break}
+   const q={p,i:j,dubbio},x=salta(j);let b=x<w.length&&!CORR.has(w[x])?cerca(x,q):null;const sf=k=>F.some(y=>y.c===canon(w.slice(x,x+k)));
+   if(b&&b.a){best=allunga(b,x);best.fine=x+best.k;ini=x}
+   else{let e=x;while(e<w.length&&!num(e)&&!CORR.has(w[e])&&w[e]!=='+'&&![1,2,3].some(k=>F.some(y=>sF(canon(w.slice(e,e+k)),y))))e++;ign=w.slice(x,e).filter(y=>!RIEMP.has(y));i=Math.max(e,j);ult=null;chiudi(q);continue}}
+  else if(modo==='A'&&n0&&!(best&&best.v[0]<=2)&&(!ign.length||prima(i))){const q=quanti(i),j=salta(q.i),b=cerca(j,q);if(b&&b.a){best=allunga(b,j);ini=j;best.fine=j+best.k}}
+  if(best&&(best.fine||!(num(i)&&best.v[0]>2))){
+   if(ign.length){const fp=f;chiudi();if(f!==fp)continue}
+   const detto=w.slice(ini,ini+best.k).join(' '),d=canon(w.slice(ini,ini+best.k));
+   if(best.f){f=best.f;i+=best.k;modo=verso(i);corr=null;continue}
+   if(!best.q){no.push({t:nome()+best.a.n,m:'manca il numero'});i+=best.k;continue}
+   const t=best.a.n+' '+best.q.p.join(' + ');i=best.fine||best.q.i;ult=null;
+   if(best.q.dubbio)no.push({t:(best.in?best.in.nome+' ':'')+best.a.n+' '+best.q.p.join(' '),m:'numero non chiaro'});
+   else if(best.q.p.some(n=>!n))no.push({t:(best.in?best.in.nome+' ':'')+t,m:'numero zero'});
+   else if(best.piu)no.push({t,m:'in quale fornitore?',p:best.q.p,cand:best.piu,scelta:true});
+   else{let g=ok.find(x=>x.id===best.in.id&&x.a===best.a.n);if(g)g.p.push(...best.q.p);else ok.push(g={id:best.in.id,f:best.in.nome,a:best.a.n,p:[...best.q.p],det:[]});if(corr&&corr.p===g.p&&g.p.length>best.q.p.length)g.p.splice(-best.q.p.length-corr.n,corr.n);corr=null;ult={p:g.p,n:best.q.p.length};if(best.s<1)g.det.push({t:detto,d,s:best.s})}
    continue}
-  const n=num(i);if(n){const q=quanti(i);chiudi(q.p.join(q.dubbio?' ':' + '));i=q.i}else ign.push(w[i++])}
+  const n=num(i);if(n){const q=quanti(i);chiudi(q);i=q.i;ult=null}else ign.push(w[i++])}
  chiudi();return{ok,no}}
 let vd=null,vt;
-const legge=()=>vd&&capisci($('dv').value,active().sort(byO).map(([id,f])=>({id,nome:f.nome,art:lista(id).map(x=>x.a)})),vd.f);
+const legge=()=>{if(!vd)return null;const r=capisci($('dv').value,active().sort(byO).map(([id,f])=>({id,nome:f.nome,art:lista(id).map(x=>x.a)})),vd.f,voce,vd.nega);
+ r.no=r.no.filter(x=>{if(vd.via.has(x.t))return false;const c=x.p&&vd.fix.get(x.t);if(!c)return true;let g=r.ok.find(y=>y.id===c.id&&y.a===c.a);if(g)g.p.push(...x.p);else r.ok.push(g={id:c.id,f:F(c.id).nome,a:c.a,p:[...x.p],det:[]});g.det.push({t:x.t,k:x.t,d:x.d,s:0});return false});return r};
 function mostra(){const r=legge();if(!r)return;const m=new Map();for(const x of r.ok)m.has(x.id)?m.get(x.id).push(x):m.set(x.id,[x]);
  $('de').hidden=!!$('dv').value.trim();
- $('dl3').innerHTML=(r.no.length?'<h3 class="er">Da controllare</h3>'+r.no.map(x=>`<div class="vr er"><span>${esc(x.t)}<small>${esc(x.m)}</small></span></div>`).join(''):'')+[...m].map(([id,l])=>`<h3>${esc(l[0].f)}</h3>`+l.map(x=>{const y=righe(id,vd.g).find(y=>y.a===x.a),t=x.p.reduce((a,b)=>a+b,0);return`<div class="vr"><span>${esc(x.a)}${y||x.p.length>1?`<small>${[...(y?[num(y.c)]:[]),...x.p.map(num)].join(' + ')}</small>`:''}</span><b class="n">${num(t+(y?.c||0))}</b></div>`}).join('')).join('');
+ const tutti='<option value="">Scegli tu…</option>'+active().sort(byO).map(([id,f])=>`<optgroup label="${esc(f.nome)}">${lista(id).map(x=>`<option value="${esc(id+'|'+x.a)}">${esc(x.a)}</option>`).join('')}</optgroup>`).join('');
+ $('dl3').innerHTML=r.no.map(x=>`<div class="dom" data-t="${esc(x.t)}" data-d="${esc(x.d||'')}" data-l="${x.scelta||x.amb?'':1}"><p><b>${esc(x.t)}</b>: ${esc(x.scelta?'in quale fornitore?':x.cand?.length?'quale intendi?':x.p?'non lo trovo.':x.cf?.length?'è un fornitore?':x.m+'.')}</p><div>${(x.cand||[]).map(c=>`<button type="button" data-id="${esc(c.id)}" data-a="${esc(c.a)}">${esc(x.scelta?c.f:c.a)}${!x.scelta&&c.f&&!x.t.startsWith(c.f+' ')?`<small>${esc(c.f)}</small>`:''}</button>`).join('')}${(x.cf||[]).map(c=>`<button type="button" data-k="${esc(c.k)}">${esc(c.f)}</button>`).join('')}${x.p&&!x.scelta?`<select aria-label="Scegli l'articolo per ${esc(x.t)}">${tutti}</select>`:''}<button type="button" class="txt" data-via>Ignora</button></div></div>`).join('')
+ +[...m].map(([id,l])=>`<h3>${esc(l[0].f)}</h3>`+l.map(x=>{const y=righe(id,vd.g).find(y=>y.a===x.a),t=x.p.reduce((a,b)=>a+b,0),q=x.det.filter(d=>d.s<.9||d.s===.99);return`<div class="vr"><span>${esc(x.a)}${y||x.p.length>1?`<small>${[...(y?[num(y.c)]:[]),...x.p.map(num)].join(' + ')}</small>`:''}${q.map(d=>`<small>Hai detto «${esc(d.t.toLowerCase())}» <button type="button" data-no="${esc(d.d||'')}" data-k2="${esc(d.k||'')}">Cambia</button></small>`).join('')}</span><b class="n">${num(t+(y?.c||0))}</b></div>`}).join('')).join('');
  const n=r.ok.length;$('ds').disabled=!n;$('ds').textContent=n?'Salva '+n+(n===1?' articolo':' articoli'):'Salva'}
-$('det').onclick=()=>{if(!can()||!mese)return;flush();const f=cur();vd={g:day,f};$('ddt').textContent=(f?F(f).nome+', ':'Detta i colli di ')+fmt(day,{weekday:'short',day:'numeric',month:'long'}).toLowerCase();
- $('de').textContent=f?'Esempio: golden 30, stark 2, royal 10 più 5.':'Prima il fornitore, poi gli articoli. Esempio: casse, golden 30, stark 2. Pere, spadoni 5.';$('dv').value='';mostra();$('dd').showModal();$('dv').focus()};
-$('dv').oninput=()=>{clearTimeout(vt);vt=setTimeout(mostra,200)};
+// quello che scegli si ricorda per le prossime volte
+async function scegli(e,id,a){const{t,d,l}=e.dataset;vd.fix.set(t,{id,a});vd.nega.delete(d);if(l&&d)await save('impostazioni/voce',{art:{[d]:slug(a)}});mostra()}
+$('dl3').onclick=async e=>{const b=e.target.closest('button');if(!b||!vd)return;const x=b.closest('.dom');
+ if(b.dataset.a)return scegli(x,b.dataset.id,b.dataset.a);
+ if('via'in b.dataset)vd.via.add(x.dataset.t);
+ else if(b.dataset.k){vd.nega.delete(x.dataset.d);await save('impostazioni/voce',{forn:{[x.dataset.d]:b.dataset.k}})}
+ else if('no'in b.dataset){const d=b.dataset.no;vd.fix.delete(b.dataset.k2);if(d){vd.nega.add(d);if(voce.art?.[d])await save('impostazioni/voce',{art:{[d]:null}})}}
+ await new Promise(r=>setTimeout(r));mostra()};
+$('dl3').onchange=e=>{const[id,...a]=e.target.value.split('|');if(id&&vd)scegli(e.target.closest('.dom'),id,a.join('|'))};
+$('det').onclick=()=>{if(!can()||!mese)return;flush();const f=cur();vd={g:day,f,fix:new Map(),via:new Set(),nega:new Set()};$('ddt').textContent=(f?F(f).nome+', ':'Detta i colli di ')+fmt(day,{weekday:'short',day:'numeric',month:'long'}).toLowerCase();
+ $('de').textContent=f?'Parla come vuoi: «ci sono 30 golden, 2 stark e 10 più 5 royal».':'Parla come vuoi: «nelle casse ci sono 30 golden e 2 stark, poi per le pere 5 spadoni».';$('dv').value='';mostra();$('dd').showModal();$('dv').focus()};
+$('dv').oninput=()=>{clearTimeout(vt);vt=setTimeout(mostra,250)};
 $('dd').addEventListener('close',()=>{clearTimeout(vt);vd=null});
 $('ds').onclick=async()=>{const r=legge(),g=vd?.g;if(!r?.ok.length)return;$('ds').disabled=true;const prima=[];
  const esiti=await Promise.all(r.ok.map(x=>{const y=righe(x.id,g).find(y=>y.a===x.a),k=slug(x.a),p=[...(y?.p||[]).filter(n=>n>0),...x.p];prima.push({f:x.id,g,k,a:x.a,c:y?.c||0,p:y?.p||[0]});return put({f:x.id,g,k,a:x.a,c:p.reduce((a,b)=>a+b,0),p,keys:y?.keys||[]})}));
  if(esiti.some(x=>!x)){mostra();return}
  const n=r.ok.length;
  // restano nella casella solo le voci da sistemare
- if(r.no.length){$('dv').value=r.no.map(x=>x.t.toLowerCase()).join(', ');vd.f=null;mostra()}else $('dd').close();
+ if(r.no.length&&vd){$('dv').value=r.no.map(x=>x.t.toLowerCase()).join(', ');vd.fix.clear();vd.via.clear();mostra()}else $('dd').close();
  toast(n===1?'1 articolo salvato.':n+' articoli salvati.',()=>Promise.all(prima.map(x=>put({...x,keys:righe(x.f,g).find(y=>y.k===x.k)?.keys||[]}))))};
 }
 // scambio con il QR: solo maiuscole, cifre e pochi segni, cosi' il codice resta piccolo
@@ -465,7 +522,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-20';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-21';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
@@ -489,7 +546,7 @@ async function start(s){
  if(!db){note('Accedi a Claude per vedere e salvare i dati.');$('tn').textContent='–';return}
  watch(db.collection('fornitori'),m=>{forn=suF(m);ready=true;if(late){const p=late;late=null;put(p)}if(again){const d=again;again=null;if(d.k==='f'){openF(d.id)}else{$('dr').showModal();dlg=d}[$('fn').value,$('ra').value]=s.v}});
  watch(db.collection('confronti'),m=>conf=suC(m));
- watch(db.collection('impostazioni'),m=>{if(!ordM){const o=m.get('fornitori')?.ids;ordine=Array.isArray(o)?o:[]}});
+ watch(db.collection('impostazioni'),m=>{voce=m.get('voce')||{};if(!ordM){const o=m.get('fornitori')?.ids;ordine=Array.isArray(o)?o:[]}});
  month();
 }
 hot?.ready?hot.ready(start):start(hot?.data);
