@@ -58,8 +58,7 @@ main{padding-block:16px 96px}
 section h2{font-size:18px;margin:28px 0 4px}
 </style>
 <main class="w">
-<button id="det" hidden>Detta i colli</button>
-<div id="home"><button id="cfb" hidden></button><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button class="go" id="nuovo">Aggiungi fornitore</button>
+<div id="home"><div id="avv" role="status" hidden></div><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button id="cfb" hidden></button><button id="fin" hidden></button><button id="det" hidden>Detta i colli</button><button class="go" id="nuovo">Aggiungi fornitore</button>
 <section id="sc"><h2>Scambia e salva</h2><p>I colli sono su questo telefono. Se siete vicini, uno mostra il QR e l'altro lo inquadra. A distanza, Invia giornata: il collega la incolla in Ricevi. Resta l'ultimo mese, i giorni più vecchi si cancellano da soli.</p><div><button id="mqr">Mostra QR</button><button id="iqr">Inquadra QR</button><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="sin">Sincronizza lista</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
 <div id="forn" hidden><input id="cart" type="search" placeholder="Cerca articolo" aria-label="Cerca articolo" autocomplete="off" enterkeyhint="search" hidden><p id="cn" class="empty" role="status" hidden>Nessun articolo con questo nome.</p>
 <p class="empty" id="re" hidden>La lista è vuota. Scrivi qui sotto gli articoli di questo fornitore: li ritroverai ogni giorno.</p><ul class="list" id="rl"></ul>
@@ -71,7 +70,7 @@ section h2{font-size:18px;margin:28px 0 4px}
 dialog{border:0;border-radius:14px;padding:20px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink);max-height:85vh;overflow:auto}
 dialog::backdrop{background:#000a}dialog h2{font-size:20px;margin-bottom:14px}dialog label{display:block;margin-bottom:12px}
 .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px}.act .bad{margin-inline-end:auto;padding-inline:0}
-#cfb{width:100%;margin-bottom:8px;border:2px solid var(--link);color:var(--link)}#cfb.no{border-color:var(--bad);color:var(--bad)}.list small.no{color:var(--bad)}.list small.si{color:var(--link)}
+#cfb{width:100%;margin-top:12px;border:2px solid var(--link);color:var(--link)}#cfb.no{border-color:var(--bad);color:var(--bad)}.list small.no{color:var(--bad)}.list small.si{color:var(--link)}
 #dc{width:min(560px,calc(100vw - 24px));padding:16px}#dc h3{font-size:16px;margin:16px 0 0}#ce{margin:0;font-weight:600}#ce.no{color:var(--bad)}#ce.si{color:var(--link)}
 #dc table{width:100%;border-collapse:collapse}#dc th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:4px 6px}#dc th:first-child,#dc td:first-child{text-align:start;padding-inline-start:0;overflow-wrap:anywhere}#dc td{border-top:1px solid var(--line);text-align:right;padding:6px;font-size:16px}#dc td.v{font-weight:600;color:var(--bad)}#dc td+td,#dc th+th{width:84px}#dc td:last-child{padding-inline-end:0}#dc td button{width:100%;padding:0 4px;background:var(--field);border:1px solid var(--line)}#dc .cz td:last-child{width:92px}#dc .cz button{font-size:14px}
 summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer}#dc details td{padding:8px 6px}
@@ -80,7 +79,9 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 #sc #azz,#sc #sin{grid-column:1/-1}.segue #nuovo,.segue #mod,.segue #ord,.segue #agl,.segue .del{display:none!important}#dg p{margin:0 0 12px;font-size:15px;overflow-wrap:anywhere}#dg input{margin-top:4px}#dg .sc{display:grid;gap:8px;margin-bottom:8px}#dg .sc button{background:var(--field);border:1px solid var(--line)}#dg canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px;margin-bottom:12px}#ge{color:var(--bad);font-weight:600}#dz .sc{display:grid;gap:8px;margin:14px 0 4px}#dz .sc button{min-height:48px;background:var(--field);border:1px solid var(--line)}#dz p,#dq p{margin:0 0 14px}#dm h2{margin-bottom:4px}#dm p{margin:0 0 12px;font-size:15px}#dm #mn{margin:8px 0 0;text-align:center}#mc{display:block;width:100%;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
 #dk{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:#000;color:#fff;overflow:hidden}#dk[open]{display:flex;flex-direction:column}#dk p{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;text-align:center;font-weight:600}#kv{flex:1;min-height:0;position:relative;display:grid;place-items:center}#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#kv i{position:relative;width:min(78vw,340px);aspect-ratio:1;border:4px solid var(--acc);border-radius:22px}#dk button{margin:16px 16px calc(16px + env(safe-area-inset-bottom));background:#ffffff2b}
 #dp.al,#dk p.al{background:#b3261e;color:#fff;font-weight:600}#dp.al{padding:12px 14px;border-radius:8px}
-#det{width:100%;margin-bottom:8px;background:var(--field);border:1px solid var(--line);color:var(--link)}
+#avv{border:2px solid var(--acc);border-radius:10px;padding:10px 12px;margin-bottom:12px}#avv p{margin:0;font-weight:600}#avv div{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:6px}#avv span{flex:1;overflow-wrap:anywhere}#avv button{padding:0 8px;color:var(--link)}#avv .go{width:100%;margin-top:8px;color:#231700}
+#fin{width:100%;margin-top:12px;background:var(--acc);color:#231700}#fin.ok{background:var(--field);border:1px solid var(--line);color:var(--link)}
+#det{width:100%;margin-top:12px;background:var(--field);border:1px solid var(--line);color:var(--link)}
 #dd{margin-top:max(12px,env(safe-area-inset-top));padding:16px;max-height:88dvh}#dd h2{margin-bottom:8px}#dd label{margin-bottom:8px}#dd textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:8px 12px;margin-top:4px;resize:vertical}#de{margin:0 0 4px;font-size:14px;color:var(--mute)}#dd h3{font-size:15px;margin:12px 0 0}#dd .vr{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}#dd .vr span{flex:1;overflow-wrap:anywhere}#dd .vr small{color:var(--mute);font-size:13px;display:block}#dd .vr small button{min-height:32px;padding:0 6px;color:var(--link);font-size:13px;text-decoration:underline}
 #dd .dom{border:2px solid var(--acc);border-radius:10px;padding:10px 12px;margin-top:8px}#dd .dom p{margin:0 0 8px}#dd .dom div{display:flex;flex-wrap:wrap;gap:8px}#dd .dom button:not(.txt){background:var(--field);border:1px solid var(--line)}#dd .dom small{display:block;font-weight:400;font-size:13px;color:var(--mute)}#dd select{font:inherit;font-size:16px;min-height:44px;max-width:150px;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:0 8px}
 #dd .act{position:sticky;bottom:-16px;background:var(--bg);padding:8px 0;margin-bottom:-8px}
@@ -107,7 +108,10 @@ const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()
 const fmt=(s,o)=>{const t=dt(s).toLocaleDateString('it-IT',o);return t[0].toUpperCase()+t.slice(1)};
 const num=n=>Number(n||0).toLocaleString('it-IT'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
-let dl=null,conf=new Map(),voce={},segue=()=>false,sincro=()=>{},collega=async()=>false,avviaSincro=()=>{};
+let dl=null,conf=new Map(),voce={},segue=()=>false,sincro=()=>{},collega=async()=>false,avviaSincro=()=>{},finito=()=>false,colliCambiati=()=>{},vediFin=()=>{},corrette=()=>{},autoC=()=>false,io='Io',lui='';
+// nomi al posto di io e collega: chi gestisce la lista e chi la segue
+const NOMI={m:'Raffaele',u:'Milena'};
+const noi=t=>lui?t.replace(/\b[Ii]l collega\b/g,lui).replace(/\bal collega\b/g,'a '+lui).replace(/\bdel collega\b/g,'di '+lui).replace(/\bchi gestisce la lista\b/g,segue()?lui:'chi gestisce la lista'):t;
 let ordine=[],ordM=null,drag=null;
 let db=null,day=iso(new Date()),seen=day,forn=null,mese=null,offM=null,ready=false,dlg=null;
 const curM=()=>day.slice(0,7),cur=()=>/^#f-/.test(location.hash)?location.hash.slice(3):null;
@@ -136,7 +140,7 @@ function drawL(id){const l=lista(id),s=JSON.stringify([id,day,!!mese,l.map(x=>[x
   if(i&&i!==document.activeElement&&i.value!==v&&pend?.k!==x.k)i.value=v}
  filtra();$('re').hidden=!forn||!mese||l.length>0}
 // confronto tra i miei colli e quelli ricevuti, per il giorno aperto
-function confronto(){const o=conf.get(day);if(!o?.f?.length||!forn||!mese)return null;const m=new Map(),L=(n,id)=>{const s=slug(n);if(!m.has(s))m.set(s,{nome:n,id:null,r:new Map()});const x=m.get(s);if(id)x.id=id;return x};
+function confronto(){const o=conf.get(day);if((o?.aut&&!finito(day))||!o?.f?.length||!forn||!mese)return null;const m=new Map(),L=(n,id)=>{const s=slug(n);if(!m.has(s))m.set(s,{nome:n,id:null,r:new Map()});const x=m.get(s);if(id)x.id=id;return x};
  for(const[k,f]of[...forn].sort(byO)){const rr=righe(k);if(!rr.length)continue;const x=L(f.nome,k);for(const y of rr){const z=x.r.get(y.k);if(z)z.m+=y.c;else x.r.set(y.k,{k:y.k,a:y.a,m:y.c,t:0,p:[]})}}
  for(const[n,a]of o.f){const x=L(n);for(const[art,q]of a){const k=slug(art),z=x.r.get(k)||{k,a:art,m:0,t:0,p:[]};z.p=[...z.p,...q];z.t=z.p.reduce((u,v)=>u+v,0);x.r.set(k,z)}}
  return[...m].map(([k,x])=>{const l=[...x.r.values()].sort((a,b)=>a.a.localeCompare(b.a,'it',{numeric:true,sensitivity:'base'}));return{k,nome:x.nome,id:x.id||active().find(([,f])=>slug(f.nome)===k)?.[0]||null,no:l.filter(z=>z.m!==z.t&&!o.corr?.[k+'|'+z.k]),co:l.filter(z=>z.m!==z.t&&o.corr?.[k+'|'+z.k]),si:l.filter(z=>z.m===z.t)}})}
@@ -145,13 +149,13 @@ const trova=(q,t)=>{const s=slug(t);return q.trim().split(/\s+/).every(w=>s.incl
 function filtra(){const q=$('cart').value,li=[...$('rl').children];let n=0;for(const e of li){const ok=!q.trim()||trova(q,e.querySelector('.nm').firstChild.textContent);e.hidden=!ok;n+=ok}$('cart').hidden=li.length<8&&!q;$('cn').hidden=!q.trim()||n>0||!li.length}
 const nc=n=>n+(n===1?' correzione':' correzioni');
 const nd=n=>n+(n===1?' differenza':' differenze');
-function drawC(){const c=confronto(),n=c?c.reduce((s,x)=>s+x.no.length,0):0,k=c?c.reduce((s,x)=>s+x.co.length,0):0,b=$('cfb');b.hidden=!c||!!ordM;b.className=n?'no':'';b.textContent='Confronto: '+(n?nd(n):k?nc(k)+' al collega':'vi trovate su tutto');
+function drawC(){const c=confronto(),n=c?c.reduce((s,x)=>s+x.no.length,0):0,k=c?c.reduce((s,x)=>s+x.co.length,0):0,b=$('cfb'),at=!c&&conf.get(day)?.aut&&conf.get(day).f.length&&!finito(day);b.hidden=(!c&&!at)||!!ordM;b.className=n?'no':'';b.textContent='Confronto: '+(n?nd(n):k?nc(k)+noi(' al collega'):'vi trovate su tutto');
  if(!$('dc').open)return c;if(!c){$('dc').close();return c}
- $('cet').textContent='Confronto di '+fmt(day,{weekday:'long',day:'numeric',month:'long'}).toLowerCase();$('ce').className=n?'no':'si';$('ce').textContent=n?nd(n)+': tocca il numero giusto.':k?'I tuoi colli sono a posto. Il collega deve correggere a mano:':'Vi trovate su tutto.';
+ $('cet').textContent='Confronto di '+fmt(day,{weekday:'long',day:'numeric',month:'long'}).toLowerCase();$('ce').className=n?'no':'si';$('ce').textContent=n?nd(n)+': tocca il numero giusto.':k?noi(autoC()?'I tuoi colli sono a posto. Il collega si corregge da sé appena ha l\'app aperta:':'I tuoi colli sono a posto. Il collega deve correggere a mano:'):'Vi trovate su tutto.';
  const su=c.reduce((s,x)=>s+x.si.length,0);
- const num2=(x,z,v,q)=>`<td><button type="button" data-q="${q}" data-f="${esc(x.k)}" data-a="${esc(z.k)}" aria-label="${esc(z.a)}: è giusto ${num(v)}, ${q==='m'?'il mio':'del collega'}">${num(v)}</button></td>`;
- const tab=(l,no)=>l.map(x=>`<h3>${esc(x.nome)}</h3><table><thead><tr><th>Articolo</th><th>Io</th><th>Collega</th></tr></thead><tbody>${(no?x.no:x.si).map(z=>`<tr><td>${esc(z.a)}</td>${no?num2(x,z,z.m,'m')+num2(x,z,z.t,'t'):`<td>${num(z.m)}</td><td>${num(z.t)}</td>`}</tr>`).join('')}</tbody></table>`).join('');
- const tcor=k?`${n?'<h3>Il collega deve correggere a mano</h3>':''}<table class="cz"><tbody>${c.flatMap(x=>x.co.map(z=>`<tr><td>${esc(x.nome)}: ${esc(z.a)}, da ${num(z.t)} a <b>${num(z.m)}</b></td><td><button type="button" data-q="x" data-f="${esc(x.k)}" data-a="${esc(z.k)}">Annulla</button></td></tr>`)).join('')}</tbody></table>`:'';
+ const num2=(x,z,v,q)=>`<td><button type="button" data-q="${q}" data-f="${esc(x.k)}" data-a="${esc(z.k)}" aria-label="${esc(z.a)}: è giusto ${num(v)}, ${q==='m'?'il mio':noi('del collega')}">${num(v)}</button></td>`;
+ const tab=(l,no)=>l.map(x=>`<h3>${esc(x.nome)}</h3><table><thead><tr><th>Articolo</th><th>${io}</th><th>${lui||'Collega'}</th></tr></thead><tbody>${(no?x.no:x.si).map(z=>`<tr><td>${esc(z.a)}</td>${no?num2(x,z,z.m,'m')+num2(x,z,z.t,'t'):`<td>${num(z.m)}</td><td>${num(z.t)}</td>`}</tr>`).join('')}</tbody></table>`).join('');
+ const tcor=k?`${n?noi(autoC()?'<h3>Correzioni in arrivo al collega</h3>':'<h3>Il collega deve correggere a mano</h3>'):''}<table class="cz"><tbody>${c.flatMap(x=>x.co.map(z=>`<tr><td>${esc(x.nome)}: ${esc(z.a)}, da ${num(z.t)} a <b>${num(z.m)}</b></td><td><button type="button" data-q="x" data-f="${esc(x.k)}" data-a="${esc(z.k)}">Annulla</button></td></tr>`)).join('')}</tbody></table>`:'';
  const ap=$('cl').querySelector('details')?.open;
  $('cl').innerHTML=tab(c.filter(x=>x.no.length),true)+tcor+(su?`<details ${ap?'open':''}><summary>${su===1?'1 articolo uguale':su+' articoli uguali'}</summary>${tab(c.filter(x=>x.si.length),false)}</details>`:'');return c}
 function draw(){
@@ -159,14 +163,14 @@ function draw(){
  const id=cur(),f=id&&F(id),t=iso(new Date()),ld=!forn||!mese;
  $('dl').textContent=fmt(day,{weekday:'short',day:'numeric',month:'long',...(day.slice(0,4)!==t.slice(0,4)&&{year:'numeric'})});
  $('data').value=day;$('oggi').hidden=day===t;
- const cf=drawC();$('home').hidden=document.querySelector('.day').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;$('det').hidden=!!ordM||ld||(id?!f:!active().length);$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
+ vediFin();const cf=drawC();$('home').hidden=document.querySelector('.day').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;{const v=id?$('agl'):$('nuovo');if(v.previousElementSibling!==$('det'))v.before($('det'))}$('det').hidden=!!ordM||ld||(id?!f:!active().length);$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
  $('tit').textContent=id?(f?f.nome:forn?'Fornitore non trovato':'…'):'Reste';
  if(!id){
   const l=[...(forn||[])].map(([k,v])=>({k,v,s:sum(k),n:righe(k).length})).filter(x=>!x.v.via||x.n).sort((a,b)=>byO([a.k,a.v],[b.k,b.v]));
   const q=ordM?'':$('cerca').value.trim();$('cerca').hidden=!!ordM||(!l.length&&!q);
   $('tn').textContent=ld?'…':num(l.reduce((s,x)=>s+x.s,0));$('tl').textContent='colli in totale';
   const v=l.filter(x=>!q||trova(q,x.v.nome));
-  $('fl').innerHTML=v.map(x=>`<li><button data-f="${esc(x.k)}"><b>${esc(x.v.nome)}<small>${mese?(x.n?x.n+(x.n===1?' articolo':' articoli'):'Nessun articolo'):''}</small>${(y=>y?`<small class="${y.no.length?'no':'si'}">${y.no.length?nd(y.no.length):y.co.length?nc(y.co.length)+' al collega':'Vi trovate'}</small>`:'')(cf?.find(y=>y.k===slug(x.v.nome)))}</b><span class="n ${x.s?'':'zero'}">${mese?num(x.s):'…'}</span></button></li>`).join('');
+  $('fl').innerHTML=v.map(x=>`<li><button data-f="${esc(x.k)}"><b>${esc(x.v.nome)}<small>${mese?(x.n?x.n+(x.n===1?' articolo':' articoli'):'Nessun articolo'):''}</small>${(y=>y?`<small class="${y.no.length?'no':'si'}">${y.no.length?nd(y.no.length):y.co.length?nc(y.co.length)+noi(' al collega'):'Vi trovate'}</small>`:'')(cf?.find(y=>y.k===slug(x.v.nome)))}</b><span class="n ${x.s?'':'zero'}">${mese?num(x.s):'…'}</span></button></li>`).join('');
   if(ordM){ordM=ordM.filter(k=>F(k)&&!F(k).via);$('fl').innerHTML=ordM.map((k,i)=>{const n=esc(F(k).nome);return`<li class="o" data-o="${esc(k)}"><button class="h" tabindex="-1" aria-hidden="true">≡</button><b>${n}</b><button data-m="-1" aria-label="Sposta su ${n}" ${i?'':'disabled'}>↑</button><button data-m="1" aria-label="Sposta giù ${n}" ${i<ordM.length-1?'':'disabled'}>↓</button></li>`}).join('')}
   $('he').hidden=!forn||!!ordM||v.length>0;
   $('he').innerHTML=q?'Nessun fornitore con questo nome.':'<h2>Inizia dal primo fornitore</h2>Aggiungilo qui sotto, poi aprilo per inserire articoli e colli.';
@@ -179,7 +183,7 @@ function draw(){
   $('ml').innerHTML=g.map(d=>`<li><button data-d="${esc(d)}"><b>${esc(fmt(d,{weekday:'long',day:'numeric'}))}</b><span class="n">${num(sum(id,d))}</span></button></li>`).join('');
  }
 }
-let tt;function toast(m,undo){clearTimeout(tt);const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=m;b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?7000:3500)}
+let tt;function toast(m,undo){clearTimeout(tt);const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=noi(m);b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?7000:3500)}
 function note(m){$('note').hidden=!m;$('nt').textContent=m||''}
 
 // scritture: una alla volta per documento
@@ -202,7 +206,7 @@ function watch(ref,cb){let got=false;const to=setTimeout(()=>{if(!got)note('Dati
  return[ref.onSnapshot(s=>{if(!s.metadata.fromCache){got=true;clearTimeout(to)}
    if(s.metadata.fromCache&&s.empty)return;cb(new Map(s.docs.map(d=>[d.id,d.data()])));draw()},
   ()=>{got=true;clearTimeout(to);note('Collegamento ai dati interrotto. Riapri la pagina.')}),to]}
-let subM=null;function month(){if(!db||subM===curM())return;subM=curM();mese=null;if(offM){offM[0]();clearTimeout(offM[1])}offM=watch(db.collection('mesi/'+subM+'/carichi'),m=>mese=suM(m))}
+let subM=null;function month(){if(!db||subM===curM())return;subM=curM();mese=null;if(offM){offM[0]();clearTimeout(offM[1])}offM=watch(db.collection('mesi/'+subM+'/carichi'),m=>{mese=suM(m);colliCambiati()})}
 function setDay(d){if(!/^\d{4}-\d\d-\d\d$/.test(d))return;flush();day=d;month();draw()}
 const move=n=>{const d=dt(day);d.setDate(d.getDate()+n);setDay(iso(d))};
 
@@ -374,7 +378,8 @@ const LS='restelink',LL='restelista',esa=b=>[...b].map(x=>x.toString(16).padStar
 let col=null,stato='',occupato=false,ultimo=0,tp;
 try{col=JSON.parse(localStorage.getItem(LS))}catch{}
 const tieni=c=>{col=c;if(c)localStorage.setItem(LS,JSON.stringify(c));else localStorage.removeItem(LS);ruolo()};
-const ruolo=()=>document.body.classList.toggle('segue',col?.r==='u');ruolo();
+const testi=[...document.querySelectorAll('#sc>p:first-of-type,#dm>p,#dl2')].filter(e=>e.firstChild?.data).map(e=>[e.firstChild,e.firstChild.data]);
+const ruolo=()=>{const q=col?.r;document.body.classList.toggle('segue',q==='u');io=NOMI[q]||'Io';lui=q?NOMI[q==='m'?'u':'m']:'';for(const[n,t]of testi)n.data=noi(t)};ruolo();
 segue=()=>col?.r==='u';
 const api=(via,o={})=>fetch('https://api.github.com/repos/'+col.p+via,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',...(col.t&&{Authorization:'Bearer '+col.t}),...o.headers}});
 const chiave=()=>crypto.subtle.importKey('raw',des(col.k),'AES-GCM',false,['encrypt','decrypt']);
@@ -384,14 +389,61 @@ const ora=()=>new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-di
 const E=(m,f)=>Object.assign(new Error(m),{chiaro:true,ferma:f});
 const componi=()=>JSON.stringify(active().sort(byO).map(([id,f])=>[f.mid||id,f.nome,arts(id).map(a=>a[1]).sort((a,b)=>a.localeCompare(b,'it'))]));
 const errore=s=>s===401?E('La chiave non è valida o è scaduta: creane una nuova.',true):s===403?E('La chiave non ha il permesso di scrivere: serve Contents, Read and write.',true):s===404?E('Progetto non trovato, oppure la chiave non lo comprende.',true):E('GitHub non risponde ('+s+'). Riprovo dopo.');
+let coda=Promise.resolve();
+const scrivi=(file,testo,msg)=>{const v=coda.catch(()=>{}).then(async()=>{for(let giro=0;;giro++){const g=await api('/contents/'+file);if(!g.ok&&g.status!==404)throw errore(g.status);const sha=g.ok?(await g.json()).sha:undefined;
+  const p=await api('/contents/'+file,{method:'PUT',body:JSON.stringify({message:msg,content:btoa(await cifra(testo)),...(sha&&{sha})})});
+  if(p.ok)return;if((p.status===409||p.status===422)&&giro<4){await new Promise(r=>setTimeout(r,300+Math.random()*900));continue}throw errore(p.status)}});coda=v;return v};
 async function pubblica(){
  if(col?.r!=='m'||occupato||!ready)return;const l=componi();if(l===col.u||l==='[]')return;occupato=true;stato='Pubblico la lista…';vedi();
- try{for(let giro=0;;giro++){const g=await api('/contents/lista.txt');if(!g.ok&&g.status!==404)throw errore(g.status);const sha=g.ok?(await g.json()).sha:undefined;
-   const p=await api('/contents/lista.txt',{method:'PUT',body:JSON.stringify({message:'Aggiorna lista',content:btoa(await cifra(l)),...(sha&&{sha})})});
-   if(p.ok)break;if((p.status===409||p.status===422)&&!giro)continue;throw errore(p.status)}
-  tieni({...col,u:l});stato='Lista pubblicata alle '+ora()+'.'}
+ try{await scrivi('lista.txt',l,'Aggiorna lista');tieni({...col,u:l});stato='Lista pubblicata alle '+ora()+'.'}
  catch(e){stato=e.chiaro?e.message:'Senza internet: la pubblico appena torna la rete.';if(e.ferma&&!$('dg').open)toast('Sincronizza lista: '+e.message)}
  occupato=false;vedi();if(col?.r==='m'&&componi()!==col.u&&stato.startsWith('Lista'))programma()}
+// colli: ognuno scrive il proprio file quando ha finito e legge quello dell'altro
+const LF='restefin',LV='restevisto';let fin=null,tf,inv=false,errF='';
+try{fin=JSON.parse(localStorage.getItem(LF))}catch{}
+const oggi=()=>iso(new Date()),segnaFin=f=>{fin=f;localStorage.setItem(LF,JSON.stringify(f))};
+const invio=()=>col?.r==='u'&&!!col.t;
+finito=g=>col?.r==='m'||(!!fin&&fin.g===g);
+const mieiColli=()=>!mese||!forn||curM()!==oggi().slice(0,7)?null:JSON.stringify([...forn].filter(([k])=>righe(k,oggi()).length).sort(byO).map(([k,f])=>[f.nome,righe(k,oggi()).map(y=>[y.a,y.p.filter(n=>n>0)])]));
+const LC='restecorr',LX='restecorrv',LA='resteavv',leg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},scr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const fatte=()=>{const x=leg(LX,null);return x?.g===oggi()?x.v:0};
+const daInviare=()=>{const c=mieiColli();return c===null?null:c+'|'+fatte()};
+autoC=()=>col?.r==='m'&&day===oggi()&&!!conf.get(day)?.aut;
+let tc,invC=false;
+async function mandaCorr(){if(!autoC()||invC)return;const c=confronto();if(!c)return;const k=c.flatMap(x=>x.co.map(z=>{const y=x.id&&righe(x.id).find(y=>y.k===z.k);return[x.nome,z.a,y?y.p.filter(n=>n>0):[],z.t,+conf.get(day).corr[x.k+'|'+z.k]]})),u=JSON.stringify(k),prec=leg(LC,{});
+ if((prec.g===oggi()?prec.u:'[]')===u)return;invC=true;const g=oggi();
+ try{await scrivi('correzioni.txt',JSON.stringify({g,k}),'Aggiorna correzioni');scr(LC,{g,u})}catch(e){if(e.ferma)toast(e.message)}
+ invC=false}
+corrette=()=>{clearTimeout(tc);tc=setTimeout(mandaCorr,2500)};
+let leggoC=false;
+async function leggiCorr(){if(!invio()||!ready||!mese||leggoC||pend||curM()!==oggi().slice(0,7))return;leggoC=true;
+ try{const a=await api('/contents/correzioni.txt',{headers:{Accept:'application/vnd.github.raw+json'}});if(a.ok){const o=JSON.parse(await decifra(await a.text())),g=oggi(),da=fatte();
+   if(o.g===g&&Array.isArray(o.k)&&!pend){let v=da;const av=leg(LA,{}),l=av.g===g?av.l:[];
+    for(const[nome,art,q,vecchio,t]of o.k){if(!(t>da))continue;v=Math.max(v,t);const id=active().find(([,f])=>slug(f.nome)===slug(nome))?.[0],k=slug(SU(art));if(!id)continue;
+     const y=righe(id,g).find(y=>y.k===k),ora0=y?.c||0,p=q.map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<1e7),c=p.reduce((s,n)=>s+n,0);
+     // se nel frattempo ha gia' cambiato quel numero non lo tocco: la differenza ricompare a chi gestisce
+     if(ora0!==vecchio||ora0===c)continue;
+     if(await put({f:id,g,k,a:y?.a||SU(art).slice(0,80),c,p,keys:y?.keys||[]}))l.push({id,k,a:y?.a||SU(art).slice(0,80),n:F(id).nome,da:ora0,p:y?.p||[],c})}
+    if(v>da){scr(LX,{g,v});scr(LA,{g,l});avvisi();colliCambiati()}}}}
+ catch{}leggoC=false}
+function avvisi(){const x=leg(LA,{}),l=x.g===oggi()&&invio()?x.l:[];$('avv').hidden=!l.length;$('avv').innerHTML=l.length?`<p>${esc(lui)} ha corretto i tuoi colli</p>`+l.map((y,i)=>`<div><span>${esc(y.n)}: ${esc(y.a)}, da ${num(y.da)} a <b>${num(y.c)}</b></span><button type="button" data-u="${i}">Annulla</button></div>`).join('')+'<button type="button" class="go" data-ok>Ho visto</button>':''}
+$('avv').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=leg(LA,{});if(b.dataset.u){const y=x.l.splice(+b.dataset.u,1)[0],w=righe(y.id,x.g).find(w=>w.k===y.k);if(curM()===x.g.slice(0,7))await put({f:y.id,g:x.g,k:y.k,a:y.a,c:y.da,p:y.p,keys:w?.keys||[]})}else x.l=[];scr(LA,x);avvisi()};
+vediFin=()=>{const b=$('fin'),ok=finito(oggi());if(!invio())return b.hidden=true;b.hidden=day!==oggi()||!!ordM||!mese||!active().length;b.className=ok?'ok':'';b.textContent=noi(inv?'Invio i colli al collega…':!ok?'Ho finito':errF||(fin.u!==daInviare()?'Colli da inviare al collega':'Colli inviati al collega alle '+fin.h))};
+async function mandaColli(){if(!invio()||!finito(oggi())||inv)return;const c=mieiColli(),du=daInviare(),v=fatte();if(c===null||du===fin.u)return;inv=true;errF='';vediFin();const g=fin.g;
+ try{await scrivi('colli-'+col.r+'.txt',JSON.stringify({g,t:Date.now(),v,f:JSON.parse(c)}),'Aggiorna colli');if(fin.g===g)segnaFin({g,u:du,h:ora()})}
+ catch(e){errF=e.chiaro?'Non inviati: tocca per riprovare':'Senza internet: invio appena torna la rete';if(e.ferma)toast(e.message)}
+ inv=false;vediFin();if(!errF&&finito(oggi())&&daInviare()!==fin.u)colliCambiati()}
+colliCambiati=()=>{if(invio()&&finito(oggi())&&daInviare()!==fin.u){clearTimeout(tf);tf=setTimeout(mandaColli,3000)}};
+$('fin').onclick=async()=>{flush();if(!mese)return;const c=mieiColli();if(c===null||c==='[]')return toast('Non hai ancora scritto colli per oggi.');
+ if(!finito(oggi())){segnaFin({g:oggi(),u:'',h:''});draw()}else if(!errF&&fin.u===daInviare()){return toast('I colli sono già arrivati. Se li cambi, si rimandano da soli.')}
+ mandaColli()};
+let leggo=false;
+async function leggiColli(){if(col?.r!=='m'||!ready||leggo)return;leggo=true;
+ try{const a=await api('/contents/colli-u.txt',{headers:{Accept:'application/vnd.github.raw+json'}});if(a.ok){const o=JSON.parse(await decifra(await a.text())),id=o.g+'|'+o.t;
+   if(o.g===oggi()&&Array.isArray(o.f)&&localStorage.getItem(LV)!==id){
+    const f=o.f.map(([n,x])=>[SU(n).trim().slice(0,80),x.map(([b,q])=>[SU(b).trim().slice(0,80),q.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(z=>z[0]&&z[1].length)]).filter(z=>z[0]&&z[1].length),prima=conf.get(o.g)?.f?.length;
+    if(await save('confronti/'+o.g,{f,t:Date.now(),aut:true,corr:Object.fromEntries(Object.entries(conf.get(o.g)?.corr||{}).filter(([,t])=>t&&+t<=(+o.v||0)).map(([k])=>[k,null]))})){localStorage.setItem(LV,id);await new Promise(r=>setTimeout(r));if(finito(o.g)){const n=confronto()?.reduce((s,x)=>s+x.no.length,0);if(day===o.g&&!$('dc').open)toast((prima?'Il collega ha aggiornato i colli: ':'Il collega ha finito: ')+(n?nd(n)+'.':'vi trovate su tutto.'))}else toast('Il collega ha finito. Quando finisci anche tu, tocca Ho finito.')}}}}
+ catch{}leggo=false}
 const programma=()=>{clearTimeout(tp);tp=setTimeout(pubblica,2500)};
 sincro=()=>{if(col?.r==='m'&&ready&&componi()!==col.u)programma()};
 // il telefono che segue diventa uguale alla lista: chi non c'e' piu' si nasconde, i colli restano nei loro giorni
@@ -413,17 +465,17 @@ async function segui(forza){if(col?.r!=='u'||occupato||!ready)return;if(!forza&&
  catch(e){stato=e.chiaro?e.message:'Senza internet: uso l\'ultima lista ricevuta.'}
  occupato=false;vedi()}
 function vedi(){if(!$('dg').open)return;const m=col?.r==='m',u=col?.r==='u';$('ge').textContent='';
- $('gp').textContent=m?'Gestisci tu la lista su '+col.p+'. '+stato:u?'Questo telefono segue la lista di '+col.p.split('/')[0].toLowerCase()+': fornitori e articoli li cambia solo lui. '+stato:'Uno dei due gestisce fornitori e articoli, l\'altro li riceve da solo. I colli non si sincronizzano.';
+ $('gp').textContent=noi(m?'Gestisci tu la lista su '+col.p+'. '+stato:u?'Questo telefono segue la lista di '+(lui||'un collega')+': fornitori e articoli li cambia solo lui. '+(col.t?'':'Per inviargli i colli inquadra di nuovo il suo QR. ')+stato:'Uno dei due gestisce fornitori e articoli, l\'altro li riceve da solo. Quando il collega tocca Ho finito, i suoi colli arrivano a chi gestisce la lista per il confronto.');
  const B=(id,t,c='')=>`<button type="button" data-g="${id}" class="${c}">${t}</button>`;
- if(!$('gf').hidden)return;$('gb').innerHTML=m?B('qr','Mostra QR al collega')+B('ora','Pubblica adesso')+B('nuova','Cambia chiave')+B('via','Scollega','bad'):u?B('ora','Aggiorna adesso')+B('via','Scollega','bad'):B('nuova','La gestisco io')+B('leggi','Seguo quella del collega')}
+ if(!$('gf').hidden)return;$('gb').innerHTML=m?B('qr',noi('Mostra QR al collega'))+B('ora','Pubblica adesso')+B('nuova','Cambia chiave')+B('via','Scollega','bad'):u?B('ora','Aggiorna adesso')+(col.t?'':B('leggi','Inquadra QR'))+B('via','Scollega','bad'):B('nuova','La gestisco io')+B('leggi','Seguo quella del collega')}
 $('sin').onclick=()=>{$('gf').hidden=true;$('gc').hidden=true;$('gk').value='';$('dg').showModal();vedi();if(col)(col.r==='m'?pubblica():segui(true))};
 $('dg').addEventListener('close',()=>{$('gk').value='';$('gc').hidden=true});
 $('gb').onclick=async e=>{const a=e.target.closest('[data-g]')?.dataset.g;if(!a)return;
  if(a==='nuova'){$('gf').hidden=false;$('gb').innerHTML='';const h=location.hostname.match(/^([\w-]+)\.github\.io$/);$('gr').value=col?.p||(h?h[1]:'nome')+'/reste-lista';$('gp').textContent='Incolla la chiave creata su GitHub. Resta solo su questo telefono.';$('gk').focus()}
  if(a==='leggi'){$('dg').close();$('iqr').click()}
  if(a==='ora'){if(col.r==='m'){tieni({...col,u:''});pubblica()}else segui(true)}
- if(a==='via'){$('dg').close();if(await chiedi('Scollegare la lista?',col.r==='m'?'Il collega non riceverà più le modifiche. Fornitori e articoli restano.':'Fornitori e articoli restano, ma da ora li gestisci tu su questo telefono.','Scollega')){tieni(null);localStorage.removeItem(LL);draw();toast('Lista scollegata.')}}
- if(a==='qr'){try{await libQR()}catch{$('ge').textContent='QR non disponibile: serve internet.';return}const q=qrcode(0,'M');q.addData('RL1/'+col.p.toUpperCase()+'/'+col.k,/^[0-9A-Z $%*+\-./:]+$/.test(col.p.toUpperCase())?'Alphanumeric':'Byte');q.make();const n=q.getModuleCount(),c=$('gc'),k=12;c.width=c.height=(n+8)*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.width);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+4)*k,(i+4)*k,k,k);c.hidden=false;$('gp').textContent='Il collega tocca Inquadra QR e punta questo codice. Mostralo solo a lui.'}};
+ if(a==='via'){$('dg').close();if(await chiedi('Scollegare la lista?',col.r==='m'?'Il collega non riceverà più le modifiche. Fornitori e articoli restano.':'Fornitori e articoli restano, ma da ora li gestisci tu su questo telefono.','Scollega')){tieni(null);localStorage.removeItem(LL);for(const k of[LF,LV,LC,LX,LA])localStorage.removeItem(k);fin=null;avvisi();draw();toast('Lista scollegata.')}}
+ if(a==='qr'){try{await libQR()}catch{$('ge').textContent='QR non disponibile: serve internet.';return}const q=qrcode(0,'M');q.addData('RL2/'+col.p.toUpperCase()+'/'+col.k+'/'+esa(new TextEncoder().encode(col.t)),/^[0-9A-Z $%*+\-./:]+$/.test(col.p.toUpperCase())?'Alphanumeric':'Byte');q.make();const n=q.getModuleCount(),c=$('gc'),k=12;c.width=c.height=(n+8)*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.width);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+4)*k,(i+4)*k,k,k);c.hidden=false;$('gp').textContent=noi('Il collega tocca Inquadra QR e punta questo codice. Contiene la chiave: non farlo vedere ad altri e non fotografarlo.')}};
 $('gf').onsubmit=async e=>{e.preventDefault();const p=$('gr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/+$/,''),t=$('gk').value.trim(),prima=col;$('ge').textContent='';
  if(!/^[\w-]+\/[\w.-]+$/.test(p))return $('ge').textContent='Scrivi il progetto così: nome/reste-lista';if(!t)return $('gk').focus();
  if(p.toLowerCase().split('/')[1]===location.pathname.split('/')[1].toLowerCase())return $('ge').textContent='Usa un progetto separato da quello dell\'app.';
@@ -432,12 +484,14 @@ $('gf').onsubmit=async e=>{e.preventDefault();const p=$('gr').value.trim().repla
   const nuovo=col;col=prima;tieni(nuovo);$('gf').hidden=true;$('gk').value='';if(componi()==='[]')stato='Aggiungi i fornitori: la pubblico da sola.';vedi();await pubblica()}
  catch(e){col=prima;$('ge').textContent=e.chiaro?e.message:'Serve internet per collegarsi.'}
  $('gs').disabled=false;$('gs').textContent='Collega'};
-collega=async t=>{const m=t.match(/^RL1\/([\w-]+\/[\w.-]+)\/([0-9A-F]{64})$/);if(!m)return false;$('dk').close();
+collega=async t=>{const m=t.match(/^RL[12]\/([\w-]+\/[\w.-]+)\/([0-9A-F]{64})(?:\/((?:[0-9A-F]{2})+))?$/);if(!m)return false;const tk=m[3]&&new TextDecoder().decode(des(m[3]));$('dk').close();
  if(col?.r==='m'){toast('Questo telefono gestisce già la lista.');return true}
- if(await chiedi('Seguire la lista del collega?','Fornitori e articoli diventano uguali ai suoi e li cambierà solo lui. Quelli che hai solo tu spariscono dalla lista. I colli già scritti restano.','Segui la lista')){tieni({r:'u',p:m[1],k:m[2]});draw();$('gf').hidden=$('gc').hidden=true;$('dg').showModal();await segui(true)}return true};
+ if(col?.r==='u'&&col.p===m[1]&&col.k===m[2]){tieni({...col,t:tk});draw();toast('Collegato: quando hai contato tutto tocca Ho finito.');giroC();return true}
+ if(await chiedi('Seguire la lista del collega?','Fornitori e articoli diventano uguali ai suoi e li cambierà solo lui. Quelli che hai solo tu spariscono dalla lista. I colli già scritti restano.','Segui la lista')){tieni({r:'u',p:m[1],k:m[2],t:tk});draw();giroC();$('gf').hidden=$('gc').hidden=true;$('dg').showModal();await segui(true)}return true};
 const giro=()=>{if(document.hidden||!col)return;if(col.r==='m')sincro();else segui()};
-avviaSincro=()=>{giro();setInterval(giro,60000)};
-document.addEventListener('visibilitychange',giro);addEventListener('online',()=>{ultimo=0;giro()});
+const giroC=()=>{if(document.hidden||!col?.t)return;if(invio()&&(errF||finito(oggi())&&daInviare()!==fin.u))mandaColli();leggiColli();leggiCorr();mandaCorr();avvisi()};
+avviaSincro=()=>{giro();giroC();setInterval(giro,60000);setInterval(giroC,30000)};
+document.addEventListener('visibilitychange',()=>{giro();giroC()});addEventListener('online',()=>{ultimo=0;giro();giroC()});
 }
 // scambio con il QR: solo maiuscole, cifre e pochi segni, cosi' il codice resta piccolo
 let carica;const libQR=()=>carica??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='qr.js';e.onload=ok;e.onerror=()=>{carica=null;e.remove();no(new Error('qr'))};document.head.append(e)});
@@ -469,7 +523,7 @@ $('iqr').onclick=async()=>{flush();if(!navigator.mediaDevices?.getUserMedia)retu
  if(io!==turno)return s.getTracks().forEach(t=>t.stop());
  flusso=s;const v=$('vid');v.srcObject=s;v.play().catch(()=>{});
  try{await libQR();await leggiQR()}catch{if(io===turno){$('dk').close();toast('Lettura QR non disponibile: riapri Reste con internet e riprova.')}return}
- if(io!==turno)return;$('kt').textContent='Inquadra il codice del collega';
+ if(io!==turno)return;$('kt').textContent=noi('Inquadra il codice del collega');
  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let h='',tot=0,avuti=new Map();
  while(io===turno){await new Promise(r=>setTimeout(r,120));if(io!==turno)return;const w=v.videoWidth,a=v.videoHeight;if(!w||v.readyState<2)continue;
   const l=Math.min(w,a),d=Math.min(l,1080);c.width=c.height=d;x.drawImage(v,(w-l)/2,(a-l)/2,l,l,0,0,d,d);
@@ -481,7 +535,7 @@ $('iqr').onclick=async()=>{flush();if(!navigator.mediaDevices?.getUserMedia)retu
   const no=altroGiorno(o);if(no){avuti=new Map();$('kt').textContent=no;$('kt').classList.add('al');continue}
   $('dk').close();ric=o;return $('con').onclick()}};
 // conferma prima di eliminare
-const chiedi=(t,p,si2='Elimina')=>new Promise(ok=>{const d=$('dq');$('dqs').textContent=si2;let si=false;$('dqt').textContent=t;$('dqp').textContent=p;$('dqs').onclick=()=>{si=true;d.close()};d.addEventListener('close',()=>ok(si),{once:true});d.showModal()});
+const chiedi=(t,p,si2='Elimina')=>new Promise(ok=>{const d=$('dq');$('dqs').textContent=si2;let si=false;$('dqt').textContent=noi(t);$('dqp').textContent=noi(p);$('dqs').onclick=()=>{si=true;d.close()};d.addEventListener('close',()=>ok(si),{once:true});d.showModal()});
 $('fd').onclick=async()=>{const id=dlg.id,n=F(id).nome;$('df').close();if(!await chiedi('Eliminare '+n+'?','Il fornitore sparisce dalla lista con i suoi articoli. I colli già registrati restano nei loro giorni.'))return;if(await save('fornitori/'+id,{via:true})){location.hash='fornitori';toast(n+' eliminato. I giorni già registrati restano.',()=>save('fornitori/'+id,{via:false}))}};
 $('rl').onclick=async e=>{const b=e.target.closest('button');if(!b||!can()||!mese)return;
  if(b.dataset.s){const i=$('c-'+b.dataset.s);i.focus();if(i.value&&!i.value.endsWith('+'))i.value+='+';i.setSelectionRange(99,99);return}
@@ -553,7 +607,7 @@ function leggiMsg(t){const m=t.match(/RESTE1:([\w-]+)/);if(!m)return leggiTesto(
 function apriI(t){ric=copia=null;$('dit').textContent=t;$('dx').value='';$('dp').textContent='';$('dp').classList.remove('al');$('con').hidden=$('alt').hidden=$('sos').hidden=true;$('alt').open=false;$('dl2').hidden=t!=='Ricevi e confronta';$('di').showModal()}
 $('ric').onclick=()=>{flush();apriI('Ricevi e confronta');$('dx').focus()};
 // si confronta solo la giornata di oggi
-const altroGiorno=o=>o&&o.g!==iso(new Date())?'Attenzione: il collega ha lavorato con la data '+(o.g<iso(new Date())?'vecchia':'sbagliata')+', '+fmt(o.g,{weekday:'long',day:'numeric',month:'long'}).toLowerCase()+'. Deve mettere i colli nella giornata di oggi e rimandarli.':'';
+const altroGiorno=o=>o&&o.g!==iso(new Date())?noi('Attenzione: il collega')+' ha lavorato con la data '+(o.g<iso(new Date())?'vecchia':'sbagliata')+', '+fmt(o.g,{weekday:'long',day:'numeric',month:'long'}).toLowerCase()+'. Deve mettere i colli nella giornata di oggi e rimandarli.':'';
 $('dx').oninput=()=>{ric=leggiMsg($('dx').value);const no=altroGiorno(ric);if(no)ric=null;$('dp').classList.toggle('al',!!no);$('con').hidden=$('alt').hidden=!ric;
  $('dp').textContent=ric?fmt(ric.g,{weekday:'long',day:'numeric',month:'long'})+'\n'+ric.f.map(([n,a])=>n+': '+num(a.reduce((s,x)=>s+x[1].reduce((u,v)=>u+v,0),0))+' colli').join('\n'):no?no:$('dx').value.trim()?'Messaggio non valido: copialo tutto, fino in fondo.':''};
 async function applica(somma){const o=ric;ric=null;$('di').close();let n=0;
@@ -568,11 +622,11 @@ async function applica(somma){const o=ric;ric=null;$('di').close();let n=0;
 $('som').onclick=()=>applica(true);
 $('sost').onclick=()=>applica(false);
 $('con').onclick=async()=>{const o=ric;if(!o)return;$('con').disabled=true;const vec=(await db.doc('confronti/'+o.g).get()).data()?.corr||{};
- const ok=await save('confronti/'+o.g,{f:o.f,t:Date.now(),corr:Object.fromEntries(Object.keys(vec).map(k=>[k,null]))});$('con').disabled=false;if(!ok)return;ric=null;
+ const ok=await save('confronti/'+o.g,{f:o.f,t:Date.now(),aut:false,corr:Object.fromEntries(Object.keys(vec).map(k=>[k,null]))});$('con').disabled=false;if(!ok)return;ric=null;
  $('di').close();setDay(o.g);if(cur())location.hash='fornitori';$('dc').showModal();draw()};
 $('ced').onclick=async()=>{const g=day,f=conf.get(g)?.f;$('dc').close();if(f&&await save('confronti/'+g,{f:[]}))toast('Giornata ricevuta eliminata. I tuoi colli non cambiano.',()=>save('confronti/'+g,{f}))};
-$('cfb').onclick=()=>{$('dc').showModal();draw()};
-$('cl').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=day;if(b.dataset.q!=='t')return save('confronti/'+g,{corr:{[b.dataset.f+'|'+b.dataset.a]:b.dataset.q==='m'?true:null}});
+$('cfb').onclick=()=>{if(conf.get(day)?.aut&&!finito(day))return toast('Quando hai finito di contare tocca Ho finito: si apre il confronto.');$('dc').showModal();draw()};
+$('cl').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=day;if(b.dataset.q!=='t')return save('confronti/'+g,{corr:{[b.dataset.f+'|'+b.dataset.a]:b.dataset.q==='m'?Date.now():null}}).then(corrette);
  const x=confronto().find(x=>x.k===b.dataset.f),z=x?.no.find(z=>z.k===b.dataset.a);if(!z)return;let id=x.id;
  if(!id){id=uid();if(!await save('fornitori/'+id,{nome:x.nome,creato:Date.now()}))return}
  if(z.t&&!segue()&&!F(id)?.articoli?.[z.k])await save('fornitori/'+id,{articoli:{[z.k]:z.a}});
@@ -596,7 +650,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-22';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-25';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
