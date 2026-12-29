@@ -60,10 +60,10 @@ section h2{font-size:18px;margin:28px 0 4px}
 <main class="w">
 <button id="det" hidden>Detta i colli</button>
 <div id="home"><button id="cfb" hidden></button><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button class="go" id="nuovo">Aggiungi fornitore</button>
-<section id="sc"><h2>Scambia e salva</h2><p>I dati sono su questo telefono. Se siete vicini, uno mostra il QR e l'altro lo inquadra. A distanza, Invia giornata: il collega la incolla in Ricevi. Resta l'ultimo mese, i giorni più vecchi si cancellano da soli.</p><div><button id="mqr">Mostra QR</button><button id="iqr">Inquadra QR</button><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
+<section id="sc"><h2>Scambia e salva</h2><p>I colli sono su questo telefono. Se siete vicini, uno mostra il QR e l'altro lo inquadra. A distanza, Invia giornata: il collega la incolla in Ricevi. Resta l'ultimo mese, i giorni più vecchi si cancellano da soli.</p><div><button id="mqr">Mostra QR</button><button id="iqr">Inquadra QR</button><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="sin">Sincronizza lista</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
 <div id="forn" hidden><input id="cart" type="search" placeholder="Cerca articolo" aria-label="Cerca articolo" autocomplete="off" enterkeyhint="search" hidden><p id="cn" class="empty" role="status" hidden>Nessun articolo con questo nome.</p>
 <p class="empty" id="re" hidden>La lista è vuota. Scrivi qui sotto gli articoli di questo fornitore: li ritroverai ogni giorno.</p><ul class="list" id="rl"></ul>
-<section><h2>Aggiungi articoli alla lista</h2><form id="fa"><label for="nl">Uno per riga, puoi anche incollarli tutti insieme<textarea id="nl" autocapitalize="characters" rows="3"></textarea></label><button class="go">Aggiungi alla lista</button></form></section>
+<section id="agl"><h2>Aggiungi articoli alla lista</h2><form id="fa"><label for="nl">Uno per riga, puoi anche incollarli tutti insieme<textarea id="nl" autocapitalize="characters" rows="3"></textarea></label><button class="go">Aggiungi alla lista</button></form></section>
 <section id="ms"><h2 id="mt"></h2><ul class="list" id="ml"></ul></section>
 </div>
 </main>
@@ -77,7 +77,7 @@ dialog::backdrop{background:#000a}dialog h2{font-size:20px;margin-bottom:14px}di
 summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer}#dc details td{padding:8px 6px}
 #nv{width:100%;border-radius:0;min-height:48px;background:var(--acc);color:#231700}#sc #ver{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0;font-size:14px}#sc #ver button{background:none;border:0;padding:0}
 #cerca,#cart{margin-bottom:8px}#cerca:not(:placeholder-shown),#cart:not(:placeholder-shown){text-transform:uppercase}
-#sc #azz{grid-column:1/-1}#dz .sc{display:grid;gap:8px;margin:14px 0 4px}#dz .sc button{min-height:48px;background:var(--field);border:1px solid var(--line)}#dz p,#dq p{margin:0 0 14px}#dm h2{margin-bottom:4px}#dm p{margin:0 0 12px;font-size:15px}#dm #mn{margin:8px 0 0;text-align:center}#mc{display:block;width:100%;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
+#sc #azz,#sc #sin{grid-column:1/-1}.segue #nuovo,.segue #mod,.segue #ord,.segue #agl,.segue .del{display:none!important}#dg p{margin:0 0 12px;font-size:15px;overflow-wrap:anywhere}#dg input{margin-top:4px}#dg .sc{display:grid;gap:8px;margin-bottom:8px}#dg .sc button{background:var(--field);border:1px solid var(--line)}#dg canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px;margin-bottom:12px}#ge{color:var(--bad);font-weight:600}#dz .sc{display:grid;gap:8px;margin:14px 0 4px}#dz .sc button{min-height:48px;background:var(--field);border:1px solid var(--line)}#dz p,#dq p{margin:0 0 14px}#dm h2{margin-bottom:4px}#dm p{margin:0 0 12px;font-size:15px}#dm #mn{margin:8px 0 0;text-align:center}#mc{display:block;width:100%;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
 #dk{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:#000;color:#fff;overflow:hidden}#dk[open]{display:flex;flex-direction:column}#dk p{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;text-align:center;font-weight:600}#kv{flex:1;min-height:0;position:relative;display:grid;place-items:center}#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#kv i{position:relative;width:min(78vw,340px);aspect-ratio:1;border:4px solid var(--acc);border-radius:22px}#dk button{margin:16px 16px calc(16px + env(safe-area-inset-bottom));background:#ffffff2b}
 #dp.al,#dk p.al{background:#b3261e;color:#fff;font-weight:600}#dp.al{padding:12px 14px;border-radius:8px}
 #det{width:100%;margin-bottom:8px;background:var(--field);border:1px solid var(--line);color:var(--link)}
@@ -95,6 +95,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-w
 <dialog id="di" aria-labelledby="dit"><h2 id="dit"></h2><label id="dl2" for="dx">Incolla qui il messaggio ricevuto<textarea id="dx" rows="4"></textarea></label><p id="dp" role="status"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="con" hidden>Confronta</button><button type="button" class="go" id="sos" hidden>Ripristina</button></div><details id="alt" hidden><summary>Invece di confrontare</summary><div class="act"><button type="button" class="txt" id="som">Somma alle mie</button><button type="button" class="txt" id="sost">Sostituisci le mie</button></div></details></dialog><dialog id="dc" aria-labelledby="cet"><h2 id="cet"></h2><p id="ce" role="status"></p><div id="cl"></div><div class="act"><button type="button" class="bad" id="ced">Elimina ricevuto</button><button type="button" class="go" data-x>Chiudi</button></div></dialog><dialog id="dm" aria-labelledby="dmt"><h2 id="dmt"></h2><p>Fai inquadrare questo codice al collega.</p><canvas id="mc" role="img" aria-label="Codice QR della giornata"></canvas><p id="mn"></p><div class="act"><button type="button" class="go" data-x>Chiudi</button></div></dialog>
 <dialog id="dk" aria-label="Inquadra il codice del collega"><p id="kt" role="status"></p><div id="kv"><video id="vid" playsinline muted autoplay></video><i></i></div><button type="button" data-x>Annulla</button></dialog>
 <dialog id="dd" aria-labelledby="ddt"><h2 id="ddt"></h2><label for="dv">Tocca il microfono della tastiera e parla<textarea id="dv" rows="3" autocomplete="off"></textarea></label><p id="de"></p><div id="dl3"></div><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" class="go" id="ds" disabled>Salva</button></div></dialog>
+<dialog id="dg" aria-labelledby="dgt"><h2 id="dgt">Sincronizza lista</h2><p id="gp"></p><canvas id="gc" role="img" aria-label="Codice QR per collegare il collega" hidden></canvas><form id="gf" hidden><label for="gr">Progetto GitHub<input id="gr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label for="gk">Chiave<input id="gk" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><button class="go" id="gs">Collega</button></form><p id="ge" role="status"></p><div class="sc" id="gb"></div><div class="act"><button type="button" class="txt" data-x>Chiudi</button></div></dialog>
 <dialog id="dq" aria-labelledby="dqt"><h2 id="dqt"></h2><p id="dqp"></p><div class="act"><button type="button" class="txt" data-x>Annulla</button><button type="button" id="dqs">Elimina</button></div></dialog><dialog id="dz" aria-labelledby="dzt"><h2 id="dzt">Azzera colli</h2><p id="dzp"></p><div class="sc"><button type="button" class="bad" id="zg"></button><button type="button" class="bad" id="zt">Tutti i giorni</button><button type="button" class="bad" id="zs">Sì, azzera tutti i giorni</button></div><div class="act"><button type="button" class="txt" data-x>Annulla</button></div></dialog><input type="file" id="fi" accept=".txt,.json,text/plain" hidden>
 <div id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
 <script src="dati.js"></script>
@@ -106,7 +107,7 @@ const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()
 const fmt=(s,o)=>{const t=dt(s).toLocaleDateString('it-IT',o);return t[0].toUpperCase()+t.slice(1)};
 const num=n=>Number(n||0).toLocaleString('it-IT'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
-let dl=null,conf=new Map(),voce={};
+let dl=null,conf=new Map(),voce={},segue=()=>false,sincro=()=>{},collega=async()=>false,avviaSincro=()=>{};
 let ordine=[],ordM=null,drag=null;
 let db=null,day=iso(new Date()),seen=day,forn=null,mese=null,offM=null,ready=false,dlg=null;
 const curM=()=>day.slice(0,7),cur=()=>/^#f-/.test(location.hash)?location.hash.slice(3):null;
@@ -366,6 +367,78 @@ $('ds').onclick=async()=>{const r=legge(),g=vd?.g;if(!r?.ok.length)return;$('ds'
  if(r.no.length&&vd){$('dv').value=r.no.map(x=>x.t.toLowerCase()).join(', ');vd.fix.clear();vd.via.clear();mostra()}else $('dd').close();
  toast(n===1?'1 articolo salvato.':n+' articoli salvati.',()=>Promise.all(prima.map(x=>put({...x,keys:righe(x.f,g).find(y=>y.k===x.k)?.keys||[]}))))};
 }
+// lista condivisa: chi la gestisce la pubblica su GitHub cifrata, il collega la legge e la segue.
+// La chiave di GitHub sta solo sul telefono di chi gestisce, fuori dalle copie dei dati.
+{
+const LS='restelink',LL='restelista',esa=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),des=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+let col=null,stato='',occupato=false,ultimo=0,tp;
+try{col=JSON.parse(localStorage.getItem(LS))}catch{}
+const tieni=c=>{col=c;if(c)localStorage.setItem(LS,JSON.stringify(c));else localStorage.removeItem(LS);ruolo()};
+const ruolo=()=>document.body.classList.toggle('segue',col?.r==='u');ruolo();
+segue=()=>col?.r==='u';
+const api=(via,o={})=>fetch('https://api.github.com/repos/'+col.p+via,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',...(col.t&&{Authorization:'Bearer '+col.t}),...o.headers}});
+const chiave=()=>crypto.subtle.importKey('raw',des(col.k),'AES-GCM',false,['encrypt','decrypt']);
+async function cifra(t){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await chiave(),new TextEncoder().encode(t)));return esa(iv)+esa(c)}
+async function decifra(t){const b=des(t.trim());return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await chiave(),b.slice(12)))}
+const ora=()=>new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const E=(m,f)=>Object.assign(new Error(m),{chiaro:true,ferma:f});
+const componi=()=>JSON.stringify(active().sort(byO).map(([id,f])=>[f.mid||id,f.nome,arts(id).map(a=>a[1]).sort((a,b)=>a.localeCompare(b,'it'))]));
+const errore=s=>s===401?E('La chiave non è valida o è scaduta: creane una nuova.',true):s===403?E('La chiave non ha il permesso di scrivere: serve Contents, Read and write.',true):s===404?E('Progetto non trovato, oppure la chiave non lo comprende.',true):E('GitHub non risponde ('+s+'). Riprovo dopo.');
+async function pubblica(){
+ if(col?.r!=='m'||occupato||!ready)return;const l=componi();if(l===col.u||l==='[]')return;occupato=true;stato='Pubblico la lista…';vedi();
+ try{for(let giro=0;;giro++){const g=await api('/contents/lista.txt');if(!g.ok&&g.status!==404)throw errore(g.status);const sha=g.ok?(await g.json()).sha:undefined;
+   const p=await api('/contents/lista.txt',{method:'PUT',body:JSON.stringify({message:'Aggiorna lista',content:btoa(await cifra(l)),...(sha&&{sha})})});
+   if(p.ok)break;if((p.status===409||p.status===422)&&!giro)continue;throw errore(p.status)}
+  tieni({...col,u:l});stato='Lista pubblicata alle '+ora()+'.'}
+ catch(e){stato=e.chiaro?e.message:'Senza internet: la pubblico appena torna la rete.';if(e.ferma&&!$('dg').open)toast('Sincronizza lista: '+e.message)}
+ occupato=false;vedi();if(col?.r==='m'&&componi()!==col.u&&stato.startsWith('Lista'))programma()}
+const programma=()=>{clearTimeout(tp);tp=setTimeout(pubblica,2500)};
+sincro=()=>{if(col?.r==='m'&&ready&&componi()!==col.u)programma()};
+// il telefono che segue diventa uguale alla lista: chi non c'e' piu' si nasconde, i colli restano nei loro giorni
+async function applicaLista(l){if(!forn)return 0;let n=0;const presi=new Set(),ids=[];
+ for(const[mid,nome,aa]of l){const F2=[...forn].filter(([k])=>!presi.has(k)),s=slug(nome);
+  const id=(F2.find(([k,f])=>f.mid===mid||k===mid)||F2.find(([,f])=>!f.via&&!f.mid&&slug(f.nome)===s)||F2.find(([,f])=>slug(f.nome)===s))?.[0]||mid,f=F(id),art={},nuovi=new Set(aa.map(slug));presi.add(id);ids.push(id);
+  for(const a of aa)if(f?.articoli?.[slug(a)]!==a){art[slug(a)]=a;n++}
+  for(const[k,a]of Object.entries(f?.articoli||{}))if(a&&!nuovi.has(k)){art[k]=null;n++}
+  const p={};if(!f)p.creato=Date.now()+ids.length;if(f?.nome!==nome){p.nome=nome;n++}if(f?.via){p.via=false;n++}if(f?.mid!==mid)p.mid=mid;if(Object.keys(art).length)p.articoli=art;
+  if(Object.keys(p).length&&!await save('fornitori/'+id,p))return n}
+ for(const[k,f]of[...forn])if(!presi.has(k)&&!f.via){n++;await save('fornitori/'+k,{via:true})}
+ if(ids.join()!==ordine.slice(0,ids.length).join()){await save('impostazioni/fornitori',{ids:[...ids,...[...forn.keys()].filter(k=>!presi.has(k)&&!ids.includes(k))]})}
+ return n}
+async function segui(forza){if(col?.r!=='u'||occupato||!ready)return;if(!forza&&Date.now()-ultimo<110000)return;occupato=true;ultimo=Date.now();if(forza){stato='Controllo…';vedi()}
+ try{const g=await api('/contents/lista.txt',{headers:{Accept:'application/vnd.github.raw+json'}});if(!g.ok)throw g.status===404?E('La lista non è ancora stata pubblicata.'):g.status===403||g.status===429?E('Troppi controlli ravvicinati: riprovo tra un po\'.'):errore(g.status);
+  let l;try{l=JSON.parse(await decifra(await g.text()))}catch{throw E('Il collegamento non è più valido: inquadra di nuovo il QR di chi gestisce la lista.')}
+  if(!Array.isArray(l)||!l.length||!l.every(x=>typeof x[0]==='string'&&/^[\w-]+$/.test(x[0])&&typeof x[1]==='string'&&Array.isArray(x[2])))throw E('Lista non leggibile.');
+  l=l.map(([a,b,c])=>[a,SU(b).slice(0,80),c.map(x=>SU(x).slice(0,80))]);localStorage.setItem(LL,JSON.stringify(l));const n=await applicaLista(l);stato='Lista aggiornata alle '+ora()+'.';if(n)toast('Lista aggiornata: '+n+(n===1?' novità.':' novità.'))}
+ catch(e){stato=e.chiaro?e.message:'Senza internet: uso l\'ultima lista ricevuta.'}
+ occupato=false;vedi()}
+function vedi(){if(!$('dg').open)return;const m=col?.r==='m',u=col?.r==='u';$('ge').textContent='';
+ $('gp').textContent=m?'Gestisci tu la lista su '+col.p+'. '+stato:u?'Questo telefono segue la lista di '+col.p.split('/')[0].toLowerCase()+': fornitori e articoli li cambia solo lui. '+stato:'Uno dei due gestisce fornitori e articoli, l\'altro li riceve da solo. I colli non si sincronizzano.';
+ const B=(id,t,c='')=>`<button type="button" data-g="${id}" class="${c}">${t}</button>`;
+ if(!$('gf').hidden)return;$('gb').innerHTML=m?B('qr','Mostra QR al collega')+B('ora','Pubblica adesso')+B('nuova','Cambia chiave')+B('via','Scollega','bad'):u?B('ora','Aggiorna adesso')+B('via','Scollega','bad'):B('nuova','La gestisco io')+B('leggi','Seguo quella del collega')}
+$('sin').onclick=()=>{$('gf').hidden=true;$('gc').hidden=true;$('gk').value='';$('dg').showModal();vedi();if(col)(col.r==='m'?pubblica():segui(true))};
+$('dg').addEventListener('close',()=>{$('gk').value='';$('gc').hidden=true});
+$('gb').onclick=async e=>{const a=e.target.closest('[data-g]')?.dataset.g;if(!a)return;
+ if(a==='nuova'){$('gf').hidden=false;$('gb').innerHTML='';const h=location.hostname.match(/^([\w-]+)\.github\.io$/);$('gr').value=col?.p||(h?h[1]:'nome')+'/reste-lista';$('gp').textContent='Incolla la chiave creata su GitHub. Resta solo su questo telefono.';$('gk').focus()}
+ if(a==='leggi'){$('dg').close();$('iqr').click()}
+ if(a==='ora'){if(col.r==='m'){tieni({...col,u:''});pubblica()}else segui(true)}
+ if(a==='via'){$('dg').close();if(await chiedi('Scollegare la lista?',col.r==='m'?'Il collega non riceverà più le modifiche. Fornitori e articoli restano.':'Fornitori e articoli restano, ma da ora li gestisci tu su questo telefono.','Scollega')){tieni(null);localStorage.removeItem(LL);draw();toast('Lista scollegata.')}}
+ if(a==='qr'){try{await libQR()}catch{$('ge').textContent='QR non disponibile: serve internet.';return}const q=qrcode(0,'M');q.addData('RL1/'+col.p.toUpperCase()+'/'+col.k,/^[0-9A-Z $%*+\-./:]+$/.test(col.p.toUpperCase())?'Alphanumeric':'Byte');q.make();const n=q.getModuleCount(),c=$('gc'),k=12;c.width=c.height=(n+8)*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.width);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+4)*k,(i+4)*k,k,k);c.hidden=false;$('gp').textContent='Il collega tocca Inquadra QR e punta questo codice. Mostralo solo a lui.'}};
+$('gf').onsubmit=async e=>{e.preventDefault();const p=$('gr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/+$/,''),t=$('gk').value.trim(),prima=col;$('ge').textContent='';
+ if(!/^[\w-]+\/[\w.-]+$/.test(p))return $('ge').textContent='Scrivi il progetto così: nome/reste-lista';if(!t)return $('gk').focus();
+ if(p.toLowerCase().split('/')[1]===location.pathname.split('/')[1].toLowerCase())return $('ge').textContent='Usa un progetto separato da quello dell\'app.';
+ $('gs').disabled=true;$('gs').textContent='Controllo…';
+ try{col={r:'m',p,t,k:prima?.r==='m'&&prima.k||esa(crypto.getRandomValues(new Uint8Array(32))),u:''};const g=await api('');if(!g.ok)throw errore(g.status);const d=await g.json();if(d.private)throw E('Il progetto deve essere Public, così il collega può leggere la lista. I nomi sono cifrati.');
+  const nuovo=col;col=prima;tieni(nuovo);$('gf').hidden=true;$('gk').value='';if(componi()==='[]')stato='Aggiungi i fornitori: la pubblico da sola.';vedi();await pubblica()}
+ catch(e){col=prima;$('ge').textContent=e.chiaro?e.message:'Serve internet per collegarsi.'}
+ $('gs').disabled=false;$('gs').textContent='Collega'};
+collega=async t=>{const m=t.match(/^RL1\/([\w-]+\/[\w.-]+)\/([0-9A-F]{64})$/);if(!m)return false;$('dk').close();
+ if(col?.r==='m'){toast('Questo telefono gestisce già la lista.');return true}
+ if(await chiedi('Seguire la lista del collega?','Fornitori e articoli diventano uguali ai suoi e li cambierà solo lui. Quelli che hai solo tu spariscono dalla lista. I colli già scritti restano.','Segui la lista')){tieni({r:'u',p:m[1],k:m[2]});draw();$('gf').hidden=$('gc').hidden=true;$('dg').showModal();await segui(true)}return true};
+const giro=()=>{if(document.hidden||!col)return;if(col.r==='m')sincro();else segui()};
+avviaSincro=()=>{giro();setInterval(giro,60000)};
+document.addEventListener('visibilitychange',giro);addEventListener('online',()=>{ultimo=0;giro()});
+}
 // scambio con il QR: solo maiuscole, cifre e pochi segni, cosi' il codice resta piccolo
 let carica;const libQR=()=>carica??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='qr.js';e.onload=ok;e.onerror=()=>{carica=null;e.remove();no(new Error('qr'))};document.head.append(e)});
 const alfa=t=>SU(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^0-9A-Z+\-./:]+/g,' ').trim();
@@ -401,18 +474,19 @@ $('iqr').onclick=async()=>{flush();if(!navigator.mediaDevices?.getUserMedia)retu
  while(io===turno){await new Promise(r=>setTimeout(r,120));if(io!==turno)return;const w=v.videoWidth,a=v.videoHeight;if(!w||v.readyState<2)continue;
   const l=Math.min(w,a),d=Math.min(l,1080);c.width=c.height=d;x.drawImage(v,(w-l)/2,(a-l)/2,l,l,0,0,d,d);
   let t=null;try{t=await leggiQR(x.getImageData(0,0,d,d))}catch{}if(io!==turno)return;if(!t)continue;
-  const m=t.match(/^RQ(\d+)\/(\d+)\/([0-9A-Z]{4})\/([\s\S]+)$/);if(!m){$('kt').textContent='Questo non è un codice di Reste';continue}
+  const m=t.match(/^RQ(\d+)\/(\d+)\/([0-9A-Z]{4})\/([\s\S]+)$/);if(!m){if(await collega(t))return;$('kt').textContent='Questo non è un codice di Reste';continue}
   if(m[3]!==h||+m[2]!==tot){h=m[3];tot=+m[2];avuti=new Map()}avuti.set(+m[1],m[4]);
   if(avuti.size<tot){$('kt').textContent='Letti '+avuti.size+' codici di '+tot+': resta fermo';continue}
   const tt=Array.from({length:tot},(_,i)=>avuti.get(i+1)||'').join(''),o=somma4(tt)===h?daQR(tt):null;if(!o){avuti=new Map();$('kt').textContent='Codice non valido: aggiornate Reste su tutti e due i telefoni';continue}
   const no=altroGiorno(o);if(no){avuti=new Map();$('kt').textContent=no;$('kt').classList.add('al');continue}
   $('dk').close();ric=o;return $('con').onclick()}};
 // conferma prima di eliminare
-const chiedi=(t,p)=>new Promise(ok=>{const d=$('dq');let si=false;$('dqt').textContent=t;$('dqp').textContent=p;$('dqs').onclick=()=>{si=true;d.close()};d.addEventListener('close',()=>ok(si),{once:true});d.showModal()});
+const chiedi=(t,p,si2='Elimina')=>new Promise(ok=>{const d=$('dq');$('dqs').textContent=si2;let si=false;$('dqt').textContent=t;$('dqp').textContent=p;$('dqs').onclick=()=>{si=true;d.close()};d.addEventListener('close',()=>ok(si),{once:true});d.showModal()});
 $('fd').onclick=async()=>{const id=dlg.id,n=F(id).nome;$('df').close();if(!await chiedi('Eliminare '+n+'?','Il fornitore sparisce dalla lista con i suoi articoli. I colli già registrati restano nei loro giorni.'))return;if(await save('fornitori/'+id,{via:true})){location.hash='fornitori';toast(n+' eliminato. I giorni già registrati restano.',()=>save('fornitori/'+id,{via:false}))}};
 $('rl').onclick=async e=>{const b=e.target.closest('button');if(!b||!can()||!mese)return;
  if(b.dataset.s){const i=$('c-'+b.dataset.s);i.focus();if(i.value&&!i.value.endsWith('+'))i.value+='+';i.setSelectionRange(99,99);return}
  flush();const f=cur(),g=day,x=lista(f).find(x=>x.k===(b.dataset.n||b.dataset.del));if(!x)return;
+ if(segue()&&!b.dataset.s)return toast('Gli articoli li cambia chi gestisce la lista.');
  if(b.dataset.n){dlg={k:'r',f,g,x};$('ra').value=x.a;$('dr').showModal();return}
  if(!await chiedi('Eliminare '+x.a+'?',(x.c?'Si '+(x.c===1?'cancella anche 1 collo':'cancellano anche '+num(x.c)+' colli')+' di questo giorno. ':'')+'I colli degli altri giorni restano.'))return;
  const inl=!!F(f).articoli?.[x.k];
@@ -501,7 +575,7 @@ $('cfb').onclick=()=>{$('dc').showModal();draw()};
 $('cl').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=day;if(b.dataset.q!=='t')return save('confronti/'+g,{corr:{[b.dataset.f+'|'+b.dataset.a]:b.dataset.q==='m'?true:null}});
  const x=confronto().find(x=>x.k===b.dataset.f),z=x?.no.find(z=>z.k===b.dataset.a);if(!z)return;let id=x.id;
  if(!id){id=uid();if(!await save('fornitori/'+id,{nome:x.nome,creato:Date.now()}))return}
- if(z.t&&!F(id)?.articoli?.[z.k])await save('fornitori/'+id,{articoli:{[z.k]:z.a}});
+ if(z.t&&!segue()&&!F(id)?.articoli?.[z.k])await save('fornitori/'+id,{articoli:{[z.k]:z.a}});
  const y=righe(id,g).find(y=>y.k===z.k);await put({f:id,g,k:z.k,a:y?.a||z.a,c:z.t,p:z.p,keys:y?.keys||[]})};
 $('sos').onclick=()=>{if(copia){try{telefono.sostituisci(copia)}catch{$('di').close();return toast('Copia non ripristinata: i tuoi dati sono rimasti come prima.')}location.hash='';location.reload()}};
 $('bk').onclick=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});try{await telefono.condividi(new File([JSON.stringify({reste:1,dati:telefono.tutto()})],'Reste copia '+iso(new Date())+'.txt',{type:'text/plain'}))}catch(e){if(e?.code!=='declined')toast('Copia non riuscita. Riprova.')}};
@@ -522,7 +596,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-21';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-22';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
@@ -544,9 +618,9 @@ async function start(s){
  pulisci();
  db=await window.claude?.use?.('db')??null;
  if(!db){note('Accedi a Claude per vedere e salvare i dati.');$('tn').textContent='–';return}
- watch(db.collection('fornitori'),m=>{forn=suF(m);ready=true;if(late){const p=late;late=null;put(p)}if(again){const d=again;again=null;if(d.k==='f'){openF(d.id)}else{$('dr').showModal();dlg=d}[$('fn').value,$('ra').value]=s.v}});
+ watch(db.collection('fornitori'),m=>{forn=suF(m);const primo=!ready;ready=true;if(primo)setTimeout(avviaSincro,500);else sincro();if(late){const p=late;late=null;put(p)}if(again){const d=again;again=null;if(d.k==='f'){openF(d.id)}else{$('dr').showModal();dlg=d}[$('fn').value,$('ra').value]=s.v}});
  watch(db.collection('confronti'),m=>conf=suC(m));
- watch(db.collection('impostazioni'),m=>{voce=m.get('voce')||{};if(!ordM){const o=m.get('fornitori')?.ids;ordine=Array.isArray(o)?o:[]}});
+ watch(db.collection('impostazioni'),m=>{voce=m.get('voce')||{};if(!ordM){const o=m.get('fornitori')?.ids;ordine=Array.isArray(o)?o:[]}sincro();});
  month();
 }
 hot?.ready?hot.ready(start):start(hot?.data);
