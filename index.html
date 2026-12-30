@@ -382,6 +382,10 @@ const testi=[...document.querySelectorAll('#sc>p:first-of-type,#dm>p,#dl2')].fil
 const ruolo=()=>{const q=col?.r;document.body.classList.toggle('segue',q==='u');io=NOMI[q]||'Io';lui=q?NOMI[q==='m'?'u':'m']:'';for(const[n,t]of testi)n.data=noi(t)};ruolo();
 segue=()=>col?.r==='u';
 const api=(via,o={})=>fetch('https://api.github.com/repos/'+col.p+via,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',...(col.t&&{Authorization:'Bearer '+col.t}),...o.headers}});
+// se il file non e' cambiato GitHub risponde 304, senza rimandarlo: si puo' controllare spesso
+const visti={};
+async function leggi(file){const k=col.p+'/'+file,c=visti[k],a=await api('/contents/'+file,{headers:{Accept:'application/vnd.github.raw+json',...(c&&{'If-None-Match':c.e})}});
+ if(a.status===304&&c)return{ok:true,t:c.t};const t=a.ok?await a.text():'',e=a.headers.get('etag');if(a.ok&&e)visti[k]={e,t};return{ok:a.ok,status:a.status,t}}
 const chiave=()=>crypto.subtle.importKey('raw',des(col.k),'AES-GCM',false,['encrypt','decrypt']);
 async function cifra(t){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await chiave(),new TextEncoder().encode(t)));return esa(iv)+esa(c)}
 async function decifra(t){const b=des(t.trim());return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await chiave(),b.slice(12)))}
@@ -389,10 +393,10 @@ const ora=()=>new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-di
 const E=(m,f)=>Object.assign(new Error(m),{chiaro:true,ferma:f});
 const componi=()=>JSON.stringify(active().sort(byO).map(([id,f])=>[f.mid||id,f.nome,arts(id).map(a=>a[1]).sort((a,b)=>a.localeCompare(b,'it'))]));
 const errore=s=>s===401?E('La chiave non è valida o è scaduta: creane una nuova.',true):s===403?E('La chiave non ha il permesso di scrivere: serve Contents, Read and write.',true):s===404?E('Progetto non trovato, oppure la chiave non lo comprende.',true):E('GitHub non risponde ('+s+'). Riprovo dopo.');
-let coda=Promise.resolve();
-const scrivi=(file,testo,msg)=>{const v=coda.catch(()=>{}).then(async()=>{for(let giro=0;;giro++){const g=await api('/contents/'+file);if(!g.ok&&g.status!==404)throw errore(g.status);const sha=g.ok?(await g.json()).sha:undefined;
+let coda=Promise.resolve();const impronte={};
+const scrivi=(file,testo,msg)=>{const v=coda.catch(()=>{}).then(async()=>{const ki=col.p+'/'+file;for(let giro=0;;giro++){let sha=impronte[ki];if(!sha){const g=await api('/contents/'+file);if(!g.ok&&g.status!==404)throw errore(g.status);sha=g.ok?(await g.json()).sha:undefined}
   const p=await api('/contents/'+file,{method:'PUT',body:JSON.stringify({message:msg,content:btoa(await cifra(testo)),...(sha&&{sha})})});
-  if(p.ok)return;if((p.status===409||p.status===422)&&giro<4){await new Promise(r=>setTimeout(r,300+Math.random()*900));continue}throw errore(p.status)}});coda=v;return v};
+  if(p.ok){try{impronte[ki]=(await p.json()).content?.sha}catch{delete impronte[ki]}return}delete impronte[ki];if((p.status===409||p.status===422)&&giro<4){await new Promise(r=>setTimeout(r,300+Math.random()*900));continue}throw errore(p.status)}});coda=v;return v};
 async function pubblica(){
  if(col?.r!=='m'||occupato||!ready)return;const l=componi();if(l===col.u||l==='[]')return;occupato=true;stato='Pubblico la lista…';vedi();
  try{await scrivi('lista.txt',l,'Aggiorna lista');tieni({...col,u:l});stato='Lista pubblicata alle '+ora()+'.'}
@@ -414,10 +418,10 @@ async function mandaCorr(){if(!autoC()||invC)return;const c=confronto();if(!c)re
  if((prec.g===oggi()?prec.u:'[]')===u)return;invC=true;const g=oggi();
  try{await scrivi('correzioni.txt',JSON.stringify({g,k}),'Aggiorna correzioni');scr(LC,{g,u})}catch(e){if(e.ferma)toast(e.message)}
  invC=false}
-corrette=()=>{clearTimeout(tc);tc=setTimeout(mandaCorr,2500)};
+corrette=()=>{clearTimeout(tc);tc=setTimeout(mandaCorr,1500)};
 let leggoC=false;
 async function leggiCorr(){if(!invio()||!ready||!mese||leggoC||pend||curM()!==oggi().slice(0,7))return;leggoC=true;
- try{const a=await api('/contents/correzioni.txt',{headers:{Accept:'application/vnd.github.raw+json'}});if(a.ok){const o=JSON.parse(await decifra(await a.text())),g=oggi(),da=fatte();
+ try{const a=await leggi('correzioni.txt');if(a.ok){const o=JSON.parse(await decifra(a.t)),g=oggi(),da=fatte();
    if(o.g===g&&Array.isArray(o.k)&&!pend){let v=da;const av=leg(LA,{}),l=av.g===g?av.l:[];
     for(const[nome,art,q,vecchio,t]of o.k){if(!(t>da))continue;v=Math.max(v,t);const id=active().find(([,f])=>slug(f.nome)===slug(nome))?.[0],k=slug(SU(art));if(!id)continue;
      const y=righe(id,g).find(y=>y.k===k),ora0=y?.c||0,p=q.map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<1e7),c=p.reduce((s,n)=>s+n,0);
@@ -433,18 +437,18 @@ async function mandaColli(){if(!invio()||!finito(oggi())||inv)return;const c=mie
  try{await scrivi('colli-'+col.r+'.txt',JSON.stringify({g,t:Date.now(),v,f:JSON.parse(c)}),'Aggiorna colli');if(fin.g===g)segnaFin({g,u:du,h:ora()})}
  catch(e){errF=e.chiaro?'Non inviati: tocca per riprovare':'Senza internet: invio appena torna la rete';if(e.ferma)toast(e.message)}
  inv=false;vediFin();if(!errF&&finito(oggi())&&daInviare()!==fin.u)colliCambiati()}
-colliCambiati=()=>{if(invio()&&finito(oggi())&&daInviare()!==fin.u){clearTimeout(tf);tf=setTimeout(mandaColli,3000)}};
+colliCambiati=()=>{if(invio()&&finito(oggi())&&daInviare()!==fin.u){clearTimeout(tf);tf=setTimeout(mandaColli,1500)}};
 $('fin').onclick=async()=>{flush();if(!mese)return;const c=mieiColli();if(c===null||c==='[]')return toast('Non hai ancora scritto colli per oggi.');
  if(!finito(oggi())){segnaFin({g:oggi(),u:'',h:''});draw()}else if(!errF&&fin.u===daInviare()){return toast('I colli sono già arrivati. Se li cambi, si rimandano da soli.')}
  mandaColli()};
 let leggo=false;
 async function leggiColli(){if(col?.r!=='m'||!ready||leggo)return;leggo=true;
- try{const a=await api('/contents/colli-u.txt',{headers:{Accept:'application/vnd.github.raw+json'}});if(a.ok){const o=JSON.parse(await decifra(await a.text())),id=o.g+'|'+o.t;
+ try{const a=await leggi('colli-u.txt');if(a.ok){const o=JSON.parse(await decifra(a.t)),id=o.g+'|'+o.t;
    if(o.g===oggi()&&Array.isArray(o.f)&&localStorage.getItem(LV)!==id){
     const f=o.f.map(([n,x])=>[SU(n).trim().slice(0,80),x.map(([b,q])=>[SU(b).trim().slice(0,80),q.map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<1e7)]).filter(z=>z[0]&&z[1].length)]).filter(z=>z[0]&&z[1].length),prima=conf.get(o.g)?.f?.length;
     if(await save('confronti/'+o.g,{f,t:Date.now(),aut:true,corr:Object.fromEntries(Object.entries(conf.get(o.g)?.corr||{}).filter(([,t])=>t&&+t<=(+o.v||0)).map(([k])=>[k,null]))})){localStorage.setItem(LV,id);await new Promise(r=>setTimeout(r));if(finito(o.g)){const n=confronto()?.reduce((s,x)=>s+x.no.length,0);if(day===o.g&&!$('dc').open)toast((prima?'Il collega ha aggiornato i colli: ':'Il collega ha finito: ')+(n?nd(n)+'.':'vi trovate su tutto.'))}else toast('Il collega ha finito. Quando finisci anche tu, tocca Ho finito.')}}}}
  catch{}leggo=false}
-const programma=()=>{clearTimeout(tp);tp=setTimeout(pubblica,2500)};
+const programma=()=>{clearTimeout(tp);tp=setTimeout(pubblica,1000)};
 sincro=()=>{if(col?.r==='m'&&ready&&componi()!==col.u)programma()};
 // il telefono che segue diventa uguale alla lista: chi non c'e' piu' si nasconde, i colli restano nei loro giorni
 async function applicaLista(l){if(!forn)return 0;let n=0;const presi=new Set(),ids=[];
@@ -457,9 +461,9 @@ async function applicaLista(l){if(!forn)return 0;let n=0;const presi=new Set(),i
  for(const[k,f]of[...forn])if(!presi.has(k)&&!f.via){n++;await save('fornitori/'+k,{via:true})}
  if(ids.join()!==ordine.slice(0,ids.length).join()){await save('impostazioni/fornitori',{ids:[...ids,...[...forn.keys()].filter(k=>!presi.has(k)&&!ids.includes(k))]})}
  return n}
-async function segui(forza){if(col?.r!=='u'||occupato||!ready)return;if(!forza&&Date.now()-ultimo<110000)return;occupato=true;ultimo=Date.now();if(forza){stato='Controllo…';vedi()}
- try{const g=await api('/contents/lista.txt',{headers:{Accept:'application/vnd.github.raw+json'}});if(!g.ok)throw g.status===404?E('La lista non è ancora stata pubblicata.'):g.status===403||g.status===429?E('Troppi controlli ravvicinati: riprovo tra un po\'.'):errore(g.status);
-  let l;try{l=JSON.parse(await decifra(await g.text()))}catch{throw E('Il collegamento non è più valido: inquadra di nuovo il QR di chi gestisce la lista.')}
+async function segui(forza){if(col?.r!=='u'||occupato||!ready)return;if(!forza&&Date.now()-ultimo<(col.t?6000:110000))return;occupato=true;ultimo=Date.now();if(forza){stato='Controllo…';vedi()}
+ try{const g=await leggi('lista.txt');if(!g.ok)throw g.status===404?E('La lista non è ancora stata pubblicata.'):g.status===403||g.status===429?E('Troppi controlli ravvicinati: riprovo tra un po\'.'):errore(g.status);
+  let l;try{l=JSON.parse(await decifra(g.t))}catch{throw E('Il collegamento non è più valido: inquadra di nuovo il QR di chi gestisce la lista.')}
   if(!Array.isArray(l)||!l.length||!l.every(x=>typeof x[0]==='string'&&/^[\w-]+$/.test(x[0])&&typeof x[1]==='string'&&Array.isArray(x[2])))throw E('Lista non leggibile.');
   l=l.map(([a,b,c])=>[a,SU(b).slice(0,80),c.map(x=>SU(x).slice(0,80))]);localStorage.setItem(LL,JSON.stringify(l));const n=await applicaLista(l);stato='Lista aggiornata alle '+ora()+'.';if(n)toast('Lista aggiornata: '+n+(n===1?' novità.':' novità.'))}
  catch(e){stato=e.chiaro?e.message:'Senza internet: uso l\'ultima lista ricevuta.'}
@@ -490,7 +494,7 @@ collega=async t=>{const m=t.match(/^RL[12]\/([\w-]+\/[\w.-]+)\/([0-9A-F]{64})(?:
  if(await chiedi('Seguire la lista del collega?','Fornitori e articoli diventano uguali ai suoi e li cambierà solo lui. Quelli che hai solo tu spariscono dalla lista. I colli già scritti restano.','Segui la lista')){tieni({r:'u',p:m[1],k:m[2],t:tk});draw();giroC();$('gf').hidden=$('gc').hidden=true;$('dg').showModal();await segui(true)}return true};
 const giro=()=>{if(document.hidden||!col)return;if(col.r==='m')sincro();else segui()};
 const giroC=()=>{if(document.hidden||!col?.t)return;if(invio()&&(errF||finito(oggi())&&daInviare()!==fin.u))mandaColli();leggiColli();leggiCorr();mandaCorr();avvisi()};
-avviaSincro=()=>{giro();giroC();setInterval(giro,60000);setInterval(giroC,30000)};
+avviaSincro=()=>{giro();giroC();setInterval(giro,8000);setInterval(giroC,3000)};
 document.addEventListener('visibilitychange',()=>{giro();giroC()});addEventListener('online',()=>{ultimo=0;giro();giroC()});
 }
 // scambio con il QR: solo maiuscole, cifre e pochi segni, cosi' il codice resta piccolo
@@ -650,7 +654,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-25';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-27';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
