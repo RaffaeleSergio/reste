@@ -59,7 +59,7 @@ main{padding-block:16px 96px}
 #ft,#fgiu,#velo{display:none}
 .su{overflow:hidden}.su #home{opacity:.35}.su #velo{display:block;position:fixed;inset:0;z-index:4}
 .su #forn{position:fixed;inset-inline:0;bottom:var(--tas,0px);z-index:5;max-width:760px;margin:auto;max-height:calc(var(--alt,100vh) - 56px);display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -6px 30px #0005}
-.su.tast #forn{max-height:calc(var(--alt,100vh) - 10px)}
+.su.tast #forn{max-height:calc(var(--alt,100vh) - 10px);padding-bottom:var(--bar,0px)}.nuovo{animation:nuovo 2.5s}@keyframes nuovo{0%,60%{background:#ffb02e55}}
 .su #ft{display:flex;align-items:center;gap:12px;padding:12px 16px 8px;flex:none}#ft h2{flex:1;font-size:19px;overflow-wrap:anywhere}#ft h2 small{display:table;margin-top:5px;background:var(--acc);color:#231700;border-radius:6px;padding:3px 8px;font:600 13px/1.2 Barlow,system-ui,sans-serif}#ft .n{font-size:20px}#ft button{background:var(--acc);color:#231700;flex:none}
 .su #corpo{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 14px;flex:0 1 auto}
 .su #fgiu{display:flex;gap:8px;margin-top:12px}.su #rl input{scroll-margin-block:10px 14px}#fgiu button{flex:1 1 auto;white-space:nowrap;background:var(--field);border:1px solid var(--line);color:var(--link);margin:0;width:auto;padding:0 6px}
@@ -175,16 +175,29 @@ function drawC(){const c=confronto(),n=c?c.reduce((s,x)=>s+x.no.length,0):0,k=c?
  const ap=$('cl').querySelector('details')?.open;
  $('cl').innerHTML=tab(c.filter(x=>x.no.length),true)+tcor+(su?`<details ${ap?'open':''}><summary>${su===1?'1 articolo uguale':su+' articoli uguali'}</summary>${tab(c.filter(x=>x.si.length),false)}</details>`:'');return c}
 // riquadri grandi con pochi fornitori, piccoli con tanti: finche' si puo' stanno tutti in una schermata
-function misura(n){const u=$('fl'),c=n<=10?2:n<=30?3:4,R=Math.ceil(n/c),g=c>3?6:7,alto=innerHeight-(u.getBoundingClientRect().top+scrollY)-26,
+function misura(n){const u=$('fl'),c=n<=10?2:n<=30?3:4,R=Math.ceil(n/c),g=c>3?6:7,alto=innerHeight-(u.getBoundingClientRect().top-document.body.getBoundingClientRect().top)-26,
  h=Math.max(48,Math.min(c<3?88:72,Math.floor((alto-g*(R-1))/R))),f=c<3?17:c>3?12:h<58?13:14;
  for(const[k,v]of Object.entries({gc:c,gg:g+'px',gh:h+'px',gp:c>3?'5px 6px':h<58?'5px 8px':'7px 9px',gf:f+'px',gn:(c<3?24:h<58?16:18)+'px'}))u.style.setProperty('--'+k,v);
  const b=[...u.querySelectorAll('b')],t=b.map(x=>x.scrollWidth/x.clientWidth);b.forEach((x,i)=>{if(t[i]>1)x.style.fontSize=Math.max(9,Math.floor(f/t[i]*2)/2)+'px';if(f/t[i]<9)x.style.overflowWrap='anywhere'})}
 // foglio dal basso: i pulsanti si spostano tra l'intestazione (vista a elenco) e il foglio (griglia)
 let tutto=false;
-function foglio(su,f){const h=document.documentElement,b=$('back'),m=$('mod'),bar=document.querySelector('.bar');h.classList.toggle('su',su);
+function foglio(su,f){const h=document.documentElement,b=$('back'),m=$('mod'),bar=document.querySelector('.bar');h.classList.toggle('su',su);blocca(su);
  if(su){if(b.parentElement!==$('ft')){$('ft').append(b);$('fpiu').before(m)}}else if(b.parentElement!==bar){bar.prepend(b);$('tit').after(m)}
- b.textContent=su?'✓ Fatto':'‹ Indietro';const t=tutto||(!!f&&!!mese&&!lista(cur()).length);$('forn').classList.toggle('tutto',t);$('fpiu').textContent=t?'Meno':'Altro';$('fpiu').setAttribute('aria-expanded',t);if(su)tastiera()}
-function tastiera(){const v=window.visualViewport,h=document.documentElement;if(!v||!h.classList.contains('su')||v.scale>1.01)return;const k=Math.max(0,innerHeight-v.height-v.offsetTop);h.style.setProperty('--tas',k+'px');h.style.setProperty('--alt',v.height+'px');h.classList.toggle('tast',innerHeight-v.height>120)}
+ b.textContent=su?'✓ Fatto':'‹ Indietro';const t=tutto||(!!f&&!!mese&&!lista(cur()).length);$('forn').classList.toggle('tutto',t);$('fpiu').textContent=t?'Meno':'Altro';$('fpiu').setAttribute('aria-expanded',t);if(!su){for(const v of['--tas','--alt','--bar'])h.style.removeProperty(v);h.classList.remove('tast')}else if(inForn())tastiera(Date.now()-tocc<900);else setTimeout(()=>{if(!inForn())tastiera()},250)}
+// Tastiera dell'iPhone. Non si usa visualViewport.offsetTop (resta indietro): si conta solo quanto e' alta la tastiera.
+// Sopra i numeri c'e' una barra con frecce e spunta che da iOS 26 galleggia sulla pagina e non viene contata: BARRA le lascia posto.
+const BARRA=62,IOS=/iPhone|iPad/.test(navigator.userAgent);let tk={};try{tk=JSON.parse(localStorage.getItem('restetast'))||{}}catch{}
+const inForn=()=>{const a=document.activeElement;return a&&a.matches('input,textarea')&&$('corpo').contains(a)?a:null};
+function tastiera(prima){const v=window.visualViewport,h=document.documentElement;if(!v||!h.classList.contains('su')||v.scale>1.01)return;
+ const a=inForn(),n=!!a?.dataset.c,H=h.clientHeight;let k=a?Math.max(0,Math.round(H-v.height)):0;
+ if(k>120){if(tk[n?'n':'t']!==k){tk[n?'n':'t']=k;try{localStorage.setItem('restetast',JSON.stringify(tk))}catch{}}}else k=a&&prima?tk[n?'n':'t']||(IOS?n?303:380:0):0;
+ const on=k>120;h.style.setProperty('--tas',k*on+'px');h.style.setProperty('--alt',H-k*on+'px');h.style.setProperty('--bar',(on&&IOS&&!(n&&k>=330)?BARRA:0)+'px');h.classList.toggle('tast',on);
+ if(on){if(scrollY)scrollTo(0,0);vedi(a)}}
+// porta la casella dentro la parte che si vede; per gli articoli nuovi porta su titolo, casella e pulsante
+function vedi(a){const c=$('corpo'),R=c.getBoundingClientRect();if(a.id==='nl'){c.scrollTop+=$('agl').querySelector('h2').getBoundingClientRect().top-R.top-4;return}
+ const q=(a.closest('li')||a).getBoundingClientRect();if(q.bottom>R.bottom-8)c.scrollTop+=q.bottom-R.bottom+8;else if(q.top<R.top+4)c.scrollTop-=R.top+4-q.top}
+// sotto il foglio la pagina resta ferma: altrimenti l'iPhone la fa scorrere quando si apre la tastiera
+let fermo=null;function blocca(su){const b=document.body.style;if(su&&fermo===null){fermo=scrollY;b.position='fixed';b.top=-fermo+'px';b.width='100%'}else if(!su&&fermo!==null){const y=fermo;fermo=null;b.position=b.top=b.width='';scrollTo(0,y)}}
 function draw(){
  if(drag)return;
  const id=cur(),f=id&&F(id),t=iso(new Date()),ld=!forn||!mese,su=griglia&&!!id,pag=!!id&&!su;foglio(su,f);
@@ -241,9 +254,12 @@ function setDay(d){if(!/^\d{4}-\d\d-\d\d$/.test(d))return;flush();day=d;month();
 
 addEventListener('resize',()=>{if(!cur()&&document.activeElement?.tagName!=='INPUT')draw()});$('vista').onclick=()=>{griglia=!griglia;try{localStorage.setItem('restevista',griglia?'g':'e')}catch{}draw();scrollTo(0,0)};$('oggi').onclick=()=>setDay(iso(new Date()));$('data').onchange=e=>setDay(e.target.value);
 $('data').onclick=e=>{try{e.target.showPicker()}catch{}};
-$('back').onclick=$('velo').onclick=()=>{location.hash='fornitori'};
-$('fpiu').onclick=()=>{tutto=!$('forn').classList.contains('tutto');draw();if(tutto)$('fgiu').scrollIntoView({block:'start'})};$('fpdf').onclick=()=>$('pdf').onclick();
-for(const e of['resize','scroll'])window.visualViewport?.addEventListener(e,()=>{const a=document.activeElement;tastiera();if(a?.dataset?.c&&document.documentElement.classList.contains('su')&&e==='resize')a.scrollIntoView({block:'nearest'})});
+let tocc=0;$('back').onclick=()=>{location.hash='fornitori'};$('velo').onclick=()=>{if(Date.now()-tocc>450)location.hash='fornitori'};
+$('fpiu').onclick=()=>{tutto=!$('forn').classList.contains('tutto');draw();const c=$('corpo');if(tutto)c.scrollTop+=$('fgiu').getBoundingClientRect().top-c.getBoundingClientRect().top;else c.scrollTop=0};$('fpdf').onclick=()=>$('pdf').onclick();
+for(const e of['resize','scroll'])window.visualViewport?.addEventListener(e,()=>tastiera(true));
+// appena si tocca una casella il foglio sale gia', prima che arrivi la tastiera; poi si rimisura
+$('corpo').addEventListener('focusin',e=>{if(!griglia||!inForn())return;tocc=Date.now();for(const t of[0,120,350])setTimeout(()=>tastiera(true),t);setTimeout(tastiera,900)});
+$('corpo').addEventListener('focusout',()=>setTimeout(()=>{if(!inForn())tastiera()},250));
 addEventListener('hashchange',()=>{flush();$('nl').value=$('cart').value=$('cerca').value='';tutto=false;draw();$('corpo').scrollTop=0;if(!griglia)scrollTo(0,0);if(document.activeElement===$('cerca'))$('cerca').blur()});
 $('cart').oninput=filtra;
 for(const i of['cerca','cart'])$(i).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
@@ -270,11 +286,11 @@ $('rl').addEventListener('click',e=>{if(e.target===appena){fine(appena);appena=n
 for(const t of['pointerdown','mousedown'])$('rl').addEventListener(t,e=>{if(e.target.closest('.piu'))e.preventDefault()});
 $('rl').addEventListener('focusout',()=>{flush();draw()});
 $('rl').onkeydown=e=>{if(e.key!=='Enter'||!e.target.dataset.c)return;e.preventDefault();const l=[...$('rl').querySelectorAll('li:not([hidden]) input')],n=l[l.indexOf(e.target)+1];n?n.focus():e.target.blur()};
-$('fa').onsubmit=async e=>{e.preventDefault();tutto=true;const f=cur(),t=SU($('nl').value),have=new Set(arts(f).map(x=>x[0])),articoli={};let n=0;
+$('fa').onsubmit=async e=>{e.preventDefault();const f=cur(),t=SU($('nl').value),have=new Set(arts(f).map(x=>x[0])),articoli={};let n=0;
  for(const r of t.split('\n')){const a=r.replace(/^\s*[-•*]\s+/,'').trim().slice(0,80),k=slug(a);if(!a||have.has(k))continue;have.add(k);articoli[k]=a;n++}
  if(!n){if(t.trim())toast('Già nella lista.');return $('nl').focus()}
  if(!can())return;$('nl').value='';
- if(await save('fornitori/'+f,{articoli}))toast(n===1?'Articolo aggiunto.':n+' articoli aggiunti.');else if(cur()===f&&!$('nl').value)$('nl').value=t};
+ if(await save('fornitori/'+f,{articoli})){toast(n===1?'Articolo aggiunto.':n+' articoli aggiunti.');if(griglia&&cur()===f){tutto=false;$('nl').blur();$('cart').value='';draw();setTimeout(()=>{for(const k of Object.keys(articoli).reverse()){const li=$('c-'+k)?.closest('li');if(li){li.classList.add('nuovo');const c=$('corpo');c.scrollTop+=li.getBoundingClientRect().top-c.getBoundingClientRect().top-c.clientHeight/3}}},120)}}else if(cur()===f&&!$('nl').value)$('nl').value=t};
 
 function openF(id){dlg={k:'f',id};const f=id&&F(id);$('dft').textContent=f?'Modifica fornitore':'Nuovo fornitore';$('fn').value=f?f.nome:'';$('fd').hidden=!f;$('df').showModal();if(!f)$('fn').focus()}
 $('nuovo').onclick=()=>{if(can())openF(null)};$('mod').onclick=()=>openF(cur());
@@ -689,7 +705,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-31';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-32';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
