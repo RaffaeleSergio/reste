@@ -26,19 +26,22 @@ header{background:var(--top);color:#fff;padding-block:8px 12px}
 .bar{display:flex;align-items:center;gap:8px;min-height:44px}.bar h1{font-size:22px;flex:1;overflow-wrap:anywhere}
 .bar button{background:#ffffff1f}
 .day{display:flex;gap:8px;margin-top:8px;align-items:center}
-.day button{background:#ffffff1f;font-size:20px;flex:none}.day #oggi{font-size:16px}
+.day button{background:#ffffff1f;flex:none}
 .pick{position:relative;flex:1;text-align:center;background:#ffffff1f;border-radius:8px;min-height:44px;display:grid;place-items:center;font-weight:600}
 .pick input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
 .pick:focus-within{outline:3px solid var(--acc)}
 .pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
 .tot{display:flex;align-items:baseline;gap:10px;margin-top:12px}.tot .n{font-size:34px;line-height:1;color:var(--acc)}
-.tot small{font-size:14px}.az{margin-inline-start:auto;display:flex;gap:8px;align-self:center;flex:none}.az button{background:#ffffff1f}.az #pdf{background:var(--acc);color:#231700}
+.tot small{font-size:14px}.nu{display:flex;align-items:baseline;gap:8px}
+.home .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.home .bar{grid-column:1}.home .tot{display:contents}.home .nu{grid-area:1/2;align-self:center;justify-content:flex-end}.home .day{margin:0;grid-area:2/1}.home .az{grid-area:2/2}.home.ordina .bar{grid-column:1/-1}.home.ordina .nu,.home.ordina .day,.home.ordina .az{display:none}
+.pick.altro{background:var(--acc);color:#231700}#tl.altro{background:var(--acc);color:#231700;border-radius:6px;padding:3px 8px;font-weight:600}
+.fatto #back{order:1;background:var(--acc);color:#231700}.fatto #pdf{background:#ffffff1f;color:#fff}.az{margin-inline-start:auto;display:flex;gap:8px;align-self:center;flex:none}.az button{background:#ffffff1f}.az #pdf{background:var(--acc);color:#231700}
 #note{background:var(--acc);color:#231700;padding:10px 0}
 </style>
 <header><div class="w">
-<div class="bar"><button id="back" hidden aria-label="Torna ai fornitori">‹ Indietro</button><h1 id="tit">Reste</h1><button id="mod" hidden>Modifica</button><button id="ord" hidden aria-pressed="false">Ordina</button></div>
-<div class="day"><button id="prev" aria-label="Giorno precedente">‹</button><label class="pick"><span id="dl"></span><input type="date" id="data" aria-label="Scegli il giorno"></label><button id="next" aria-label="Giorno successivo">›</button><button id="oggi">Oggi</button></div>
-<div class="tot"><span class="n" id="tn">…</span><small id="tl">colli</small><span class="az"><button id="copia">Copia</button><button id="pdf" hidden>PDF</button></span></div>
+<div class="bar"><button id="back" hidden aria-label="Torna ai fornitori">‹ Indietro</button><h1 id="tit">Reste</h1><button id="mod" hidden>Modifica</button></div>
+<div class="day"><label class="pick"><span id="dl"></span><input type="date" id="data" aria-label="Scegli il giorno"></label><button id="oggi">Oggi</button></div>
+<div class="tot"><span class="nu"><span class="n" id="tn">…</span><small id="tl">colli</small></span><span class="az"><button id="copia">Copia</button><button id="pdf" hidden>PDF</button></span></div>
 </div></header>
 <button id="nv" hidden>Nuova versione pronta: tocca per aggiornare</button>
 <div id="note" role="status" hidden><div class="w" id="nt"></div></div>
@@ -48,6 +51,8 @@ main{padding-block:16px 96px}
 .list button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:8px 0;min-height:48px;font-weight:500;border-radius:0}
 .list b{flex:1;font-size:16px;font-weight:600;overflow-wrap:anywhere}.list small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .list .n{font-size:20px}.zero{color:var(--mute)}
+.gri{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:var(--gg,7px)}.gri li{border:0}.gri button{display:grid;grid-template:1fr auto/minmax(0,1fr) auto;gap:2px 4px;align-items:end;height:100%;min-height:var(--gh,64px);padding:var(--gp,7px 9px);background:var(--field);border:1px solid var(--line);border-radius:10px}.gri b{grid-column:1/-1;align-self:start;font-size:var(--gf,14px);line-height:1.1;overflow-wrap:normal}.gri .n{grid-area:2/2;font-size:var(--gn,18px);line-height:1;color:var(--link)}.gri small{grid-area:2/1;font-size:12px;line-height:1}.gri .vuoto{background:none}.gri .vuoto .n{color:var(--mute);font-weight:400}.gri .no{border-color:var(--bad)}.gri .si{border-color:var(--link)}.gri small.no,.gri small.si{border:0}
+#giu{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:12px}#giu button{background:var(--field);border:1px solid var(--line)}
 .list .o{display:flex;align-items:center;gap:4px;min-height:52px}.list .o button{width:44px;flex:none;justify-content:center;font-size:20px;padding:0;min-height:44px;color:var(--link)}.list .o button:disabled{opacity:.25}.list .o .h{touch-action:none;cursor:grab;color:var(--mute);user-select:none;-webkit-user-select:none}.o.drag{background:var(--field)}
 #nuovo{width:100%;margin-top:16px}
 .empty{padding:28px 0 8px;color:var(--mute)}.empty h2{color:var(--ink);font-size:20px;margin-bottom:6px}
@@ -58,7 +63,7 @@ main{padding-block:16px 96px}
 section h2{font-size:18px;margin:28px 0 4px}
 </style>
 <main class="w">
-<div id="home"><div id="avv" role="status" hidden></div><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button id="cfb" hidden></button><button id="fin" hidden></button><button id="det" hidden>Detta i colli</button><button class="go" id="nuovo">Aggiungi fornitore</button>
+<div id="home"><div id="avv" role="status" hidden></div><input id="cerca" type="search" placeholder="Cerca fornitore" aria-label="Cerca fornitore" autocomplete="off" enterkeyhint="search" hidden><div class="empty" id="he" hidden></div><ul class="list" id="fl"></ul><button id="cfb" hidden></button><button id="fin" hidden></button><button id="det" hidden>Detta i colli</button><button class="go" id="nuovo">Aggiungi fornitore</button><div id="giu"><button id="ord" hidden aria-pressed="false">Ordina</button><button id="vista">Vista a elenco</button></div>
 <section id="sc"><h2>Scambia e salva</h2><p>I colli sono su questo telefono. Se siete vicini, uno mostra il QR e l'altro lo inquadra. A distanza, Invia giornata: il collega la incolla in Ricevi. Resta l'ultimo mese, i giorni più vecchi si cancellano da soli.</p><div><button id="mqr">Mostra QR</button><button id="iqr">Inquadra QR</button><button id="inv">Invia giornata</button><button id="ric">Ricevi e confronta</button><button id="bk">Salva copia</button><button id="rip">Ripristina copia</button><button id="sin">Sincronizza lista</button><button id="azz" class="bad">Azzera colli</button></div><p id="ver"><span></span><button id="agg" class="txt">Cerca aggiornamenti</button></p></section></div>
 <div id="forn" hidden><input id="cart" type="search" placeholder="Cerca articolo" aria-label="Cerca articolo" autocomplete="off" enterkeyhint="search" hidden><p id="cn" class="empty" role="status" hidden>Nessun articolo con questo nome.</p>
 <p class="empty" id="re" hidden>La lista è vuota. Scrivi qui sotto gli articoli di questo fornitore: li ritroverai ogni giorno.</p><ul class="list" id="rl"></ul>
@@ -108,6 +113,7 @@ const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()
 const fmt=(s,o)=>{const t=dt(s).toLocaleDateString('it-IT',o);return t[0].toUpperCase()+t.slice(1)};
 const num=n=>Number(n||0).toLocaleString('it-IT'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
+let griglia=true;try{griglia=localStorage.getItem('restevista')!=='e'}catch{}
 let dl=null,conf=new Map(),voce={},segue=()=>false,sincro=()=>{},collega=async()=>false,avviaSincro=()=>{},finito=()=>false,colliCambiati=()=>{},vediFin=()=>{},corrette=()=>{},autoC=()=>false,io='Io',lui='';
 // nomi al posto di io e collega: chi gestisce la lista e chi la segue
 const NOMI={m:'Raffaele',u:'Milena'};
@@ -158,25 +164,32 @@ function drawC(){const c=confronto(),n=c?c.reduce((s,x)=>s+x.no.length,0):0,k=c?
  const tcor=k?`${n?noi(autoC()?'<h3>Correzioni in arrivo al collega</h3>':'<h3>Il collega deve correggere a mano</h3>'):''}<table class="cz"><tbody>${c.flatMap(x=>x.co.map(z=>`<tr><td>${esc(x.nome)}: ${esc(z.a)}, da ${num(z.t)} a <b>${num(z.m)}</b></td><td><button type="button" data-q="x" data-f="${esc(x.k)}" data-a="${esc(z.k)}">Annulla</button></td></tr>`)).join('')}</tbody></table>`:'';
  const ap=$('cl').querySelector('details')?.open;
  $('cl').innerHTML=tab(c.filter(x=>x.no.length),true)+tcor+(su?`<details ${ap?'open':''}><summary>${su===1?'1 articolo uguale':su+' articoli uguali'}</summary>${tab(c.filter(x=>x.si.length),false)}</details>`:'');return c}
+// riquadri grandi con pochi fornitori, piccoli con tanti: finche' si puo' stanno tutti in una schermata
+function misura(n){const u=$('fl'),c=n<=10?2:n<=30?3:4,R=Math.ceil(n/c),g=c>3?6:7,alto=innerHeight-(u.getBoundingClientRect().top+scrollY)-26,
+ h=Math.max(48,Math.min(c<3?88:72,Math.floor((alto-g*(R-1))/R))),f=c<3?17:c>3?12:h<58?13:14;
+ for(const[k,v]of Object.entries({gc:c,gg:g+'px',gh:h+'px',gp:c>3?'5px 6px':h<58?'5px 8px':'7px 9px',gf:f+'px',gn:(c<3?24:h<58?16:18)+'px'}))u.style.setProperty('--'+k,v);
+ const b=[...u.querySelectorAll('b')],t=b.map(x=>x.scrollWidth/x.clientWidth);b.forEach((x,i)=>{if(t[i]>1)x.style.fontSize=Math.max(9,Math.floor(f/t[i]*2)/2)+'px';if(f/t[i]<9)x.style.overflowWrap='anywhere'})}
 function draw(){
  if(drag)return;
  const id=cur(),f=id&&F(id),t=iso(new Date()),ld=!forn||!mese;
- $('dl').textContent=fmt(day,{weekday:'short',day:'numeric',month:'long',...(day.slice(0,4)!==t.slice(0,4)&&{year:'numeric'})});
- $('data').value=day;$('oggi').hidden=day===t;
- vediFin();const cf=drawC();$('home').hidden=document.querySelector('.day').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;{const v=id?$('agl'):$('nuovo');if(v.previousElementSibling!==$('det'))v.before($('det'))}$('det').hidden=!!ordM||ld||(id?!f:!active().length);$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
+ const gl=day===t;$('dl').textContent=fmt(day,{weekday:'short',day:'numeric',month:'short',...(day.slice(0,4)!==t.slice(0,4)&&{year:'numeric'})});
+ $('data').value=day;$('oggi').hidden=gl;$('dl').parentElement.classList.toggle('altro',!gl);$('tl').classList.toggle('altro',!gl&&!!id);{const h=document.querySelector('header').classList;h.toggle('home',!id);h.toggle('fatto',!!id&&griglia)}$('back').textContent=griglia?'✓ Fatto':'‹ Indietro';
+ vediFin();const cf=drawC();$('home').hidden=document.querySelector('.day').hidden=!!id;$('forn').hidden=!id;$('back').hidden=!id;$('mod').hidden=!f;if(id)ordM=null;$('copia').hidden=!!id||!!ordM;$('ord').hidden=!!id||active().length<2;$('ord').textContent=ordM?'Fatto':'Ordina';document.querySelector('header').classList.toggle('ordina',!!ordM);{const v=ordM?document.querySelector('.bar'):$('giu');if($('ord').parentElement!==v)v.append($('ord'));if(!ordM&&v.firstChild!==$('ord'))v.prepend($('ord'))}$('giu').hidden=!!ordM||!active().length;$('vista').textContent=griglia?'Vista a elenco':'Vista a griglia';$('ord').setAttribute('aria-pressed',!!ordM);$('nuovo').hidden=!!ordM;{const v=id?$('agl'):$('nuovo');if(v.previousElementSibling!==$('det'))v.before($('det'))}$('det').hidden=!!ordM||ld||(id?!f:!active().length);$('pdf').hidden=!dl||!!ordM||(!!id&&!f);$('pdf').disabled=ld;
  $('tit').textContent=id?(f?f.nome:forn?'Fornitore non trovato':'…'):'Reste';
  if(!id){
   const l=[...(forn||[])].map(([k,v])=>({k,v,s:sum(k),n:righe(k).length})).filter(x=>!x.v.via||x.n).sort((a,b)=>byO([a.k,a.v],[b.k,b.v]));
   const q=ordM?'':$('cerca').value.trim();$('cerca').hidden=!!ordM||(!l.length&&!q);
-  $('tn').textContent=ld?'…':num(l.reduce((s,x)=>s+x.s,0));$('tl').textContent='colli in totale';
+  $('tn').textContent=ld?'…':num(l.reduce((s,x)=>s+x.s,0));$('tl').textContent='colli';
   const v=l.filter(x=>!q||trova(q,x.v.nome));
-  $('fl').innerHTML=v.map(x=>`<li><button data-f="${esc(x.k)}"><b>${esc(x.v.nome)}<small>${mese?(x.n?x.n+(x.n===1?' articolo':' articoli'):'Nessun articolo'):''}</small>${(y=>y?`<small class="${y.no.length?'no':'si'}">${y.no.length?nd(y.no.length):y.co.length?nc(y.co.length)+noi(' al collega'):'Vi trovate'}</small>`:'')(cf?.find(y=>y.k===slug(x.v.nome)))}</b><span class="n ${x.s?'':'zero'}">${mese?num(x.s):'…'}</span></button></li>`).join('');
+  const gr=griglia&&!ordM;$('fl').classList.toggle('gri',gr);
+  $('fl').innerHTML=gr?v.map(x=>{const y=cf?.find(y=>y.k===slug(x.v.nome)),e=y?(y.no.length?'no':'si'):'';return`<li><button data-f="${esc(x.k)}" class="${x.s?'':'vuoto '}${e}"><b>${esc(x.v.nome)}</b>${e?`<small class="${e}">${y.no.length?y.no.length+' diff.':'uguale'}</small>`:''}<span class="n">${mese?num(x.s):'…'}</span></button></li>`}).join(''):v.map(x=>`<li><button data-f="${esc(x.k)}"><b>${esc(x.v.nome)}<small>${mese?(x.n?x.n+(x.n===1?' articolo':' articoli'):'Nessun articolo'):''}</small>${(y=>y?`<small class="${y.no.length?'no':'si'}">${y.no.length?nd(y.no.length):y.co.length?nc(y.co.length)+noi(' al collega'):'Vi trovate'}</small>`:'')(cf?.find(y=>y.k===slug(x.v.nome)))}</b><span class="n ${x.s?'':'zero'}">${mese?num(x.s):'…'}</span></button></li>`).join('');
+  if(gr)misura(l.length);
   if(ordM){ordM=ordM.filter(k=>F(k)&&!F(k).via);$('fl').innerHTML=ordM.map((k,i)=>{const n=esc(F(k).nome);return`<li class="o" data-o="${esc(k)}"><button class="h" tabindex="-1" aria-hidden="true">≡</button><b>${n}</b><button data-m="-1" aria-label="Sposta su ${n}" ${i?'':'disabled'}>↑</button><button data-m="1" aria-label="Sposta giù ${n}" ${i<ordM.length-1?'':'disabled'}>↓</button></li>`}).join('')}
   $('he').hidden=!forn||!!ordM||v.length>0;
   $('he').innerHTML=q?'Nessun fornitore con questo nome.':'<h2>Inizia dal primo fornitore</h2>Aggiungilo qui sotto, poi aprilo per inserire articoli e colli.';
   $('copia').disabled=ld;
  }else{
-  $('tn').textContent=ld?'…':num(sum(id));$('tl').textContent='colli di '+$('dl').textContent.toLowerCase();
+  $('tn').textContent=ld?'…':num(sum(id));$('tl').textContent='colli di '+fmt(day,{weekday:'short',day:'numeric',month:'long'}).toLowerCase();
   drawL(id);$('fa').hidden=!f;
   const g=Object.keys(mese?.get(id)?.g||{}).filter(d=>righe(id,d).length).sort().reverse();
   $('ms').hidden=!g.length;$('mt').textContent=fmt(day,{month:'long',year:'numeric'})+': '+num(g.reduce((s,d)=>s+sum(id,d),0))+' colli';
@@ -208,9 +221,8 @@ function watch(ref,cb){let got=false;const to=setTimeout(()=>{if(!got)note('Dati
   ()=>{got=true;clearTimeout(to);note('Collegamento ai dati interrotto. Riapri la pagina.')}),to]}
 let subM=null;function month(){if(!db||subM===curM())return;subM=curM();mese=null;if(offM){offM[0]();clearTimeout(offM[1])}offM=watch(db.collection('mesi/'+subM+'/carichi'),m=>{mese=suM(m);colliCambiati()})}
 function setDay(d){if(!/^\d{4}-\d\d-\d\d$/.test(d))return;flush();day=d;month();draw()}
-const move=n=>{const d=dt(day);d.setDate(d.getDate()+n);setDay(iso(d))};
 
-$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('oggi').onclick=()=>setDay(iso(new Date()));$('data').onchange=e=>setDay(e.target.value);
+addEventListener('resize',()=>{if(!cur()&&document.activeElement?.tagName!=='INPUT')draw()});$('vista').onclick=()=>{griglia=!griglia;try{localStorage.setItem('restevista',griglia?'g':'e')}catch{}draw();scrollTo(0,0)};$('oggi').onclick=()=>setDay(iso(new Date()));$('data').onchange=e=>setDay(e.target.value);
 $('data').onclick=e=>{try{e.target.showPicker()}catch{}};
 $('back').onclick=()=>{location.hash='fornitori'};
 addEventListener('hashchange',()=>{flush();$('nl').value=$('cart').value=$('cerca').value='';draw();scrollTo(0,0);});
@@ -224,7 +236,7 @@ $('fl').onpointermove=e=>{if(!drag)return;const y=e.clientY;if(y<70)scrollBy(0,-
  const o=[...$('fl').children].filter(x=>x!==drag).find(x=>{const b=x.getBoundingClientRect();return y<b.top+b.height/2})||null;if(drag.nextSibling!==o)$('fl').insertBefore(drag,o)};
 $('fl').onpointerup=$('fl').onpointercancel=()=>{if(!drag)return;drag=null;const n=[...$('fl').children].map(x=>x.dataset.o);if(n.join()!==ordM.join()){ordM=n;saveO()}else draw()};
 $('fl').onclick=e=>{const m=e.target.closest('[data-m]');if(m){const k=m.closest('li').dataset.o,d=+m.dataset.m,i=ordM.indexOf(k),j=i+d;if(j<0||j>=ordM.length)return;[ordM[i],ordM[j]]=[ordM[j],ordM[i]];saveO();const li=$('fl').children[j];(li.querySelector(`[data-m="${d}"]:not(:disabled)`)||li.querySelector('[data-m]:not(:disabled)')).focus();return}
- const b=e.target.closest('[data-f]');if(b)location.hash='f-'+b.dataset.f};
+ const b=e.target.closest('[data-f]');if(b){location.hash='f-'+b.dataset.f;if(griglia&&mese){const l=lista(b.dataset.f);if(l.length===1&&!l[0].c){draw();$('c-'+l[0].k)?.focus()}}}};
 $('ml').onclick=e=>{const b=e.target.closest('[data-d]');if(b){setDay(b.dataset.d);scrollTo(0,0)}};
 $('rl').oninput=e=>{const i=e.target,k=i.dataset.c;if(!k)return;const v=i.value.replace(/\s/g,'+').replace(/[^\d+]/g,'').replace(/^\++/,'').replace(/\++/g,'+');if(v!==i.value)i.value=v;
  const p=v.split('+').map(Number).filter(n=>n>0),c=p.reduce((s,n)=>s+n,0);$('p-'+k).textContent=p.length>1?'= '+num(c):'';
@@ -658,7 +670,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-28';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-30';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
