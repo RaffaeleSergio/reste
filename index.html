@@ -231,6 +231,10 @@ $('rl').oninput=e=>{const i=e.target,k=i.dataset.c;if(!k)return;const v=i.value.
  if(pend&&pend.k!==k)flush();const f=cur(),x=lista(f).find(x=>x.k===k);if(!x)return;pend={f,g:day,k,a:x.a,c,p,keys:x.keys};clearTimeout(pt);pt=setTimeout(flush,700)};
 // nella casella si vede la somma scritta per esteso, fuori il totale
 $('rl').addEventListener('focusin',e=>{const i=e.target,k=i.dataset.c;if(!k)return;const x=lista(cur()).find(x=>x.k===k);if(!x||!x.c)return;i.value=x.p.join('+');if(x.p.length>1)$('p-'+k).textContent='= '+num(x.c)});
+// al primo tocco il cursore va in fondo al numero; toccando ancora lo si sposta dove si vuole
+{let appena=null;const fine=i=>{const v=i.value;for(const t of[0,60,160])setTimeout(()=>{if(document.activeElement===i&&i.value===v)i.setSelectionRange(v.length,v.length)},t)};
+$('rl').addEventListener('focusin',e=>{const i=e.target;if(!i.dataset.c)return;appena=i;fine(i);setTimeout(()=>{if(appena===i)appena=null},500)});
+$('rl').addEventListener('click',e=>{if(e.target===appena){fine(appena);appena=null}})}
 // il + non toglie il cursore dalla casella, così la tastiera resta aperta
 for(const t of['pointerdown','mousedown'])$('rl').addEventListener(t,e=>{if(e.target.closest('.piu'))e.preventDefault()});
 $('rl').addEventListener('focusout',()=>{flush();draw()});
@@ -654,7 +658,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-27';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-28';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
