@@ -153,7 +153,7 @@ function lista(id){const d=new Map(righe(id).map(x=>[x.k,x])),l=arts(id).map(([k
 let sig='';
 function drawL(id){const l=lista(id),s=JSON.stringify([id,day,!!mese,l.map(x=>[x.k,x.a])]),ul=$('rl');
  if(s!==sig){const a=document.activeElement,keep=a?.dataset?.c&&ul.contains(a)&&sig.startsWith(JSON.stringify([id,day]).slice(0,-1))?[a.dataset.c,a.value]:null;sig=s;
-  ul.innerHTML=l.map(x=>`<li><button class="nm" data-n="${esc(x.k)}" aria-label="Rinomina ${esc(x.a)}">${esc(x.a)}<small id="p-${esc(x.k)}"></small></button><input id="c-${esc(x.k)}" data-c="${esc(x.k)}" inputmode="numeric" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="0" aria-label="Colli ${esc(x.a)}" ${mese?'':'disabled'}><button class="piu men" data-s="${esc(x.k)}" data-op="−" aria-label="Togli colli da ${esc(x.a)}" ${mese?'':'disabled'}>−</button><button class="piu" data-s="${esc(x.k)}" aria-label="Somma altri colli a ${esc(x.a)}" ${mese?'':'disabled'}>+</button><button class="del" data-del="${esc(x.k)}" aria-label="Togli ${esc(x.a)} dalla lista">×</button></li>`).join('');
+  ul.innerHTML=l.map(x=>`<li><button class="nm" data-n="${esc(x.k)}" aria-label="Rinomina ${esc(x.a)}">${esc(x.a)}<small id="p-${esc(x.k)}"></small></button><input id="c-${esc(x.k)}" data-c="${esc(x.k)}" inputmode="numeric" maxlength="400" autocomplete="off" enterkeyhint="next" placeholder="0" aria-label="Colli ${esc(x.a)}" ${mese?'':'disabled'}><button class="piu men" data-s="${esc(x.k)}" data-op="−" aria-label="Togli colli da ${esc(x.a)}" ${mese?'':'disabled'}>−</button><button class="piu" data-s="${esc(x.k)}" aria-label="Somma altri colli a ${esc(x.a)}" ${mese?'':'disabled'}>+</button><button class="del" data-del="${esc(x.k)}" aria-label="Togli ${esc(x.a)} dalla lista">×</button></li>`).join('');
   if(keep){const i=$('c-'+keep[0]);if(i){i.focus();i.value=keep[1]}}}
  for(const x of l){const z=$('p-'+x.k);if(z&&$('c-'+x.k)!==document.activeElement)z.textContent=x.p.length>1?conto(x.p,num,' '):'';const i=$('c-'+x.k),v=x.c?String(x.c):'';if(i&&i===document.activeElement&&!pend&&!i.dataset.no&&!(!x.c&&parti(i.value).length>1&&!parti(i.value).reduce((a,b)=>a+b,0))){const e=x.c?conto(x.p):'';if(i.value.replace(/[+−]$/,'')!==e){i.value=e+(e&&i.value.match(/[+−]$/)?.[0]||'');$('p-'+x.k).textContent=x.p.length>1?'= '+num(x.c):''}}
   if(i&&i!==document.activeElement&&i.value!==v&&pend?.k!==x.k)i.value=v}
@@ -257,7 +257,9 @@ function setDay(d){if(!/^\d{4}-\d\d-\d\d$/.test(d))return;flush();day=d;month();
 
 addEventListener('resize',()=>{if(!cur()&&document.activeElement?.tagName!=='INPUT')draw()});$('vista').onclick=()=>{griglia=!griglia;try{localStorage.setItem('restevista',griglia?'g':'e')}catch{}draw();scrollTo(0,0)};$('oggi').onclick=()=>setDay(iso(new Date()));$('data').onchange=e=>setDay(e.target.value);
 $('data').onclick=e=>{try{e.target.showPicker()}catch{}};
-let tocc=0;$('back').onclick=()=>{location.hash='fornitori'};$('velo').onclick=()=>{if(Date.now()-tocc>450)location.hash='fornitori'};
+let tocc=0;// Fatto: la casella si chiude solo dopo il tocco, se no il riquadro si sposta sotto il dito e il tocco va a vuoto
+for(const t of['pointerdown','mousedown'])$('back').addEventListener(t,e=>e.preventDefault());
+$('back').onclick=()=>{document.activeElement?.blur?.();location.hash='fornitori'};$('velo').onclick=()=>{if(Date.now()-tocc>450)location.hash='fornitori'};
 $('fpiu').onclick=()=>{tutto=!$('forn').classList.contains('tutto');draw();const c=$('corpo');if(tutto)c.scrollTop+=$('fgiu').getBoundingClientRect().top-c.getBoundingClientRect().top;else c.scrollTop=0};$('fpdf').onclick=()=>$('pdf').onclick();
 for(const e of['resize','scroll'])window.visualViewport?.addEventListener(e,()=>tastiera(true));
 // appena si tocca una casella il foglio sale gia', prima che arrivi la tastiera; poi si rimisura
@@ -320,7 +322,7 @@ function pulisci(){try{const d=telefono.tutto();let ult='';
 const NUM=(()=>{const u=['','UNO','DUE','TRE','QUATTRO','CINQUE','SEI','SETTE','OTTO','NOVE','DIECI','UNDICI','DODICI','TREDICI','QUATTORDICI','QUINDICI','SEDICI','DICIASSETTE','DICIOTTO','DICIANNOVE'],d=['','','VENTI','TRENTA','QUARANTA','CINQUANTA','SESSANTA','SETTANTA','OTTANTA','NOVANTA'],m=new Map([['UN',1],['UNA',1]]);
  for(let n=1;n<1000;n++){const c=Math.floor(n/100),r=n%100;let w=c?(c>1?u[c]:'')+'CENTO':'';if(r<20)w+=u[r];else{const t=d[Math.floor(r/10)],x=r%10;w+=(x===1||x===8?t.slice(0,-1):t)+u[x]}m.set(w,n)}m.set('MILLE',1000);return m})();
 const ROM={I:'1',II:'2',III:'3',IV:'4',PRIMA:'1',PRIMO:'1',SECONDA:'2',SECONDO:'2',TERZA:'3',TERZO:'3',QUARTA:'4',QUARTO:'4'};
-const parole=t=>SU(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.](?=\d{3}(?!\d))/g,'$1').replace(/\b(?:[A-Z][ .]+){2,}[A-Z]\b/g,x=>x.replace(/[ .]/g,'')).match(/\d+|[A-Z]+|\+/g)||[];
+const parole=t=>SU(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.](?=\d{3}(?!\d))/g,'$1').replace(/(^|[\d\s,;:])[-–—−]\s*(?=\d)/g,'$1 MENO ').replace(/\b(?:[A-Z][ .]+){2,}[A-Z]\b/g,x=>x.replace(/[ .]/g,'')).match(/\d+|[A-Z]+|\+/g)||[];
 const cm=new Map();const canon=a=>{const k=a.join(' ');let v=cm.get(k);if(v===undefined){if(cm.size>20000)cm.clear();cm.set(k,v=canon0(a))}return v};
 const canon0=a=>a.map(w=>ROM[w]||(NUM.has(w)&&w!=='UN'&&w!=='UNA'?String(NUM.get(w)):w)).join('');
 // come suona una parola in italiano: CH=K, J=G dolce, Y=I, doppie e H ignorate...
@@ -335,6 +337,9 @@ function quanto0(a,b){if(a===b)return 1;if(!a||!b||a.replace(/\D/g,'')!==b.repla
  if(Math.min(a.length,b.length)<4)return x===y?.95:0;return Math.min(.98,Math.max(lev(a,b,(x,y)=>+(x!==y)),lev(x,y,costo)))}
 const simile=(a,b)=>{const s=quanto(a,b);return s>=(Math.max(a.length,b.length)<6?.74:.78)?s:0};
 const RIEMP=new Set("E ED I IL LO LA GLI LE L DI DA DEL DELLE DEI DELLA DEGLI COLLI COLLO FORNITORE FORNITORI ARTICOLO ARTICOLI POI ALLORA NUMERO ABBIAMO CI CE NE SONO SI ANCORA QUINDI EHM EH AH MH OK OKAY CON ALTRI ALTRE ALTRO INVECE NEL NELLO NELLA NELLE NEI NEGLI NELL PER AL ALLA ALLE AI AGLI DAI DALLE DAL QUI HO HA C TROVO TROVATO METTI SEGNA SCRIVI AGGIUNGI ANCHE DOPO PASSIAMO ANDIAMO VAI ORA ADESSO SOLO SOLTANTO CIOE DUNQUE BENE PEZZI CHE A IN ALTRETTANTI RIMASTI RIMASTE RESTANO TOTALE".split(' '));
+// togliere: ~8 = «meno 8» (vale per il numero prima), ~~8 = «togli 8», %8 = non si capisce se aggiungere o togliere
+const TOGLI=new Set("TOGLI TOGLIERE TOGLIAMO TOGLIENDO TOGLINE TOLGO TOLTI TOLTE TOLTO LEVA LEVO LEVARE LEVIAMO LEVATI LEVATE SOTTRAI".split(' '));
+const segni=(p,s=' + ')=>p.map((n,i)=>(n<0?i?' − ':'− ':i?s:'')+Math.abs(n)).join('');
 const CORR=new Set(['NO','ANZI','SCUSA','SCUSAMI','CORREGGO','SBAGLIATO','ASPETTA']);
 // una parte del nome basta, se indica un solo articolo: "pomodori" = POMODORI VERDI
 const pm=new Map();const parte=(p,a)=>{let x=pm.get(a);if(!x)pm.set(a,x=parole(a).map(w=>canon([w])));return p.some(w=>w.length>3)&&p.every(w=>x.some(y=>/\d/.test(y+w)?y===w:quanto(w,y)>=.8))};
@@ -343,21 +348,32 @@ const pm=new Map();const parte=(p,a)=>{let x=pm.get(a);if(!x)pm.set(a,x=parole(a
 function capisci(testo,forn,cor,imp={},nega=new Set()){
  const w=parole(testo),F=forn.map(f=>({...f,c:canon(parole(f.nome)),k:slug(f.nome),a:f.art.map(n=>({n,c:canon(parole(n)),k:slug(n)})).filter(a=>a.c)})),ok=[],no=[];
  const sA=(c,a)=>c===a.c?1:nega.has(c)?0:imp.art?.[c]===a.k?.99:simile(c,a.c),sF=(c,x)=>c===x.c?1:nega.has(c)?0:imp.forn?.[c]===x.k?.99:simile(c,x.c),ES=.985;
- const num=i=>{if(/^\d+$/.test(w[i]||''))return[+w[i],1];for(let k=3;k;k--){const s=w.slice(i,i+k);if(s.length===k&&s.every(x=>/^[A-Z]+$/.test(x))&&NUM.has(s.join('')))return[NUM.get(s.join('')),k]}return null};
+ const num=i=>{const z=/^(~*)%?(\d+)$/.exec(w[i]||'');if(z)return[z[1]?-z[2]:+z[2],1];for(let k=3;k;k--){const s=w.slice(i,i+k);if(s.length===k&&s.every(x=>/^[A-Z]+$/.test(x))&&NUM.has(s.join('')))return[NUM.get(s.join('')),k]}return null};
  const salta=i=>{while(RIEMP.has(w[i]))i++;return i};
  // "30 golden e 2 stark": il numero sta prima dell'articolo se la catena finisce con un articolo
  const artA=j=>{for(let k=5;k;k--){if(j+k>w.length||w.slice(j,j+k).some(x=>CORR.has(x)||x==='+'))continue;const c=canon(w.slice(j,j+k));if(F.some(x=>x.a.some(a=>sA(c,a)))&&(num(salta(j+k))||!F.some(x=>x.c===c)))return j+k}return 0};
- const prima=j=>{for(;;){let n=num(j);if(!n)return false;j+=n[1];for(let m;(w[salta(j)]==='+'||w[salta(j)]==='PIU')&&(m=num(salta(salta(j)+1)));)j=salta(salta(j)+1)+m[1];const e=artA(salta(j));if(!e)return false;const z=salta(e);if(!num(z))return true;j=z}};
- const quanti=i=>{i=salta(i);let n=num(i);if(!n)return null;const p=[n[0]];i+=n[1];let dubbio=false;
-  for(;;){const j=salta(i);if((w[j]==='+'||w[j]==='PIU')&&(n=num(salta(j+1)))){p.push(n[0]);i=salta(j+1)+n[1]}else if(num(j)&&!prima(j)&&/^\d+$/.test(w[j])){p.push(+w[j]);i=j+1;dubbio=true}else break}return{p,i,dubbio}};
+ const prima=j=>{for(;;){let n=num(j);if(!n)return false;j+=n[1];for(let m;;){const x=salta(j);if(/^~\d/.test(w[x]))j=x+1;else if((w[x]==='+'||w[x]==='PIU')&&(m=num(salta(x+1))))j=salta(x+1)+m[1];else break}const e=artA(salta(j));if(!e)return false;const z=salta(e);if(!num(z))return true;j=z}};
+ const quanti=i=>{i=salta(i);let n=num(i);if(!n)return null;const p=[n[0]];let dubbio=w[i][0]==='%';i+=n[1];
+  for(;;){const j=salta(i);if(/^~/.test(w[j])&&(w[j][1]!=='~'||!prima(j))){p.push(num(j)[0]);i=j+1}else if((w[j]==='+'||w[j]==='PIU')&&(n=num(salta(j+1)))){p.push(n[0]);i=salta(j+1)+n[1]}else if(num(j)&&!prima(j)&&/^\d+$/.test(w[j])){p.push(+w[j]);i=j+1;dubbio=true}else break}return{p,i,dubbio}};
+ for(let i=w.length-1;i>=0;i--){const v=TOGLI.has(w[i]);if(!v&&w[i]!=='MENO')continue;let j=salta(i+1),n=num(j);
+  if(n){if(n[0]>0)w.splice(i,j+n[1]-i,(v?'~~':'~')+n[0]);if(!v||!prima(i))continue;j=i+1}
+  else if(!v)continue;
+  else{let x=j;for(let k=3;k;k--)if(F.some(y=>y.c===canon(w.slice(x,x+k)))&&(artA(salta(x+k))||prima(salta(x+k)))){x=salta(x+k);break}
+   const q=num(x)&&prima(x),e=q?0:artA(x),z=q?x:e&&salta(e);n=(q||e)&&num(z);
+   if(n&&n[0]>0){w.splice(z,n[1],'~~'+n[0]);w.splice(i,1);j=z}
+   else{for(x=j;x<w.length&&!num(x);)x++;n=num(x);if(n&&n[0]>0)w.splice(x,n[1],'%'+n[0]);continue}}
+  // «togli 8 cetrioli e 5 ramate»: si toglie anche il secondo; senza la «e» si chiede
+  for(;;){let x=j;while(x<w.length&&!num(x))x++;n=num(x);if(!n||n[0]<0||w[x][0]==='%')break;const t=w.slice(j,x);
+   if(t.some(y=>y==='+'||CORR.has(y)||/^(PIU|POI|AGGIUNGI|METTI|SEGNA|SCRIVI|SONO|MENO|DOPO|PASSIAMO)$/.test(y))||t.some((_,a)=>[1,2,3].some(k=>a+k<=t.length&&F.some(y=>y.c===canon(t.slice(a,a+k))))))break;
+   const e=t.includes('E')||t.includes('ED')||prima(x);w.splice(x,n[1],(e?'~~':'%')+n[0]);if(!e)break;j=x+1}}
  let f=F.find(x=>x.id===cor)||null,i=0,ign=[],ult=null,corr=null;
  // chi comincia dal numero ("30 golden, 2 stark") continua cosi' fino al prossimo fornitore
  const verso=i=>num(salta(i))?'N':'A';let modo=verso(0);
  const nome=()=>f?f.nome+' ':'';
  // articoli piu' simili a quello che ho sentito, prima quelli del fornitore aperto
  const forse=d=>{const c=canon(d),pc=d.map(x=>canon([x]));return F.flatMap(x=>x.a.map(a=>({id:x.id,f:x.nome,a:a.n,s:Math.max(quanto(c,a.c),parte(pc,a.n)?.8:0,c.length>3&&(a.c.startsWith(c.replace(/\d+$/,''))&&c.replace(/\d+$/,'').length>3)?.75:0)+(x===f?.15:0)}))).filter(y=>y.s>=.62).sort((a,b)=>b.s-a.s).slice(0,3)};
- const chiudi=q=>{if(!ign.length&&!q)return;const d=ign;ign=[];if(!d.length)return no.push({t:nome()+q.p.join(' + '),m:"manca l'articolo"});
-  const t=nome()+d.join(' ')+(q?' '+q.p.join(q.dubbio?' ':' + '):'');
+ const chiudi=q=>{if(!ign.length&&!q)return;const d=ign;ign=[];if(!d.length)return no.push({t:nome()+segni(q.p),m:"manca l'articolo"});
+  const t=nome()+d.join(' ')+(q?' '+segni(q.p,q.dubbio?' ':' + '):'');
   if(q)no.push({t,m:q.dubbio?'numero non chiaro':'non capito',...(!q.dubbio&&q.p.every(n=>n)&&{p:q.p,d:canon(d),amb:F.some(x=>x.a.filter(a=>parte(d.map(z=>canon([z])),a.n)).length>1),cand:forse(d)})});
   else{const c=canon(d);no.push({t,m:'non capito',d:c,cf:F.map(x=>({k:x.k,f:x.nome,s:quanto(c,x.c)})).filter(x=>x.s>=.4).sort((a,b)=>b.s-a.s).slice(0,3)});if(!cor)f=null}};
  while(i<w.length){
@@ -380,9 +396,10 @@ function capisci(testo,forn,cor,imp={},nega=new Set()){
   const n0=num(i);
   // "30 golden doppo": se il nome continua e somiglia a uno piu' lungo, vale quello
   const allunga=(b,j)=>{for(let k=b.k+1;b.in&&k<=b.k+2&&j+k<=w.length&&!CORR.has(w[j+k-1]);k++){const c=canon(w.slice(j,j+k)),a=b.in.a.find(a=>a.c!==b.a.c&&a.c.startsWith(b.a.c)&&sA(c,a));if(a){b.a=a;b.k=k;b.s=sA(c,a);b.v=[4]}}return b};
+  if(ult&&!ign.length&&/^~/.test(w[i])&&!prima(i)){ult.p.push(num(i)[0]);ult.n++;i++;continue}
   if(CORR.has(w[i])){let j=i;while(CORR.has(w[j])||RIEMP.has(w[j]))j++;const q=num(j)&&!prima(j)&&quanti(j);if(q&&ult&&!ign.length){ult.p.splice(-ult.n,ult.n,...q.p);ult.n=q.p.length;i=q.i}else{corr=ult;i=j}continue}
-  if(modo==='N'&&num(i)){if(ign.length)chiudi();const p=[];let j=i,m=num(j),dubbio=false;p.push(m[0]);j+=m[1];
-   for(;;){const x=salta(j);if((w[x]==='+'||w[x]==='PIU')&&(m=num(salta(x+1)))){p.push(m[0]);j=salta(x+1)+m[1]}else if(m=num(x)){p.push(m[0]);j=x+m[1];dubbio=true}else break}
+  if(modo==='N'&&num(i)){if(ign.length)chiudi();const p=[];let j=i,m=num(j),dubbio=w[i][0]==='%';p.push(m[0]);j+=m[1];
+   for(;;){const x=salta(j);if(/^~\d/.test(w[x])){p.push(num(x)[0]);j=x+1}else if((w[x]==='+'||w[x]==='PIU')&&(m=num(salta(x+1)))){p.push(m[0]);j=salta(x+1)+m[1]}else if(m=num(x)){p.push(m[0]);j=x+m[1];dubbio=true}else break}
    const q={p,i:j,dubbio},x=salta(j);let b=x<w.length&&!CORR.has(w[x])?cerca(x,q):null;const sf=k=>F.some(y=>y.c===canon(w.slice(x,x+k)));
    if(b&&b.a){best=allunga(b,x);best.fine=x+best.k;ini=x}
    else{let e=x;while(e<w.length&&!num(e)&&!CORR.has(w[e])&&w[e]!=='+'&&![1,2,3].some(k=>F.some(y=>sF(canon(w.slice(e,e+k)),y))))e++;ign=w.slice(x,e).filter(y=>!RIEMP.has(y));i=Math.max(e,j);ult=null;chiudi(q);continue}}
@@ -392,8 +409,8 @@ function capisci(testo,forn,cor,imp={},nega=new Set()){
    const detto=w.slice(ini,ini+best.k).join(' '),d=canon(w.slice(ini,ini+best.k));
    if(best.f){f=best.f;i+=best.k;modo=verso(i);corr=null;continue}
    if(!best.q){no.push({t:nome()+best.a.n,m:'manca il numero'});i+=best.k;continue}
-   const t=best.a.n+' '+best.q.p.join(' + ');i=best.fine||best.q.i;ult=null;
-   if(best.q.dubbio)no.push({t:(best.in?best.in.nome+' ':'')+best.a.n+' '+best.q.p.join(' '),m:'numero non chiaro'});
+   const t=best.a.n+' '+segni(best.q.p);i=best.fine||best.q.i;ult=null;
+   if(best.q.dubbio)no.push({t:(best.in?best.in.nome+' ':'')+best.a.n+' '+segni(best.q.p,' '),m:'numero non chiaro'});
    else if(best.q.p.some(n=>!n))no.push({t:(best.in?best.in.nome+' ':'')+t,m:'numero zero'});
    else if(best.piu)no.push({t,m:'in quale fornitore?',p:best.q.p,cand:best.piu,scelta:true});
    else{let g=ok.find(x=>x.id===best.in.id&&x.a===best.a.n);if(g)g.p.push(...best.q.p);else ok.push(g={id:best.in.id,f:best.in.nome,a:best.a.n,p:[...best.q.p],det:[]});if(corr&&corr.p===g.p&&g.p.length>best.q.p.length)g.p.splice(-best.q.p.length-corr.n,corr.n);corr=null;ult={p:g.p,n:best.q.p.length};if(best.s<1)g.det.push({t:detto,d,s:best.s})}
@@ -402,12 +419,13 @@ function capisci(testo,forn,cor,imp={},nega=new Set()){
  chiudi();return{ok,no}}
 let vd=null,vt;
 const legge=()=>{if(!vd)return null;const r=capisci($('dv').value,active().sort(byO).map(([id,f])=>({id,nome:f.nome,art:lista(id).map(x=>x.a)})),vd.f,voce,vd.nega);
- r.no=r.no.filter(x=>{if(vd.via.has(x.t))return false;const c=x.p&&vd.fix.get(x.t);if(!c)return true;let g=r.ok.find(y=>y.id===c.id&&y.a===c.a);if(g)g.p.push(...x.p);else r.ok.push(g={id:c.id,f:F(c.id).nome,a:c.a,p:[...x.p],det:[]});g.det.push({t:x.t,k:x.t,d:x.d,s:0});return false});return r};
+ r.no=r.no.filter(x=>{if(vd.via.has(x.t))return false;const c=x.p&&vd.fix.get(x.t);if(!c)return true;let g=r.ok.find(y=>y.id===c.id&&y.a===c.a);if(g)g.p.push(...x.p);else r.ok.push(g={id:c.id,f:F(c.id).nome,a:c.a,p:[...x.p],det:[]});g.det.push({t:x.t,k:x.t,d:x.d,s:0});return false});
+ r.ok=r.ok.filter(x=>{const h=righe(x.id,vd.g).find(y=>y.a===x.a)?.c||0;if(h+x.p.reduce((a,b)=>a+b,0)>=0)return true;const t=x.f+' '+x.a+' '+segni(x.p);if(!vd.via.has(t))r.no.push({t,m:h?'ne hai solo '+num(h):'non ci sono colli da togliere'});return false});return r};
 function mostra(){const r=legge();if(!r)return;const m=new Map();for(const x of r.ok)m.has(x.id)?m.get(x.id).push(x):m.set(x.id,[x]);
  $('de').hidden=!!$('dv').value.trim();
  const tutti='<option value="">Scegli tu…</option>'+active().sort(byO).map(([id,f])=>`<optgroup label="${esc(f.nome)}">${lista(id).map(x=>`<option value="${esc(id+'|'+x.a)}">${esc(x.a)}</option>`).join('')}</optgroup>`).join('');
  $('dl3').innerHTML=r.no.map(x=>`<div class="dom" data-t="${esc(x.t)}" data-d="${esc(x.d||'')}" data-l="${x.scelta||x.amb?'':1}"><p><b>${esc(x.t)}</b>: ${esc(x.scelta?'in quale fornitore?':x.cand?.length?'quale intendi?':x.p?'non lo trovo.':x.cf?.length?'è un fornitore?':x.m+'.')}</p><div>${(x.cand||[]).map(c=>`<button type="button" data-id="${esc(c.id)}" data-a="${esc(c.a)}">${esc(x.scelta?c.f:c.a)}${!x.scelta&&c.f&&!x.t.startsWith(c.f+' ')?`<small>${esc(c.f)}</small>`:''}</button>`).join('')}${(x.cf||[]).map(c=>`<button type="button" data-k="${esc(c.k)}">${esc(c.f)}</button>`).join('')}${x.p&&!x.scelta?`<select aria-label="Scegli l'articolo per ${esc(x.t)}">${tutti}</select>`:''}<button type="button" class="txt" data-via>Ignora</button></div></div>`).join('')
- +[...m].map(([id,l])=>`<h3>${esc(l[0].f)}</h3>`+l.map(x=>{const y=righe(id,vd.g).find(y=>y.a===x.a),t=x.p.reduce((a,b)=>a+b,0),q=x.det.filter(d=>d.s<.9||d.s===.99);return`<div class="vr"><span>${esc(x.a)}${y||x.p.length>1?`<small>${[...(y?[num(y.c)]:[]),...x.p.map(num)].join(' + ')}</small>`:''}${q.map(d=>`<small>Hai detto «${esc(d.t.toLowerCase())}» <button type="button" data-no="${esc(d.d||'')}" data-k2="${esc(d.k||'')}">Cambia</button></small>`).join('')}</span><b class="n">${num(t+(y?.c||0))}</b></div>`}).join('')).join('');
+ +[...m].map(([id,l])=>`<h3>${esc(l[0].f)}</h3>`+l.map(x=>{const y=righe(id,vd.g).find(y=>y.a===x.a),t=x.p.reduce((a,b)=>a+b,0),q=x.det.filter(d=>d.s<.9||d.s===.99);return`<div class="vr"><span>${esc(x.a)}${y||x.p.length>1?`<small>${segni([...(y?[y.c]:[]),...x.p])}</small>`:''}${q.map(d=>`<small>Hai detto «${esc(d.t.toLowerCase())}» <button type="button" data-no="${esc(d.d||'')}" data-k2="${esc(d.k||'')}">Cambia</button></small>`).join('')}</span><b class="n">${num(t+(y?.c||0))}</b></div>`}).join('')).join('');
  const n=r.ok.length;$('ds').disabled=!n;$('ds').textContent=n?'Salva '+n+(n===1?' articolo':' articoli'):'Salva'}
 // quello che scegli si ricorda per le prossime volte
 async function scegli(e,id,a){const{t,d,l}=e.dataset;vd.fix.set(t,{id,a});vd.nega.delete(d);if(l&&d)await save('impostazioni/voce',{art:{[d]:slug(a)}});mostra()}
@@ -419,7 +437,7 @@ $('dl3').onclick=async e=>{const b=e.target.closest('button');if(!b||!vd)return;
  await new Promise(r=>setTimeout(r));mostra()};
 $('dl3').onchange=e=>{const[id,...a]=e.target.value.split('|');if(id&&vd)scegli(e.target.closest('.dom'),id,a.join('|'))};
 $('det').onclick=()=>{if(!can()||!mese)return;flush();const f=cur();vd={g:day,f,fix:new Map(),via:new Set(),nega:new Set()};$('ddt').textContent=(f?F(f).nome+', ':'Detta i colli di ')+fmt(day,{weekday:'short',day:'numeric',month:'long'}).toLowerCase();
- $('de').textContent=f?'Parla come vuoi: «ci sono 30 golden, 2 stark e 10 più 5 royal».':'Parla come vuoi: «nelle casse ci sono 30 golden e 2 stark, poi per le pere 5 spadoni».';$('dv').value='';mostra();$('dd').showModal();$('dv').focus()};
+ $('de').textContent=f?'Parla come vuoi: «ci sono 30 golden, 2 stark e 10 più 5 royal». Per togliere: «golden meno 8».':'Parla come vuoi: «nelle casse ci sono 30 golden e 2 stark, poi per le pere 5 spadoni». Per togliere: «casse golden meno 8».';$('dv').value='';mostra();$('dd').showModal();$('dv').focus()};
 $('dv').oninput=()=>{clearTimeout(vt);vt=setTimeout(mostra,250)};
 $('dd').addEventListener('close',()=>{clearTimeout(vt);vd=null});
 $('ds').onclick=async()=>{const r=legge(),g=vd?.g;if(!r?.ok.length)return;$('ds').disabled=true;const prima=[];
@@ -713,7 +731,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-33';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-34';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
