@@ -68,7 +68,7 @@ main{padding-block:16px 96px}
 .empty{padding:28px 0 8px;color:var(--mute)}.empty h2{color:var(--ink);font-size:20px;margin-bottom:6px}
 #fn,#ra,#nl{text-transform:uppercase}#rl li{display:flex;align-items:center;gap:8px;min-height:52px}#rl .nm{display:block;flex:1;width:auto;min-height:44px;padding:4px 0;overflow-wrap:anywhere}
 #rl .nm small:empty{display:none}#rl .piu{width:44px;flex:none;padding:0;justify-content:center;font-size:22px;color:var(--link);background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:44px}
-#rl input{width:64px;padding:0 4px;flex:none;text-align:center;font-weight:600}#rl input:focus{width:136px}#rl .del{width:36px;flex:none;padding:0;justify-content:center;color:var(--mute);font-size:20px;min-height:44px}
+#rl input{width:64px;padding:0 4px;flex:none;text-align:center;font-weight:600}#rl input:focus{width:88px}#rl .men{display:none}#rl input:focus~.men,#rl .scr .men{display:flex}#rl small.no{color:var(--bad);font-weight:600}#rl .del{width:36px;flex:none;padding:0;justify-content:center;color:var(--mute);font-size:20px;min-height:44px}
 #fa label{font-size:14px;font-weight:600}#fa textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px;resize:vertical;margin:4px 0 8px}#fa .go{width:100%}
 section h2{font-size:18px;margin:28px 0 4px}
 </style>
@@ -146,13 +146,16 @@ function righe(id,g=day){const m=new Map();
  return[...m.values()].filter(x=>x.c>0)}
 const sum=(id,g)=>righe(id,g).reduce((s,x)=>s+x.c,0);
 const arts=id=>{return Object.entries(F(id)?.articoli||{}).filter(([,n])=>n)};
+// somme con + e −: p tiene i numeri con il segno (40 − 8 = [40,-8]); fuori dal telefono va solo il risultato
+const parti=v=>(v.match(/[+−]?\d+/g)||[]).map(t=>+t.replace('−','-').replace('+','')).filter(n=>n);
+const conto=(p,f=String,s='')=>p.map((n,i)=>(i||n<0?s+(n<0?'−':'+')+s:'')+f(Math.abs(n))).join(''),netti=y=>y.p.some(n=>n<0)?y.c>0?[y.c]:[]:y.p.filter(n=>n>0);
 function lista(id){const d=new Map(righe(id).map(x=>[x.k,x])),l=arts(id).map(([k,a])=>{const x=d.get(k);d.delete(k);return{k,a,c:x?.c||0,p:x?.p||[],keys:x?.keys||[]}});return[...l,...d.values()].sort((x,y)=>String(x.a).localeCompare(y.a,'it',{numeric:true,sensitivity:'base'}))}
 let sig='';
 function drawL(id){const l=lista(id),s=JSON.stringify([id,day,!!mese,l.map(x=>[x.k,x.a])]),ul=$('rl');
  if(s!==sig){const a=document.activeElement,keep=a?.dataset?.c&&ul.contains(a)&&sig.startsWith(JSON.stringify([id,day]).slice(0,-1))?[a.dataset.c,a.value]:null;sig=s;
-  ul.innerHTML=l.map(x=>`<li><button class="nm" data-n="${esc(x.k)}" aria-label="Rinomina ${esc(x.a)}">${esc(x.a)}<small id="p-${esc(x.k)}"></small></button><input id="c-${esc(x.k)}" data-c="${esc(x.k)}" inputmode="numeric" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="0" aria-label="Colli ${esc(x.a)}" ${mese?'':'disabled'}><button class="piu" data-s="${esc(x.k)}" aria-label="Somma altri colli a ${esc(x.a)}" ${mese?'':'disabled'}>+</button><button class="del" data-del="${esc(x.k)}" aria-label="Togli ${esc(x.a)} dalla lista">×</button></li>`).join('');
+  ul.innerHTML=l.map(x=>`<li><button class="nm" data-n="${esc(x.k)}" aria-label="Rinomina ${esc(x.a)}">${esc(x.a)}<small id="p-${esc(x.k)}"></small></button><input id="c-${esc(x.k)}" data-c="${esc(x.k)}" inputmode="numeric" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="0" aria-label="Colli ${esc(x.a)}" ${mese?'':'disabled'}><button class="piu men" data-s="${esc(x.k)}" data-op="−" aria-label="Togli colli da ${esc(x.a)}" ${mese?'':'disabled'}>−</button><button class="piu" data-s="${esc(x.k)}" aria-label="Somma altri colli a ${esc(x.a)}" ${mese?'':'disabled'}>+</button><button class="del" data-del="${esc(x.k)}" aria-label="Togli ${esc(x.a)} dalla lista">×</button></li>`).join('');
   if(keep){const i=$('c-'+keep[0]);if(i){i.focus();i.value=keep[1]}}}
- for(const x of l){const z=$('p-'+x.k);if(z&&$('c-'+x.k)!==document.activeElement)z.textContent=x.p.length>1?x.p.map(num).join(' + '):'';const i=$('c-'+x.k),v=x.c?String(x.c):'';if(i&&i===document.activeElement&&!pend){const e=x.c?x.p.join('+'):'';if(i.value.replace(/\+$/,'')!==e){i.value=e+(e&&i.value.endsWith('+')?'+':'');$('p-'+x.k).textContent=x.p.length>1?'= '+num(x.c):''}}
+ for(const x of l){const z=$('p-'+x.k);if(z&&$('c-'+x.k)!==document.activeElement)z.textContent=x.p.length>1?conto(x.p,num,' '):'';const i=$('c-'+x.k),v=x.c?String(x.c):'';if(i&&i===document.activeElement&&!pend&&!i.dataset.no&&!(!x.c&&parti(i.value).length>1&&!parti(i.value).reduce((a,b)=>a+b,0))){const e=x.c?conto(x.p):'';if(i.value.replace(/[+−]$/,'')!==e){i.value=e+(e&&i.value.match(/[+−]$/)?.[0]||'');$('p-'+x.k).textContent=x.p.length>1?'= '+num(x.c):''}}
   if(i&&i!==document.activeElement&&i.value!==v&&pend?.k!==x.k)i.value=v}
  filtra();$('re').hidden=!forn||!mese||l.length>0}
 // confronto tra i miei colli e quelli ricevuti, per il giorno aperto
@@ -273,18 +276,23 @@ $('fl').onpointerup=$('fl').onpointercancel=()=>{if(!drag)return;drag=null;const
 $('fl').onclick=e=>{const m=e.target.closest('[data-m]');if(m){const k=m.closest('li').dataset.o,d=+m.dataset.m,i=ordM.indexOf(k),j=i+d;if(j<0||j>=ordM.length)return;[ordM[i],ordM[j]]=[ordM[j],ordM[i]];saveO();const li=$('fl').children[j];(li.querySelector(`[data-m="${d}"]:not(:disabled)`)||li.querySelector('[data-m]:not(:disabled)')).focus();return}
  const b=e.target.closest('[data-f]');if(b){location.hash='f-'+b.dataset.f;if(griglia&&mese){const l=lista(b.dataset.f);if(l.length===1&&!l[0].c){draw();$('c-'+l[0].k)?.focus({preventScroll:true})}}}};
 $('ml').onclick=e=>{const b=e.target.closest('[data-d]');if(b){setDay(b.dataset.d);$('corpo').scrollTop=0;if(!griglia)scrollTo(0,0)}};
-$('rl').oninput=e=>{const i=e.target,k=i.dataset.c;if(!k)return;const v=i.value.replace(/\s/g,'+').replace(/[^\d+]/g,'').replace(/^\++/,'').replace(/\++/g,'+');if(v!==i.value)i.value=v;
- const p=v.split('+').map(Number).filter(n=>n>0),c=p.reduce((s,n)=>s+n,0);$('p-'+k).textContent=p.length>1?'= '+num(c):'';
+$('rl').oninput=e=>{const i=e.target,k=i.dataset.c;if(!k)return;const v=i.value.replace(/\s/g,'+').replace(/[-–—]/g,'−').replace(/[^\d+−]/g,'').replace(/^[+−]+/,'').replace(/[+−]+/g,m=>m.at(-1));if(v!==i.value)i.value=v;
+ const p=parti(v),tot=()=>p.reduce((s,n)=>s+n,0);let c=tot(),no=0;
+ // sotto zero non si salva: resta quello che c'era prima del meno di troppo
+ while(c<0){no-=Math.min(0,p.pop());c=tot()}
+ if(no)i.dataset.no=no+'|'+c;else delete i.dataset.no;$('p-'+k).classList.toggle('no',!!no);$('p-'+k).textContent=no?'Ne hai solo '+num(c):p.length>1?'= '+num(c):'';
  if(pend&&pend.k!==k)flush();const f=cur(),x=lista(f).find(x=>x.k===k);if(!x)return;pend={f,g:day,k,a:x.a,c,p,keys:x.keys};clearTimeout(pt);pt=setTimeout(flush,700)};
 // nella casella si vede la somma scritta per esteso, fuori il totale
-$('rl').addEventListener('focusin',e=>{const i=e.target,k=i.dataset.c;if(!k)return;const x=lista(cur()).find(x=>x.k===k);if(!x||!x.c)return;i.value=x.p.join('+');if(x.p.length>1)$('p-'+k).textContent='= '+num(x.c)});
+$('rl').addEventListener('focusin',e=>{const i=e.target,k=i.dataset.c;if(!k)return;const x=lista(cur()).find(x=>x.k===k);if(!x||!x.c)return;i.value=conto(x.p);if(x.p.length>1)$('p-'+k).textContent='= '+num(x.c)});
 // al primo tocco il cursore va in fondo al numero; toccando ancora lo si sposta dove si vuole
 {let appena=null;const fine=i=>{const v=i.value;for(const t of[0,60,160])setTimeout(()=>{if(document.activeElement===i&&i.value===v)i.setSelectionRange(v.length,v.length)},t)};
 $('rl').addEventListener('focusin',e=>{const i=e.target;if(!i.dataset.c)return;appena=i;fine(i);setTimeout(()=>{if(appena===i)appena=null},500)});
 $('rl').addEventListener('click',e=>{if(e.target===appena){fine(appena);appena=null}})}
 // il + non toglie il cursore dalla casella, così la tastiera resta aperta
 for(const t of['pointerdown','mousedown'])$('rl').addEventListener(t,e=>{if(e.target.closest('.piu'))e.preventDefault()});
-$('rl').addEventListener('focusout',()=>{flush();draw()});
+$('rl').addEventListener('focusin',e=>{if(e.target.dataset.c)for(const l of $('rl').children)l.classList.toggle('scr',l.contains(e.target))});
+$('rl').addEventListener('focusout',e=>{const i=e.target,l=i.closest('li');setTimeout(()=>{if(document.activeElement!==i)l?.classList.remove('scr')},250);
+ if(i.dataset.no){const[n,c]=i.dataset.no.split('|').map(Number);delete i.dataset.no;$('p-'+i.dataset.c)?.classList.remove('no');toast('Non puoi togliere '+num(n)+': ne hai '+num(c)+'. Resta '+num(c)+'.')}flush();draw()});
 $('rl').onkeydown=e=>{if(e.key!=='Enter'||!e.target.dataset.c)return;e.preventDefault();const l=[...$('rl').querySelectorAll('li:not([hidden]) input')],n=l[l.indexOf(e.target)+1];n?n.focus():e.target.blur()};
 $('fa').onsubmit=async e=>{e.preventDefault();const f=cur(),t=SU($('nl').value),have=new Set(arts(f).map(x=>x[0])),articoli={};let n=0;
  for(const r of t.split('\n')){const a=r.replace(/^\s*[-•*]\s+/,'').trim().slice(0,80),k=slug(a);if(!a||have.has(k))continue;have.add(k);articoli[k]=a;n++}
@@ -415,7 +423,7 @@ $('det').onclick=()=>{if(!can()||!mese)return;flush();const f=cur();vd={g:day,f,
 $('dv').oninput=()=>{clearTimeout(vt);vt=setTimeout(mostra,250)};
 $('dd').addEventListener('close',()=>{clearTimeout(vt);vd=null});
 $('ds').onclick=async()=>{const r=legge(),g=vd?.g;if(!r?.ok.length)return;$('ds').disabled=true;const prima=[];
- const esiti=await Promise.all(r.ok.map(x=>{const y=righe(x.id,g).find(y=>y.a===x.a),k=slug(x.a),p=[...(y?.p||[]).filter(n=>n>0),...x.p];prima.push({f:x.id,g,k,a:x.a,c:y?.c||0,p:y?.p||[0]});return put({f:x.id,g,k,a:x.a,c:p.reduce((a,b)=>a+b,0),p,keys:y?.keys||[]})}));
+ const esiti=await Promise.all(r.ok.map(x=>{const y=righe(x.id,g).find(y=>y.a===x.a),k=slug(x.a),p=[...(y?.p||[]).filter(n=>n),...x.p];prima.push({f:x.id,g,k,a:x.a,c:y?.c||0,p:y?.p||[0]});return put({f:x.id,g,k,a:x.a,c:p.reduce((a,b)=>a+b,0),p,keys:y?.keys||[]})}));
  if(esiti.some(x=>!x)){mostra();return}
  const n=r.ok.length;
  // restano nella casella solo le voci da sistemare
@@ -459,13 +467,13 @@ try{fin=JSON.parse(localStorage.getItem(LF))}catch{}
 const oggi=()=>iso(new Date()),segnaFin=f=>{fin=f;localStorage.setItem(LF,JSON.stringify(f))};
 const invio=()=>col?.r==='u'&&!!col.t;
 finito=g=>col?.r==='m'||(!!fin&&fin.g===g);
-const mieiColli=()=>!mese||!forn||curM()!==oggi().slice(0,7)?null:JSON.stringify([...forn].filter(([k])=>righe(k,oggi()).length).sort(byO).map(([k,f])=>[f.nome,righe(k,oggi()).map(y=>[y.a,y.p.filter(n=>n>0)])]));
+const mieiColli=()=>!mese||!forn||curM()!==oggi().slice(0,7)?null:JSON.stringify([...forn].filter(([k])=>righe(k,oggi()).length).sort(byO).map(([k,f])=>[f.nome,righe(k,oggi()).map(y=>[y.a,netti(y)])]));
 const LC='restecorr',LX='restecorrv',LA='resteavv',leg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},scr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const fatte=()=>{const x=leg(LX,null);return x?.g===oggi()?x.v:0};
 const daInviare=()=>{const c=mieiColli();return c===null?null:c+'|'+fatte()};
 autoC=()=>col?.r==='m'&&day===oggi()&&!!conf.get(day)?.aut;
 let tc,invC=false;
-async function mandaCorr(){if(!autoC()||invC)return;const c=confronto();if(!c)return;const k=c.flatMap(x=>x.co.map(z=>{const y=x.id&&righe(x.id).find(y=>y.k===z.k);return[x.nome,z.a,y?y.p.filter(n=>n>0):[],z.t,+conf.get(day).corr[x.k+'|'+z.k]]})),u=JSON.stringify(k),prec=leg(LC,{});
+async function mandaCorr(){if(!autoC()||invC)return;const c=confronto();if(!c)return;const k=c.flatMap(x=>x.co.map(z=>{const y=x.id&&righe(x.id).find(y=>y.k===z.k);return[x.nome,z.a,y?netti(y):[],z.t,+conf.get(day).corr[x.k+'|'+z.k]]})),u=JSON.stringify(k),prec=leg(LC,{});
  if((prec.g===oggi()?prec.u:'[]')===u)return;invC=true;const g=oggi();
  try{await scrivi('correzioni.txt',JSON.stringify({g,k}),'Aggiorna correzioni');scr(LC,{g,u})}catch(e){if(e.ferma)toast(e.message)}
  invC=false}
@@ -593,7 +601,7 @@ $('iqr').onclick=async()=>{flush();if(!navigator.mediaDevices?.getUserMedia)retu
 const chiedi=(t,p,si2='Elimina')=>new Promise(ok=>{const d=$('dq');$('dqs').textContent=si2;let si=false;$('dqt').textContent=noi(t);$('dqp').textContent=noi(p);$('dqs').onclick=()=>{si=true;d.close()};d.addEventListener('close',()=>ok(si),{once:true});d.showModal()});
 $('fd').onclick=async()=>{const id=dlg.id,n=F(id).nome;$('df').close();if(!await chiedi('Eliminare '+n+'?','Il fornitore sparisce dalla lista con i suoi articoli. I colli già registrati restano nei loro giorni.'))return;if(await save('fornitori/'+id,{via:true})){location.hash='fornitori';toast(n+' eliminato. I giorni già registrati restano.',()=>save('fornitori/'+id,{via:false}))}};
 $('rl').onclick=async e=>{const b=e.target.closest('button');if(!b||!can()||!mese)return;
- if(b.dataset.s){const i=$('c-'+b.dataset.s);i.focus();if(i.value&&!i.value.endsWith('+'))i.value+='+';i.setSelectionRange(99,99);return}
+ if(b.dataset.s){const i=$('c-'+b.dataset.s);i.focus();const op=b.dataset.op||'+';if(i.value)i.value=i.value.replace(/[+−]$/,'')+op;else if(b.dataset.op)toast('Prima scrivi i colli, poi tocca − per toglierne.');i.setSelectionRange(99,99);return}
  flush();const f=cur(),g=day,x=lista(f).find(x=>x.k===(b.dataset.n||b.dataset.del));if(!x)return;
  if(segue()&&!b.dataset.s)return toast('Gli articoli li cambia chi gestisce la lista.');
  if(b.dataset.n){dlg={k:'r',f,g,x};$('ra').value=x.a;$('dr').showModal();return}
@@ -705,7 +713,7 @@ $('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;let d;try{const
  $('dp').textContent='La copia contiene '+n.length+(n.length===1?' fornitore':' fornitori')+': '+n.join(', ')+'.\n\nSostituisce tutti i dati di Reste su questo telefono.';$('sos').hidden=false};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)note('Prima di inserire i colli: tocca Condividi, poi Aggiungi alla schermata Home, e apri Reste da lì. I dati di Safari restano separati.');
 // aggiornamento: cerca la versione nuova a ogni apertura e ogni volta che si torna nell'app
-const VER='reste-32';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
+const VER='reste-33';$('ver').firstElementChild.textContent='Versione '+VER.slice(6);
 {const sw=navigator.serviceWorker;$('ver').hidden=!sw;
  if(sw){let prima=!!sw.controller,pronta=false;
   const ricarica=async()=>{flush();await Promise.all(Object.values(q)).catch(()=>{});location.reload()};
